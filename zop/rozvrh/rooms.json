@@ -1,0 +1,20 @@
+[
+  {
+    "id": "DBA-NYMBURK",
+    "name": "DBA – Nymburk",
+    "buildingId": "areal",
+    "type": "praktická výuka"
+  },
+  {
+    "id": "EXKURZE-POLICEJNI-CELY",
+    "name": "Exkurze policejních cel",
+    "buildingId": "areal",
+    "type": "exkurze"
+  },
+  {
+    "id": "UPOLOVNA-SS",
+    "name": "Úplovna – SŠ",
+    "buildingId": "areal",
+    "type": "praktická výuka"
+  }
+]

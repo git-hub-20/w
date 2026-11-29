@@ -1,0 +1,29 @@
+[
+  {
+    "id": "2026-12-24-stedry-den",
+    "date": "2026-12-24",
+    "title": "Štědrý den",
+    "type": "statni-svatek",
+    "start": "",
+    "end": "",
+    "allDay": true
+  },
+  {
+    "id": "2026-12-25-1-svatek-vanocni",
+    "date": "2026-12-25",
+    "title": "1. svátek vánoční",
+    "type": "statni-svatek",
+    "start": "",
+    "end": "",
+    "allDay": true
+  },
+  {
+    "id": "2027-01-01-den-obnovy-samostatneho-ceskeho-statu",
+    "date": "2027-01-01",
+    "title": "Den obnovy samostatného českého státu",
+    "type": "statni-svatek",
+    "start": "",
+    "end": "",
+    "allDay": true
+  }
+]

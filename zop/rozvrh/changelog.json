@@ -1,0 +1,13 @@
+[
+  {
+    "date": "2026-11-29",
+    "title": "Import rozvrhu z více-listového Excelu",
+    "items": [
+      "Z Excelu ROZVRH - PROSINEC(2).xlsx bylo připraveno 42 výukových položek.",
+      "Bylo připraveno 3 celodenních svátečních událostí.",
+      "Import zpracoval pouze třídu III/1A/2026 ze všech listů zdrojového Excelu.",
+      "Výstupy byly rozděleny do samostatných souborů pro hodiny, events, místnosti, učitele a další databázové sekce.",
+      "Import neobsahuje žádná nevyřešená varování."
+    ]
+  }
+]

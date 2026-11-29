@@ -1,0 +1,11 @@
+[
+  {
+    "id": "DPC",
+    "short": "DPČ",
+    "name": "Další policejní činnosti",
+    "defaultTeacherIds": [
+      "dou"
+    ],
+    "note": ""
+  }
+]
