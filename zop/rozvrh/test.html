@@ -1,0 +1,693 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Doplní do existujícího index.html načítání samostatných JSON zdrojů.
+
+Vedle index.html budou webem automaticky načítány:
+
+    data.json            = základní/master databáze
+    schedule.json        = nadřazený aktuální rozvrh
+    events.json          = nadřazené události
+    teachers.json        = nadřazení učitelé, ale kontakty z masteru zůstanou
+    rooms.json           = nadřazené/doplňující místnosti
+    subjects.json        = nadřazené/doplňující předměty
+    subjectPages.json    = nadřazené stránky předmětů
+    changelog.json       = doplňující changelog
+    testy.json           = nadřazené testy
+
+Použití:
+    python pridat_separatni_zdroje.py
+"""
+
+from __future__ import annotations
+
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+
+BASE_DIR = Path(__file__).resolve().parent
+HTML_FILE = BASE_DIR / "index.html"
+
+
+def fail(message: str) -> None:
+    print(f"\nCHYBA: {message}")
+    print("Soubor nebyl upraven.")
+    raise SystemExit(1)
+
+
+def replace_between(
+    text: str,
+    start_marker: str,
+    end_marker: str,
+    replacement: str,
+    label: str,
+) -> str:
+    """
+    Nahradí text mezi dvěma jednoznačnými markery.
+    Není závislý na JavaScriptových závorkách/template stringách.
+    """
+    start = text.find(start_marker)
+
+    if start == -1:
+        fail(f"Nenalezen začátek: {label}")
+
+    end = text.find(end_marker, start)
+
+    if end == -1:
+        fail(f"Nenalezen konec: {label}")
+
+    return (
+        text[:start]
+        + replacement.rstrip()
+        + "\n\n"
+        + text[end:]
+    )
+
+
+def insert_before(
+    text: str,
+    marker: str,
+    content: str,
+    label: str,
+) -> str:
+    count = text.count(marker)
+
+    if count != 1:
+        fail(
+            f"Nenalezeno jednoznačné místo '{label}'. "
+            f"Počet výskytů: {count}."
+        )
+
+    return text.replace(marker, content.rstrip() + "\n\n" + marker, 1)
+
+
+def main() -> None:
+    if not HTML_FILE.exists():
+        fail("Ve stejné složce nebyl nalezen index.html.")
+
+    html = HTML_FILE.read_text(encoding="utf-8")
+
+    if "FLAT_JSON_SOURCES_V1" in html:
+        print("index.html už pravděpodobně obsahuje slučování samostatných zdrojů.")
+        print("Nic nebylo změněno.")
+        return
+
+    original = html
+
+    # -------------------------------------------------------------------------
+    # Opravy několika chybných zápisů, pokud jsou v aktuálním HTML.
+    # Tyto náhrady jsou bezpečné – pokud v HTML nejsou, nic se nestane.
+    # -------------------------------------------------------------------------
+    replacements = {
+        "new Date`${dateString}T12:00:00`)": "new Date(`${dateString}T12:00:00`)",
+        "new Date`${iso}T12:00:00`)": "new Date(`${iso}T12:00:00`)",
+        "new Date`${mobileDate}T12:00:00`)": "new Date(`${mobileDate}T12:00:00`)",
+        "new Date`${week}T12:00:00`)": "new Date(`${week}T12:00:00`)",
+        "new Date`${date}T12:00:00`)": "new Date(`${date}T12:00:00`)",
+        "throw new Error`HTTP ${response.status}`);": "throw new Error(`HTTP ${response.status}`);",
+        '$`#${id}`)?.classList.add("active");': '$(`#${id}`)?.classList.add("active");',
+        '$`#plan-${floorId}`)?.classList.add("active");': '$(`#plan-${floorId}`)?.classList.add("active");',
+        '$`.floor-btn[data-floor="${floorId}"]`)?.classList.add("active");':
+            '$(`.floor-btn[data-floor="${floorId}"]`)?.classList.add("active");',
+    }
+
+    for old, new in replacements.items():
+        html = html.replace(old, new)
+
+    # -------------------------------------------------------------------------
+    # Pomocné funkce pro slučování zdrojů.
+    # Vloží se před validateDatabase().
+    # -------------------------------------------------------------------------
+    merge_layer = r'''
+    /*
+      ========================================================================
+      FLAT_JSON_SOURCES_V1
+      ========================================================================
+
+      Struktura ve stejné složce jako index.html:
+
+      data.json          - základní/master data
+      schedule.json      - nadřazený aktuální rozvrh
+      events.json        - nadřazené události
+      teachers.json      - nadřazení učitelé
+      rooms.json         - nadřazené/doplňující místnosti
+      subjects.json      - nadřazené/doplňující předměty
+      subjectPages.json  - nadřazené stránky předmětů
+      changelog.json     - nové záznamy changelogu
+      testy.json         - nadřazené testy
+    */
+
+    const FLAT_SOURCE_FILES = [
+      "schedule",
+      "events",
+      "teachers",
+      "rooms",
+      "subjects",
+      "subjectPages",
+      "changelog",
+      "testy"
+    ];
+
+    /*
+      Starší master databáze používala jand pro Jandovou.
+      Novější zkratkový zdroj může používat jan.
+      Pro web jsou obě podoby jednou osobou.
+    */
+    function canonicalTeacherId(id) {
+      if (id === "jan") {
+        return "jand";
+      }
+
+      return id;
+    }
+
+    function normalizeTeacherReferences(teacherIds = []) {
+      return [
+        ...new Set(
+          teacherIds
+            .filter(Boolean)
+            .map(canonicalTeacherId)
+        )
+      ];
+    }
+
+    function normalizeTeacherRecord(item) {
+      if (!item || typeof item !== "object") {
+        return item;
+      }
+
+      const normalized = {
+        ...item
+      };
+
+      normalized.id = canonicalTeacherId(normalized.id);
+
+      return normalized;
+    }
+
+    function normalizeLessonTeacherReferences(lesson) {
+      if (!lesson || typeof lesson !== "object") {
+        return lesson;
+      }
+
+      return {
+        ...lesson,
+        teacherIds: normalizeTeacherReferences(lesson.teacherIds || [])
+      };
+    }
+
+    function mergeObjects(base = {}, incoming = {}) {
+      /*
+        Ploché vlastnosti z externího souboru mají přednost.
+        Vnořené objekty contacts, office, daySlots a curriculumHours
+        se slučují, aby prázdný contacts objekt nezrušil telefon
+        nebo e-mail uložený v master data.json.
+      */
+      const merged = {
+        ...base,
+        ...incoming
+      };
+
+      const nestedKeys = [
+        "contacts",
+        "office",
+        "daySlots",
+        "curriculumHours"
+      ];
+
+      for (const key of nestedKeys) {
+        const baseValue = base?.[key];
+        const incomingValue = incoming?.[key];
+
+        if (
+          baseValue &&
+          incomingValue &&
+          typeof baseValue === "object" &&
+          typeof incomingValue === "object" &&
+          !Array.isArray(baseValue) &&
+          !Array.isArray(incomingValue)
+        ) {
+          merged[key] = {
+            ...baseValue,
+            ...incomingValue
+          };
+        }
+      }
+
+      return merged;
+    }
+
+    function mergeCollectionById(
+      masterItems = [],
+      externalItems = [],
+      idKey = "id",
+      normalizer = item => item
+    ) {
+      const map = new Map();
+
+      for (const item of masterItems) {
+        if (!item || !item[idKey]) {
+          continue;
+        }
+
+        const normalized = normalizer(item);
+        map.set(String(normalized[idKey]), normalized);
+      }
+
+      for (const item of externalItems) {
+        if (!item || !item[idKey]) {
+          continue;
+        }
+
+        const normalized = normalizer(item);
+        const key = String(normalized[idKey]);
+        const previous = map.get(key) || {};
+
+        map.set(key, mergeObjects(previous, normalized));
+      }
+
+      return [...map.values()];
+    }
+
+    function eventMergeKey(event) {
+      if (event?.id) {
+        return `id:${event.id}`;
+      }
+
+      return [
+        "event",
+        event?.date || "",
+        event?.title || "",
+        event?.type || ""
+      ].join("|");
+    }
+
+    function mergeEvents(masterEvents = [], externalEvents = []) {
+      const map = new Map();
+
+      for (const event of masterEvents) {
+        if (event && typeof event === "object") {
+          map.set(eventMergeKey(event), event);
+        }
+      }
+
+      for (const event of externalEvents) {
+        if (event && typeof event === "object") {
+          const key = eventMergeKey(event);
+          map.set(key, mergeObjects(map.get(key) || {}, event));
+        }
+      }
+
+      return [...map.values()].sort((a, b) => {
+        const left = `${a.date || ""}-${a.start || ""}-${a.title || ""}`;
+        const right = `${b.date || ""}-${b.start || ""}-${b.title || ""}`;
+
+        return left.localeCompare(right);
+      });
+    }
+
+    function scheduleRecordKey(lesson) {
+      if (lesson?.id) {
+        return `id:${lesson.id}`;
+      }
+
+      return [
+        lesson?.date || "",
+        lesson?.subjectId || "",
+        lesson?.daySlots?.from ?? "",
+        lesson?.daySlots?.to ?? ""
+      ].join("|");
+    }
+
+    function mergeSchedule(masterSchedule = [], externalSchedule = []) {
+      /*
+        schedule.json má přednost PO DATECH.
+
+        Pokud samostatný schedule.json obsahuje alespoň jednu hodinu
+        pro konkrétní datum, web ignoruje celý starší rozvrh téhož dne
+        z data.json. To umožňuje bez rizika nahradit prosincové dny,
+        které se později změnily.
+      */
+      const externalDates = new Set(
+        externalSchedule
+          .filter(item => item?.date)
+          .map(item => item.date)
+      );
+
+      const result = new Map();
+
+      for (const lesson of masterSchedule) {
+        if (!lesson || typeof lesson !== "object") {
+          continue;
+        }
+
+        if (externalDates.has(lesson.date)) {
+          continue;
+        }
+
+        const normalized = normalizeLessonTeacherReferences(lesson);
+        result.set(scheduleRecordKey(normalized), normalized);
+      }
+
+      for (const lesson of externalSchedule) {
+        if (!lesson || typeof lesson !== "object") {
+          continue;
+        }
+
+        const normalized = normalizeLessonTeacherReferences(lesson);
+        const key = scheduleRecordKey(normalized);
+        const previous = result.get(key) || {};
+
+        result.set(key, mergeObjects(previous, normalized));
+      }
+
+      return [...result.values()].sort((a, b) => {
+        const left =
+          `${a.date || ""}-${String(a.daySlots?.from ?? 99).padStart(2, "0")}`;
+        const right =
+          `${b.date || ""}-${String(b.daySlots?.from ?? 99).padStart(2, "0")}`;
+
+        return left.localeCompare(right);
+      });
+    }
+
+    function mergeChangelog(masterEntries = [], externalEntries = []) {
+      const map = new Map();
+
+      for (const entry of [...masterEntries, ...externalEntries]) {
+        if (!entry || typeof entry !== "object") {
+          continue;
+        }
+
+        const key = `${entry.date || ""}|${entry.title || ""}`;
+        map.set(key, entry);
+      }
+
+      return [...map.values()].sort((a, b) =>
+        String(b.date || "").localeCompare(String(a.date || ""))
+      );
+    }
+
+    function mergeTests(masterTests = [], externalTests = []) {
+      return mergeCollectionById(
+        masterTests,
+        externalTests,
+        "id"
+      ).sort((a, b) => {
+        const left =
+          `${a.date || ""}-${String(a.daySlots?.from ?? 99).padStart(2, "0")}`;
+        const right =
+          `${b.date || ""}-${String(b.daySlots?.from ?? 99).padStart(2, "0")}`;
+
+        return left.localeCompare(right);
+      });
+    }
+
+    async function fetchOptionalJson(name) {
+      try {
+        const response = await fetch(`./${name}.json`, {
+          cache: "no-store"
+        });
+
+        if (response.status === 404) {
+          return null;
+        }
+
+        if (!response.ok) {
+          console.warn(
+            `Nelze načíst ${name}.json: HTTP ${response.status}`
+          );
+          return null;
+        }
+
+        return await response.json();
+      } catch (error) {
+        console.warn(`Nelze načíst ${name}.json:`, error);
+        return null;
+      }
+    }
+
+    async function loadFlatSources() {
+      const results = await Promise.all(
+        FLAT_SOURCE_FILES.map(fetchOptionalJson)
+      );
+
+      return Object.fromEntries(
+        FLAT_SOURCE_FILES.map((name, index) => [
+          name,
+          results[index]
+        ])
+      );
+    }
+
+    function mergeFlatSources(master, flat) {
+      const result = {
+        ...master
+      };
+
+      result.schedule = mergeSchedule(
+        Array.isArray(master.schedule) ? master.schedule : [],
+        Array.isArray(flat.schedule) ? flat.schedule : []
+      );
+
+      result.events = mergeEvents(
+        Array.isArray(master.events) ? master.events : [],
+        Array.isArray(flat.events) ? flat.events : []
+      );
+
+      result.teachers = mergeCollectionById(
+        Array.isArray(master.teachers) ? master.teachers : [],
+        Array.isArray(flat.teachers) ? flat.teachers : [],
+        "id",
+        normalizeTeacherRecord
+      );
+
+      result.rooms = mergeCollectionById(
+        Array.isArray(master.rooms) ? master.rooms : [],
+        Array.isArray(flat.rooms) ? flat.rooms : []
+      );
+
+      result.subjects = mergeCollectionById(
+        Array.isArray(master.subjects) ? master.subjects : [],
+        Array.isArray(flat.subjects) ? flat.subjects : []
+      );
+
+      result.subjectPages = mergeCollectionById(
+        Array.isArray(master.subjectPages) ? master.subjectPages : [],
+        Array.isArray(flat.subjectPages) ? flat.subjectPages : [],
+        "subjectId"
+      );
+
+      result.changelog = mergeChangelog(
+        Array.isArray(master.changelog) ? master.changelog : [],
+        Array.isArray(flat.changelog) ? flat.changelog : []
+      );
+
+      result.tests = mergeTests(
+        Array.isArray(master.tests) ? master.tests : [],
+        Array.isArray(flat.testy) ? flat.testy : []
+      );
+
+      /*
+        Přepíše odkazy na Jan/Jandová v schedule, overrides a subjects.
+      */
+      result.schedule = result.schedule.map(
+        normalizeLessonTeacherReferences
+      );
+
+      result.scheduleOverrides = (
+        result.scheduleOverrides || []
+      ).map(override => ({
+        ...override,
+        teacherIds: normalizeTeacherReferences(
+          override.teacherIds || []
+        )
+      }));
+
+      result.subjects = result.subjects.map(item => ({
+        ...item,
+        defaultTeacherIds: normalizeTeacherReferences(
+          item.defaultTeacherIds || []
+        )
+      }));
+
+      return result;
+    }
+'''
+
+    html = insert_before(
+        html,
+        "    function validateDatabase(data) {",
+        merge_layer,
+        "funkce validateDatabase"
+    )
+
+    # -------------------------------------------------------------------------
+    # Nahrazení automatického načítání.
+    # Do hlavní databáze načte master a následně všechny samostatné soubory.
+    # -------------------------------------------------------------------------
+    new_loader = r'''
+    async function loadDatabase() {
+      try {
+        const response = await fetch("./data.json", {
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const master = await response.json();
+
+        if (!validateDatabase(master)) {
+          throw new Error("data.json nemá očekávanou strukturu.");
+        }
+
+        const flatSources = await loadFlatSources();
+
+        DB = mergeFlatSources(master, flatSources);
+
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(DB)
+        );
+
+        applyDatabase();
+        return;
+      } catch (error) {
+        console.warn(
+          "Automatické načtení zdrojů se nezdařilo:",
+          error
+        );
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (saved) {
+          const parsed = JSON.parse(saved);
+
+          if (validateDatabase(parsed)) {
+            DB = parsed;
+            applyDatabase();
+            return;
+          }
+        }
+      } catch (error) {
+        console.warn(
+          "Nelze načíst offline databázi:",
+          error
+        );
+
+        localStorage.removeItem(STORAGE_KEY);
+      }
+
+      $("#schedule-root").innerHTML = `
+        <div class="loading">
+          Nelze automaticky načíst data.json.
+          Použij tlačítko „Načíst JSON“ a vyber master data.json.
+          Samostatné soubory se automaticky načtou při spuštění přes
+          GitHub Pages nebo lokální server.
+        </div>
+      `;
+    }
+'''
+
+    html = replace_between(
+        html,
+        "    async function loadDatabase() {",
+        "    function readJsonFile(file) {",
+        new_loader,
+        "funkce loadDatabase"
+    )
+
+    # -------------------------------------------------------------------------
+    # Upraví ruční načtení master data.json.
+    # Ruční režim nadále funguje jako dřív: načte vybraný master.
+    # Samostatné soubory se automaticky načítají při běžném webovém provozu.
+    # -------------------------------------------------------------------------
+    new_local_import = r'''
+    async function importLocalDataFile(file) {
+      try {
+        const parsed = await readJsonFile(file);
+
+        if (!validateDatabase(parsed)) {
+          throw new Error(
+            "Vybraný soubor nemá očekávanou strukturu data.json."
+          );
+        }
+
+        /*
+          Lokální ruční načtení používá vybraný master data.json.
+          Externí ploché JSON soubory prohlížeč při otevření HTML dvojklikem
+          nemůže bezpečně sám přečíst. Na GitHub Pages se načítají automaticky.
+        */
+        DB = parsed;
+        DB.tests = Array.isArray(DB.tests) ? DB.tests : [];
+
+        mobileSelectedDate = null;
+
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(DB)
+        );
+
+        applyDatabase();
+
+        alert(
+          "Master data.json byl načten.\n" +
+          "Pro automatické sloučení schedule.json, teachers.json a dalších " +
+          "souborů otevři web přes GitHub Pages nebo lokální server."
+        );
+      } catch (error) {
+        console.error(error);
+
+        alert(
+          "Databázi se nepodařilo načíst.\n" +
+          error.message
+        );
+      }
+    }
+'''
+
+    html = replace_between(
+        html,
+        "    async function importLocalDataFile(file) {",
+        "    async function importLocalTestsFile(file) {",
+        new_local_import,
+        "funkce importLocalDataFile"
+    )
+
+    # -------------------------------------------------------------------------
+    # Oprava navíc: v současném HTML často zůstává starší neplatná forma
+    # new Date`...`, kterou opravíme, pokud existuje.
+    # -------------------------------------------------------------------------
+    html = html.replace(
+        "new Date`${dateString}T12:00:00`)",
+        "new Date(`${dateString}T12:00:00`)"
+    )
+
+    html = html.replace(
+        "new Date`${dateString}T12:00:00`",
+        "new Date(`${dateString}T12:00:00`)"
+    )
+
+    if html == original:
+        fail("V index.html nebyla provedena žádná změna.")
+
+    timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    backup = BASE_DIR / f"index.backup-zdroje-{timestamp}.html"
+
+    shutil.copy2(HTML_FILE, backup)
+    HTML_FILE.write_text(html, encoding="utf-8")
+
+    print("\nHOTOVO")
+    print("Upravený soubor:", HTML_FILE.name)
+    print("Záloha:", backup.name)
+    print("\nWeb nyní automaticky slučuje data.json a samostatné JSON soubory.")
+    print("Na GitHub Pages obnov stránku přes Ctrl + F5.")
+
+
+if __name__ == "__main__":
+    main()
