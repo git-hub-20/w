@@ -191,7 +191,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .time-box {
@@ -221,17 +221,27 @@
       letter-spacing: .05em;
     }
 
-    .progress-wrap {
+    .progress-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #edf1f4;
     }
 
     .progress-meta {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
       font-size: .8rem;
       font-weight: 750;
       color: var(--muted);
       margin-bottom: 6px;
+    }
+
+    .progress-meta strong {
+      color: var(--navy);
     }
 
     .progress-bar {
@@ -250,6 +260,10 @@
 
     .progress-fill.gold {
       background: linear-gradient(90deg, #b8831f, var(--gold));
+    }
+
+    .progress-fill.navy {
+      background: linear-gradient(90deg, #2b6591, var(--navy));
     }
 
     .status-done {
@@ -330,7 +344,7 @@
       <p class="eyebrow">Časový přehled studia</p>
       <h2>Zbývající čas do milníků</h2>
       <p>
-        Živý odpočet do ukončení základní části ZOP a závěru profilace (odpočet cílí na konec výuky v 15:15 daného dne).
+        Živý odpočet do ukončení základní části ZOP a závěru profilace. Ukazatel pracovních dnů odečítá víkendy, státní svátky i ředitelská volna z harmonogramu.
       </p>
     </div>
 
@@ -361,13 +375,25 @@
             </div>
           </div>
 
-          <div class="progress-wrap">
-            <div class="progress-meta">
-              <span>Zbývá pracovních dnů (Po–Pá): <strong id="basic-workdays">--</strong></span>
-              <span id="basic-pct">0 %</span>
+          <div class="progress-stack">
+            <div>
+              <div class="progress-meta">
+                <span>Pracovní / výukové dny (zbývá <strong id="basic-workdays">--</strong> z <span id="basic-workdays-total">--</span>)</span>
+                <strong id="basic-work-pct">0 %</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill gold" id="basic-work-bar" style="width: 0%"></div>
+              </div>
             </div>
-            <div class="progress-bar">
-              <div class="progress-fill gold" id="basic-bar" style="width: 0%"></div>
+
+            <div>
+              <div class="progress-meta">
+                <span>Kalendářní dny celkem (zbývá <strong id="basic-caldays">--</strong> z <span id="basic-caldays-total">--</span>)</span>
+                <strong id="basic-cal-pct">0 %</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill navy" id="basic-cal-bar" style="width: 0%"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -399,13 +425,25 @@
             </div>
           </div>
 
-          <div class="progress-wrap">
-            <div class="progress-meta">
-              <span>Zbývá pracovních dnů (Po–Pá): <strong id="prof-workdays">--</strong></span>
-              <span id="prof-pct">0 %</span>
+          <div class="progress-stack">
+            <div>
+              <div class="progress-meta">
+                <span>Pracovní / výukové dny (zbývá <strong id="prof-workdays">--</strong> z <span id="prof-workdays-total">--</span>)</span>
+                <strong id="prof-work-pct">0 %</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="prof-work-bar" style="width: 0%"></div>
+              </div>
             </div>
-            <div class="progress-bar">
-              <div class="progress-fill" id="prof-bar" style="width: 0%"></div>
+
+            <div>
+              <div class="progress-meta">
+                <span>Kalendářní dny celkem (zbývá <strong id="prof-caldays">--</strong> z <span id="prof-caldays-total">--</span>)</span>
+                <strong id="prof-cal-pct">0 %</strong>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill navy" id="prof-cal-bar" style="width: 0%"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -413,8 +451,8 @@
     </div>
 
     <div class="notice">
-      <strong>Poznámka:</strong>
-      <span>Procentuální ukazatel počítá průběh od zahájení akademického roku (1. 9. 2026). Pracovní dny nezohledňují státní svátky.</span>
+      <strong>Zohledněné dny volna:</strong>
+      <span>Výpočet pracovních dnů začíná 1. 9. 2026 (nájezd etapy) a vylučuje víkendy, státní svátky (28. 9., 28. 10., 17. 11., 24.–25. 12., 1. 1., 26. 3. Velký pátek, 29. 3. Velikonoční pondělí) i ředitelská volna (26.–27. 10., 16. 11., 21.–23. 12., 28.–31. 12., 25. 3.).</span>
     </div>
   </main>
 
@@ -425,12 +463,35 @@
   <script>
     "use strict";
 
-    // Výchozí bod pro výpočet procentuálního průběhu (1. září 2026)
+    // Nájezd etapy dle harmonogramu (1. 9. 2026)
     const START_DATE = new Date("2026-09-01T07:30:00");
 
     // Cílové termíny (konec běžného výukového dne v 15:15, v pátek 30. 4. 2027 ve 12:45)
     const TARGET_BASIC = new Date("2027-03-31T15:15:00");
     const TARGET_PROF = new Date("2027-04-30T12:45:00");
+
+    // Všechny státní svátky a ředitelská volna (formát YYYY-MM-DD)
+    const NON_WORKING_DATES = new Set([
+      "2026-09-28", // státní svátek
+      "2026-10-26", // ředitelské volno
+      "2026-10-27", // ředitelské volno
+      "2026-10-28", // státní svátek
+      "2026-11-16", // ředitelské volno
+      "2026-11-17", // státní svátek
+      "2026-12-21", // ředitelské volno
+      "2026-12-22", // ředitelské volno
+      "2026-12-23", // ředitelské volno
+      "2026-12-24", // státní svátek
+      "2026-12-25", // státní svátek
+      "2026-12-28", // ředitelské volno
+      "2026-12-29", // ředitelské volno
+      "2026-12-30", // ředitelské volno
+      "2026-12-31", // ředitelské volno
+      "2027-01-01", // státní svátek
+      "2027-03-25", // ředitelské volno
+      "2027-03-26", // státní svátek (Velký pátek)
+      "2027-03-29"  // státní svátek (Velikonoční pondělí)
+    ]);
 
     const $ = id => document.getElementById(id);
 
@@ -438,23 +499,60 @@
       return String(num).padStart(2, "0");
     }
 
-    function countWorkdays(startDate, endDate) {
-      if (endDate <= startDate) return 0;
-      let count = 0;
-      const cur = new Date(startDate);
-      cur.setHours(12, 0, 0, 0);
-      const end = new Date(endDate);
-      end.setHours(12, 0, 0, 0);
+    function toIsoDate(date) {
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    }
 
+    function isWorkingDay(date) {
+      const day = date.getDay();
+      if (day === 0 || day === 6) return false;
+      return !NON_WORKING_DATES.has(toIsoDate(date));
+    }
+
+    // Spočítá pracovní dny v intervalu [startDate, endDate] (včetně obou krajních dnů)
+    function countWorkdaysInclusive(startDate, endDate) {
+      const cur = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate(), 12, 0, 0);
+      const end = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate(), 12, 0, 0);
+      if (end < cur) return 0;
+
+      let count = 0;
       while (cur <= end) {
-        const day = cur.getDay();
-        if (day !== 0 && day !== 6) count++;
+        if (isWorkingDay(cur)) count++;
         cur.setDate(cur.getDate() + 1);
       }
       return count;
     }
 
-    function updateCountdown(prefix, targetDate, now) {
+    // Spočítá zbývající pracovní dny od aktuálního okamžiku do cíle (zohledňuje i dnešní probíhající den)
+    function countRemainingWorkdays(now, targetDate) {
+      if (targetDate <= now) return 0;
+
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+      const targetMid = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate(), 12, 0, 0);
+
+      let count = 0;
+      const cur = new Date(todayMid);
+
+      while (cur <= targetMid) {
+        if (isWorkingDay(cur)) {
+          if (cur.getTime() === todayMid.getTime()) {
+            // Dnešní den započítáme jako zbývající, pokud ještě neskončila výuka (15:15, v pátek 12:45)
+            const endMins = now.getDay() === 5 ? (12 * 60 + 45) : (15 * 60 + 15);
+            const nowMins = now.getHours() * 60 + now.getMinutes();
+            if (nowMins < endMins) count++;
+          } else {
+            count++;
+          }
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      return count;
+    }
+
+    const TOTAL_WORKDAYS_BASIC = countWorkdaysInclusive(START_DATE, TARGET_BASIC);
+    const TOTAL_WORKDAYS_PROF = countWorkdaysInclusive(START_DATE, TARGET_PROF);
+
+    function updateCountdown(prefix, targetDate, totalWorkdays, now) {
       const diff = targetDate - now;
       const container = $(`card-${prefix}`);
 
@@ -473,14 +571,27 @@
       $(`${prefix}-mins`).textContent = pad(mins);
       $(`${prefix}-secs`).textContent = pad(secs);
 
-      $(`${prefix}-workdays`).textContent = countWorkdays(now, targetDate);
+      // 1) Pracovní dny
+      const remWorkdays = countRemainingWorkdays(now, targetDate);
+      const doneWorkdays = Math.max(0, totalWorkdays - remWorkdays);
+      const workPct = totalWorkdays > 0 ? Math.min(100, Math.max(0, (doneWorkdays / totalWorkdays) * 100)) : 100;
 
-      const totalSpan = targetDate - START_DATE;
-      const elapsed = Math.max(0, now - START_DATE);
-      const pct = Math.min(100, Math.max(0, (elapsed / totalSpan) * 100));
+      $(`${prefix}-workdays`).textContent = remWorkdays;
+      $(`${prefix}-workdays-total`).textContent = totalWorkdays;
+      $(`${prefix}-work-pct`).textContent = `${workPct.toFixed(1).replace(".", ",")} %`;
+      $(`${prefix}-work-bar`).style.width = `${workPct}%`;
 
-      $(`${prefix}-pct`).textContent = `${pct.toFixed(1).replace(".", ",")} %`;
-      $(`${prefix}-bar`).style.width = `${pct}%`;
+      // 2) Kalendářní dny celkem
+      const totalCalMs = targetDate - START_DATE;
+      const elapsedCalMs = Math.max(0, now - START_DATE);
+      const totalCalDays = Math.ceil(totalCalMs / (1000 * 60 * 60 * 24));
+      const remCalDays = Math.ceil(diff / (1000 * 60 * 60 * 24));
+      const calPct = Math.min(100, Math.max(0, (elapsedCalMs / totalCalMs) * 100));
+
+      $(`${prefix}-caldays`).textContent = remCalDays;
+      $(`${prefix}-caldays-total`).textContent = totalCalDays;
+      $(`${prefix}-cal-pct`).textContent = `${calPct.toFixed(1).replace(".", ",")} %`;
+      $(`${prefix}-cal-bar`).style.width = `${calPct}%`;
     }
 
     function tick() {
@@ -496,8 +607,8 @@
       const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
       $("current-clock").innerHTML = `${dateStr}<br>${timeStr}`;
 
-      updateCountdown("basic", TARGET_BASIC, now);
-      updateCountdown("prof", TARGET_PROF, now);
+      updateCountdown("basic", TARGET_BASIC, TOTAL_WORKDAYS_BASIC, now);
+      updateCountdown("prof", TARGET_PROF, TOTAL_WORKDAYS_PROF, now);
     }
 
     tick();
@@ -505,3 +616,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
