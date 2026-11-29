@@ -1,0 +1,386 @@
+[
+  {
+    "id": "kno",
+    "firstName": "Václav",
+    "lastName": "Knotek",
+    "short": "Kno",
+    "department": "Odbor zabezpečení výuky",
+    "role": "VO"
+  },
+  {
+    "id": "abt",
+    "firstName": "Michal",
+    "lastName": "Abt",
+    "short": "Abt",
+    "department": "Odbor zabezpečení výuky"
+  },
+  {
+    "id": "bun",
+    "firstName": "Naděžda",
+    "lastName": "Buncová",
+    "short": "Bun",
+    "department": "Odbor zabezpečení výuky"
+  },
+  {
+    "id": "mas",
+    "firstName": "Daniel",
+    "lastName": "Mašín",
+    "short": "Maš",
+    "department": "Odbor zabezpečení výuky"
+  },
+  {
+    "id": "uze",
+    "firstName": "Richard",
+    "lastName": "Uzel",
+    "short": "Uze",
+    "department": "Odbor zabezpečení výuky"
+  },
+  {
+    "id": "dav",
+    "firstName": "Lenka",
+    "lastName": "Davidová",
+    "short": "Dav",
+    "department": "Odbor zabezpečení výuky"
+  },
+  {
+    "id": "pyt",
+    "firstName": "Tomáš",
+    "lastName": "Pytloun",
+    "short": "Pyt",
+    "department": "Odbor zabezpečení výuky"
+  },
+  {
+    "id": "pri",
+    "firstName": "Miloslav",
+    "lastName": "Přibyl",
+    "short": "Při",
+    "department": "Oddělení dopravní služby",
+    "role": "VO"
+  },
+  {
+    "id": "ber",
+    "firstName": "Lukáš",
+    "lastName": "Bernášek",
+    "short": "Ber",
+    "department": "Oddělení dopravní služby"
+  },
+  {
+    "id": "cis",
+    "firstName": "Kateřina",
+    "lastName": "Císařová",
+    "short": "Cís",
+    "department": "Oddělení dopravní služby"
+  },
+  {
+    "id": "dou",
+    "firstName": "Jindřiška",
+    "lastName": "Doubravová",
+    "short": "Dou",
+    "department": "Oddělení dopravní služby"
+  },
+  {
+    "id": "hab",
+    "firstName": "Milan",
+    "lastName": "Habuda",
+    "short": "Hab",
+    "department": "Oddělení dopravní služby"
+  },
+  {
+    "id": "kac",
+    "firstName": "Petra",
+    "lastName": "Kacálková",
+    "short": "Kac",
+    "department": "Oddělení dopravní služby"
+  },
+  {
+    "id": "vas",
+    "firstName": "Michal",
+    "lastName": "Vašut",
+    "short": "Vaš",
+    "department": "Oddělení dopravní služby"
+  },
+  {
+    "id": "koa",
+    "firstName": "Martin",
+    "lastName": "Kolář",
+    "short": "Koa",
+    "department": "Oddělení informačních systémů a komunikačních technologií",
+    "role": "VO"
+  },
+  {
+    "id": "flx",
+    "firstName": "Jakub",
+    "lastName": "Flax",
+    "short": "Flx",
+    "department": "Oddělení informačních systémů a komunikačních technologií"
+  },
+  {
+    "id": "jav",
+    "firstName": "Magdaléna",
+    "lastName": "Javůrková",
+    "short": "Jav",
+    "department": "Oddělení informačních systémů a komunikačních technologií"
+  },
+  {
+    "id": "kou",
+    "firstName": "Marian",
+    "lastName": "Kouba",
+    "short": "Kou",
+    "department": "Oddělení informačních systémů a komunikačních technologií"
+  },
+  {
+    "id": "lia",
+    "firstName": "Martin",
+    "lastName": "Liška",
+    "short": "Lia",
+    "department": "Oddělení informačních systémů a komunikačních technologií"
+  },
+  {
+    "id": "maz",
+    "firstName": "Zuzana",
+    "lastName": "Mališková",
+    "short": "Maz",
+    "department": "Oddělení informačních systémů a komunikačních technologií"
+  },
+  {
+    "id": "mar",
+    "firstName": "Jan",
+    "lastName": "Markup",
+    "short": "Mar",
+    "department": "Oddělení informačních systémů a komunikačních technologií"
+  },
+  {
+    "id": "mak",
+    "firstName": "Petr",
+    "lastName": "Malík",
+    "short": "Mak",
+    "department": "Oddělení práva a kriminalistiky",
+    "role": "VO"
+  },
+  {
+    "id": "bou",
+    "firstName": "Jaroslava",
+    "lastName": "Boučková",
+    "short": "Bou",
+    "department": "Oddělení práva a kriminalistiky"
+  },
+  {
+    "id": "bul",
+    "firstName": "Jan",
+    "lastName": "Bulíř",
+    "short": "Bul",
+    "department": "Oddělení práva a kriminalistiky"
+  },
+  {
+    "id": "jar",
+    "firstName": "Aleš",
+    "lastName": "Jágr",
+    "short": "Jar",
+    "department": "Oddělení práva a kriminalistiky"
+  },
+  {
+    "id": "kas",
+    "firstName": "Aleš",
+    "lastName": "Kastner",
+    "short": "Kas",
+    "department": "Oddělení práva a kriminalistiky"
+  },
+  {
+    "id": "kos",
+    "firstName": "Josef",
+    "lastName": "Košek",
+    "short": "Koš",
+    "department": "Oddělení práva a kriminalistiky"
+  },
+  {
+    "id": "lis",
+    "firstName": "Alena",
+    "lastName": "Lišková",
+    "short": "Liš",
+    "department": "Oddělení práva a kriminalistiky"
+  },
+  {
+    "id": "pet",
+    "firstName": "Aleš",
+    "lastName": "Petržíla",
+    "short": "Pet",
+    "department": "Oddělení práva a kriminalistiky"
+  },
+  {
+    "id": "ras",
+    "firstName": "Roman",
+    "lastName": "Rašman",
+    "short": "Raš",
+    "department": "Oddělení práva a kriminalistiky"
+  },
+  {
+    "id": "siz",
+    "firstName": "Iveta",
+    "lastName": "Šizlingová",
+    "short": "Šiz",
+    "department": "Oddělení práva a kriminalistiky"
+  },
+  {
+    "id": "her",
+    "firstName": "Jakub",
+    "lastName": "Heřmánek",
+    "short": "Heř",
+    "department": "Oddělení služební přípravy",
+    "role": "VO"
+  },
+  {
+    "id": "bra",
+    "firstName": "Václav",
+    "lastName": "Branný",
+    "short": "Bra",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "han",
+    "firstName": "Marek",
+    "lastName": "Hanuš",
+    "short": "Han",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "hul",
+    "firstName": "Lukáš",
+    "lastName": "Hula",
+    "short": "Hul",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "jad",
+    "firstName": "Jaroslav",
+    "lastName": "Jandák",
+    "short": "Jad",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "kop",
+    "firstName": "Marek",
+    "lastName": "Kopecký",
+    "short": "Kop",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "nov",
+    "firstName": "Leoš",
+    "lastName": "Novák",
+    "short": "Nov",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "sot",
+    "firstName": "Lubomír",
+    "lastName": "Sotulář",
+    "short": "Sot",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "saf",
+    "firstName": "Martin",
+    "lastName": "Šafařík",
+    "short": "Šaf",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "sen",
+    "firstName": "Michal",
+    "lastName": "Šenk",
+    "short": "Šen",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "smo",
+    "firstName": "Vilém",
+    "lastName": "Šmol",
+    "short": "Šmo",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "sta",
+    "firstName": "Roman",
+    "lastName": "Šťastný",
+    "short": "Šťa",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "vav",
+    "firstName": "Zdeněk",
+    "lastName": "Vávra",
+    "short": "Váv",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "win",
+    "firstName": "Tomáš",
+    "lastName": "Winkler",
+    "short": "Win",
+    "department": "Oddělení služební přípravy"
+  },
+  {
+    "id": "jan",
+    "firstName": "Eva",
+    "lastName": "Jandová",
+    "short": "Jan",
+    "department": "Oddělení vnější služby",
+    "role": "VO"
+  },
+  {
+    "id": "cep",
+    "firstName": "Dagmar",
+    "lastName": "Čepicová",
+    "short": "Čep",
+    "department": "Oddělení vnější služby"
+  },
+  {
+    "id": "cer",
+    "firstName": "Veronika",
+    "lastName": "Čermáková",
+    "short": "Čer",
+    "department": "Oddělení vnější služby"
+  },
+  {
+    "id": "tax",
+    "firstName": "Věra",
+    "lastName": "Taxová",
+    "short": "Tax",
+    "department": "Oddělení vnější služby"
+  },
+  {
+    "id": "uhe",
+    "firstName": "Petr",
+    "lastName": "Uher",
+    "short": "Uhe",
+    "department": "Oddělení vnější služby"
+  },
+  {
+    "id": "vod",
+    "firstName": "Martin",
+    "lastName": "Vodňanský",
+    "short": "Vod",
+    "department": "Oddělení vnější služby"
+  },
+  {
+    "id": "vys",
+    "firstName": "Alena",
+    "lastName": "Vyskočilová",
+    "short": "Vys",
+    "department": "Oddělení vnější služby"
+  },
+  {
+    "id": "jed",
+    "firstName": "Martina",
+    "lastName": "Jedličková",
+    "short": "Jed",
+    "department": "Oddělení psychologie"
+  },
+  {
+    "id": "nok",
+    "firstName": "Lucie",
+    "lastName": "Nováková",
+    "short": "Nok",
+    "department": "Oddělení psychologie"
+  }
+]
