@@ -1,141 +1,2985 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Doplní do existujícího index.html načítání samostatných JSON zdrojů.
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f49">
+  <title>Rozvrh 1. A · III. etapa</title>
 
-Vedle index.html budou webem automaticky načítány:
+  <style>
+    :root {
+      --navy: #102f49;
+      --navy-2: #1c4d70;
+      --teal: #147f9c;
+      --gold: #d5a23c;
+      --bg: #f2f6f8;
+      --surface: #ffffff;
+      --text: #1b2c39;
+      --muted: #647684;
+      --line: #d6e0e6;
 
-    data.json            = základní/master databáze
-    schedule.json        = nadřazený aktuální rozvrh
-    events.json          = nadřazené události
-    teachers.json        = nadřazení učitelé, ale kontakty z masteru zůstanou
-    rooms.json           = nadřazené/doplňující místnosti
-    subjects.json        = nadřazené/doplňující předměty
-    subjectPages.json    = nadřazené stránky předmětů
-    changelog.json       = doplňující changelog
-    testy.json           = nadřazené testy
-
-Použití:
-    python pridat_separatni_zdroje.py
-"""
-
-from __future__ import annotations
-
-import shutil
-from datetime import datetime
-from pathlib import Path
-
-
-BASE_DIR = Path(__file__).resolve().parent
-HTML_FILE = BASE_DIR / "index.html"
-
-
-def fail(message: str) -> None:
-    print(f"\nCHYBA: {message}")
-    print("Soubor nebyl upraven.")
-    raise SystemExit(1)
-
-
-def replace_between(
-    text: str,
-    start_marker: str,
-    end_marker: str,
-    replacement: str,
-    label: str,
-) -> str:
-    """
-    Nahradí text mezi dvěma jednoznačnými markery.
-    Není závislý na JavaScriptových závorkách/template stringách.
-    """
-    start = text.find(start_marker)
-
-    if start == -1:
-        fail(f"Nenalezen začátek: {label}")
-
-    end = text.find(end_marker, start)
-
-    if end == -1:
-        fail(f"Nenalezen konec: {label}")
-
-    return (
-        text[:start]
-        + replacement.rstrip()
-        + "\n\n"
-        + text[end:]
-    )
-
-
-def insert_before(
-    text: str,
-    marker: str,
-    content: str,
-    label: str,
-) -> str:
-    count = text.count(marker)
-
-    if count != 1:
-        fail(
-            f"Nenalezeno jednoznačné místo '{label}'. "
-            f"Počet výskytů: {count}."
-        )
-
-    return text.replace(marker, content.rstrip() + "\n\n" + marker, 1)
-
-
-def main() -> None:
-    if not HTML_FILE.exists():
-        fail("Ve stejné složce nebyl nalezen index.html.")
-
-    html = HTML_FILE.read_text(encoding="utf-8")
-
-    if "FLAT_JSON_SOURCES_V1" in html:
-        print("index.html už pravděpodobně obsahuje slučování samostatných zdrojů.")
-        print("Nic nebylo změněno.")
-        return
-
-    original = html
-
-    # -------------------------------------------------------------------------
-    # Opravy několika chybných zápisů, pokud jsou v aktuálním HTML.
-    # Tyto náhrady jsou bezpečné – pokud v HTML nejsou, nic se nestane.
-    # -------------------------------------------------------------------------
-    replacements = {
-        "new Date`${dateString}T12:00:00`)": "new Date(`${dateString}T12:00:00`)",
-        "new Date`${iso}T12:00:00`)": "new Date(`${iso}T12:00:00`)",
-        "new Date`${mobileDate}T12:00:00`)": "new Date(`${mobileDate}T12:00:00`)",
-        "new Date`${week}T12:00:00`)": "new Date(`${week}T12:00:00`)",
-        "new Date`${date}T12:00:00`)": "new Date(`${date}T12:00:00`)",
-        "throw new Error`HTTP ${response.status}`);": "throw new Error(`HTTP ${response.status}`);",
-        '$`#${id}`)?.classList.add("active");': '$(`#${id}`)?.classList.add("active");',
-        '$`#plan-${floorId}`)?.classList.add("active");': '$(`#plan-${floorId}`)?.classList.add("active");',
-        '$`.floor-btn[data-floor="${floorId}"]`)?.classList.add("active");':
-            '$(`.floor-btn[data-floor="${floorId}"]`)?.classList.add("active");',
+      --lesson-bg: #e2f0da;
+      --lesson-line: #4f772d;
+      --break-bg: #e8eff3;
+      --break-line: #607989;
+      --assembly-bg: #d9edf7;
+      --assembly-line: #1478a8;
+      --lunch-bg: #fff0d4;
+      --lunch-line: #b85e09;
+      --service-bg: #ffe2df;
+      --service-line: #b42318;
+      --event-bg: #efe2f7;
+      --event-line: #74439a;
+      --override-bg: #eee4fb;
+      --override-line: #743db1;
+      --test-bg: #d92d20;
+      --test-dark: #8f1610;
+      --radius: 16px;
     }
 
-    for old, new in replacements.items():
-        html = html.replace(old, new)
+    * {
+      box-sizing: border-box;
+    }
 
-    # -------------------------------------------------------------------------
-    # Pomocné funkce pro slučování zdrojů.
-    # Vloží se před validateDatabase().
-    # -------------------------------------------------------------------------
-    merge_layer = r'''
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(20, 127, 156, .13), transparent 33rem),
+        var(--bg);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--teal);
+    }
+
+    .header {
+      color: white;
+      background: linear-gradient(125deg, var(--navy), var(--navy-2));
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .header-inner,
+    main {
+      width: min(1440px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    .header-inner {
+      padding-top: 20px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 50px;
+      height: 50px;
+      place-items: center;
+      color: var(--navy);
+      font-weight: 900;
+      background: var(--gold);
+      border-radius: 14px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+    }
+
+    #subtitle {
+      margin: 4px 0 0;
+      color: #c8d9e6;
+      font-size: .9rem;
+    }
+
+    .badge {
+      padding: 9px 12px;
+      font-size: .84rem;
+      font-weight: 700;
+      text-align: right;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .21);
+      border-radius: 9px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 3px;
+      overflow-x: auto;
+    }
+
+    .nav button,
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 16px;
+      color: #c9d9e5;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav button:hover,
+    .nav button.active,
+    .nav a:hover {
+      color: white;
+      background: rgba(255, 255, 255, .09);
+      border-bottom-color: var(--gold);
+    }
+
+    main {
+      margin-top: 25px;
+      margin-bottom: 60px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--teal);
+      font-size: .76rem;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .hero > p:last-child {
+      max-width: 900px;
+      margin: 9px 0 18px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(16, 47, 73, .05);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      margin-bottom: 17px;
+    }
+
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn,
+    .icon {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      color: var(--navy);
+      font-weight: 750;
+      text-decoration: none;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+
+    .btn:hover,
+    .icon:hover {
+      border-color: var(--teal);
+      box-shadow: 0 4px 12px rgba(20, 127, 156, .16);
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      color: white;
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn:disabled,
+    .icon:disabled {
+      cursor: default;
+      opacity: .42;
+      transform: none;
+    }
+
+    .week-label {
+      min-width: 210px;
+      color: var(--navy);
+      font-weight: 850;
+      text-align: center;
+    }
+
+    .input,
+    .select {
+      width: min(100%, 360px);
+      min-height: 41px;
+      padding: 9px 12px;
+      color: var(--text);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: none;
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(20, 127, 156, .14);
+    }
+
+    /* ROZVRH */
+
+    .schedule-scroll {
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(235px, 1fr));
+      min-width: 1200px;
+      gap: 12px;
+    }
+
+    .day {
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 13px 14px;
+      color: white;
+      background: var(--navy);
+    }
+
+    .day-head strong,
+    .day-head span {
+      display: block;
+    }
+
+    .day-head span {
+      margin-top: 2px;
+      color: #c8d7e4;
+      font-size: .78rem;
+    }
+
+    .day-detail {
+      padding: 7px 9px;
+      color: white;
+      font-size: .77rem;
+      font-weight: 750;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 7px;
+    }
+
+    .timeline,
+    .day-modal-timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .block {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: var(--duration);
+      min-height: 18px;
+      align-items: center;
+      padding: 7px 9px;
+      overflow: hidden;
+      color: var(--text);
+      font-size: .73rem;
+      line-height: 1.15;
+      text-align: left;
+      border: 0;
+      border-left: 4px solid;
+    }
+
+    button.block {
+      cursor: pointer;
+    }
+
+    .block.has-test {
+      padding-top: 28px;
+    }
+
+    .block.has-override:not(.has-test) {
+      padding-top: 27px;
+    }
+
+    .block-content {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding-bottom: 8px;
+    }
+
+    .block-title {
+      display: -webkit-box;
+      overflow: hidden;
+      font-weight: 850;
+      line-height: 1.18;
+      overflow-wrap: anywhere;
+      text-overflow: ellipsis;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .block-title small {
+      font-size: .67rem;
+      font-weight: 600;
+      opacity: .82;
+    }
+
+    .block-time {
+      position: absolute;
+      right: 8px;
+      bottom: 6px;
+      max-width: 55%;
+      padding-left: 5px;
+      overflow: hidden;
+      font-size: .66rem;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      background: inherit;
+      opacity: .88;
+    }
+
+    .test-marker,
+    .override-marker {
+      position: absolute;
+      z-index: 3;
+      display: inline-flex;
+      min-height: 18px;
+      align-items: center;
+      padding: 2px 6px;
+      color: white;
+      font-size: .59rem;
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+      border-radius: 99px;
+    }
+
+    .test-marker {
+      top: 5px;
+      right: 6px;
+      background: var(--test-bg);
+      border: 1px solid rgba(255, 255, 255, .8);
+    }
+
+    .override-marker {
+      top: 5px;
+      left: 7px;
+      background: var(--override-line);
+    }
+
+    .block.lesson {
+      color: #254b16;
+      background: var(--lesson-bg);
+      border-color: var(--lesson-line);
+    }
+
+    .block.break {
+      color: #506572;
+      background: var(--break-bg);
+      border-color: var(--break-line);
+    }
+
+    .block.assembly,
+    .block.preparation {
+      color: #07567c;
+      font-weight: 750;
+      background: var(--assembly-bg);
+      border-color: var(--assembly-line);
+    }
+
+    .block.lunch,
+    .block.meal {
+      color: #834300;
+      font-weight: 800;
+      background: var(--lunch-bg);
+      border-color: var(--lunch-line);
+    }
+
+    .block.service-end {
+      color: #8c1912;
+      background: var(--service-bg);
+      border-color: var(--service-line);
+    }
+
+    .block.event {
+      color: #64378a;
+      font-weight: 800;
+      background: var(--event-bg);
+      border-color: var(--event-line);
+    }
+
+    .block.override {
+      color: #4e2878;
+      background: var(--override-bg);
+      border-color: var(--override-line);
+    }
+
+    .lunch-block {
+      position: relative;
+      display: block;
+      height: 75px;
+      min-height: 75px;
+      padding: 8px 10px 30px;
+    }
+
+    .lunch-main {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .lunch-overlay-button {
+      position: absolute;
+      right: 6px;
+      bottom: 5px;
+      left: 6px;
+      height: 18px;
+      overflow: hidden;
+      color: #07567c;
+      font-size: .62rem;
+      font-weight: 850;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      background: #d9edf7;
+      border: 1px solid #1478a8;
+      border-radius: 4px;
+    }
+
+    .day-event {
+      display: flex;
+      min-height: 310px;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      color: #64378a;
+      text-align: center;
+      background:
+        radial-gradient(circle at top right, rgba(116, 67, 154, .15), transparent 13rem),
+        var(--event-bg);
+      border-left: 5px solid var(--event-line);
+    }
+
+    .day-event-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      margin: 0 auto 13px;
+      color: white;
+      font-size: 1.55rem;
+      font-weight: 900;
+      background: var(--event-line);
+      border-radius: 50%;
+    }
+
+    .day-event h3 {
+      color: #5b2d81;
+    }
+
+    .day-event p {
+      max-width: 280px;
+      margin: 8px auto 0;
+      color: #704895;
+      font-size: .83rem;
+      font-weight: 650;
+      line-height: 1.45;
+    }
+
+    .day-event-label {
+      display: inline-block;
+      padding: 4px 8px;
+      margin-bottom: 9px;
+      color: #64378a;
+      font-size: .67rem;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, .6);
+      border: 1px solid rgba(116, 67, 154, .26);
+      border-radius: 99px;
+    }
+
+    /* KARTY A TESTY */
+
+    .teacher-grid,
+    .subject-grid,
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .teacher-card,
+    .subject-card,
+    .test-card {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      padding: 14px;
+      color: var(--text);
+      text-align: left;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .test-card {
+      display: block;
+      border-left: 5px solid var(--test-bg);
+    }
+
+    .teacher-card:hover,
+    .subject-card:hover,
+    .test-card:hover {
+      border-color: var(--teal);
+      box-shadow: 0 10px 24px rgba(16, 47, 73, .1);
+    }
+
+    .test-card:hover {
+      border-color: var(--test-bg);
+    }
+
+    .avatar,
+    .subject-avatar {
+      display: grid;
+      flex: 0 0 auto;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      color: white;
+      font-size: .8rem;
+      font-weight: 900;
+      background: linear-gradient(145deg, var(--teal), var(--navy));
+      border-radius: 50%;
+    }
+
+    .subject-avatar {
+      border-radius: 10px;
+    }
+
+    .teacher-card strong,
+    .subject-card strong {
+      display: block;
+      color: var(--navy);
+    }
+
+    .teacher-card small,
+    .subject-card small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .test-card-date {
+      color: var(--test-dark);
+      font-size: .76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .test-card h3 {
+      margin: 7px 0;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .test-card p {
+      margin: 5px 0;
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.4;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 3px 7px;
+      color: #175d76;
+      font-size: .71rem;
+      background: #d8eff5;
+      border-radius: 99px;
+    }
+
+    .link-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .subject-link,
+    .lesson-link,
+    .map-link {
+      display: inline-flex;
+      min-height: 31px;
+      align-items: center;
+      padding: 5px 9px;
+      color: #075f7b;
+      font-size: .8rem;
+      font-weight: 850;
+      background: #d8eff5;
+      border: 1px solid #a6d7e5;
+      border-radius: 99px;
+    }
+
+    .subject-link:hover,
+    .lesson-link:hover,
+    .map-link:hover {
+      color: white;
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    /* SLUŽBY, MAPY A TABULKY */
+
+    .service-top,
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .service-card,
+    .section,
+    .map-side {
+      padding: 20px;
+    }
+
+    .duty-list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .duty-list li {
+      padding: 11px 12px;
+      line-height: 1.4;
+      background: #f4f8fa;
+      border-left: 4px solid var(--teal);
+      border-radius: 7px;
+    }
+
+    .map-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .floor-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .floor-btn {
+      padding: 10px;
+      color: var(--navy);
+      font-weight: 750;
+      text-align: left;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .floor-btn.active {
+      color: white;
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .map-stage {
+      padding: 16px;
+      overflow: auto;
+      background: #e8eef1;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .map-photo {
+      display: none;
+      min-width: 680px;
+      max-width: 100%;
+      height: auto;
+      background: white;
+    }
+
+    .map-photo.active {
+      display: block;
+    }
+
+    .map-info {
+      margin-top: 12px;
+      color: var(--navy);
+      font-size: .9rem;
+      font-weight: 750;
+      text-align: center;
+    }
+
+    .table-wrap {
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .91rem;
+    }
+
+    th,
+    td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--navy);
+      font-size: .78rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      background: #edf4f7;
+    }
+
+    .regime-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #edf1f4;
+    }
+
+    .regime-time {
+      color: var(--teal);
+      font-weight: 850;
+    }
+
+    .changelog-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .change-entry {
+      padding: 17px;
+    }
+
+    .change-entry time {
+      color: var(--teal);
+      font-size: .82rem;
+      font-weight: 850;
+    }
+
+    /* MODAL */
+
+    .overlay {
+      position: fixed;
+      z-index: 50;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(7, 25, 39, .65);
+      backdrop-filter: blur(3px);
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(760px, 100%);
+      max-height: calc(100vh - 36px);
+      overflow: auto;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 25px 72px rgba(0, 0, 0, .35);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 21px 22px 16px;
+      color: white;
+      background: linear-gradient(125deg, var(--navy), var(--navy-2));
+    }
+
+    .modal-head h2 {
+      color: white;
+      font-size: 1.35rem;
+    }
+
+    .modal-head p {
+      margin: 5px 0 0;
+      color: #c9d8e5;
+      font-size: .88rem;
+    }
+
+    .close {
+      width: 34px;
+      height: 34px;
+      color: white;
+      font-size: 1.35rem;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 8px;
+    }
+
+    .modal-body {
+      padding: 21px 22px 24px;
+    }
+
+    .detail {
+      display: grid;
+      grid-template-columns: 175px 1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .detail dt,
+    .detail dd {
+      padding: 11px 13px;
+      margin: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail dt {
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 750;
+      background: #f7f9fb;
+    }
+
+    .detail dd {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .teacher-link {
+      padding: 0;
+      color: var(--teal);
+      font-weight: 800;
+      text-decoration: underline;
+      background: transparent;
+      border: 0;
+    }
+
+    .notice,
+    .callout {
+      padding: 13px 15px;
+      color: #455967;
+      font-size: .9rem;
+      line-height: 1.5;
+      background: #eaf5f9;
+      border: 1px solid #cce5ef;
+      border-radius: 11px;
+    }
+
+    .notice {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .test-callout {
+      margin-top: 15px;
+      color: var(--test-dark);
+      background: #fff0ef;
+      border-left: 5px solid var(--test-bg);
+    }
+
+    .override-callout {
+      margin-top: 15px;
+      background: var(--override-bg);
+      border-left: 5px solid var(--override-line);
+    }
+
+    .test-topics {
+      padding-left: 20px;
+      margin: 9px 0 0;
+    }
+
+    .loading {
+      padding: 48px 20px;
+      color: var(--muted);
+      text-align: center;
+      background: white;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
+
+    .file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    footer {
+      padding: 22px;
+      color: #bdccd7;
+      font-size: .83rem;
+      text-align: center;
+      background: var(--navy);
+    }
+
+    footer a {
+      margin-left: 8px;
+      color: white;
+      font-weight: 750;
+    }
+
+
+    /* ROZVRH_TYDEN_MOBIL_SLZBY_V1 */
+
+    .mobile-day-panel {
+      display: none;
+      overflow: hidden;
+      margin: 14px 0;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .mobile-day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px;
+      color: white;
+      background: var(--navy);
+    }
+
+    .mobile-day-header h3 {
+      color: white;
+      font-size: 1.05rem;
+    }
+
+    .mobile-day-header p {
+      margin: 4px 0 0;
+      color: #c8d7e4;
+      font-size: .82rem;
+    }
+
+    .mobile-day-timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-table-title {
+      margin: 24px 0 11px;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+
+    .service-current-row td {
+      font-weight: 850;
+      background: #e8f6fa;
+    }
+
+
+    /* MOBILNI_SIPKY_DNI_V1 */
+    .mobile-day-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mobile-day-arrow {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 900;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .28);
+      border-radius: 7px;
+    }
+
+    .mobile-day-arrow:disabled {
+      cursor: default;
+      opacity: .35;
+    }
+
+    @media (max-width: 900px) {
+      .map-layout,
+      .two-col,
+      .service-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner,
+      main {
+        width: min(100% - 20px, 1440px);
+      }
+
+      .top {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .week-grid {
+        min-width: 1100px;
+      }
+
+      .mobile-day-panel {
+        display: block;
+      }
+
+      /*
+        Na mobilu je hlavním zobrazením jedna karta aktuálního
+        nebo nejbližšího následujícího dne.
+      */
+      .schedule-scroll {
+        display: none;
+      }
+
+      .detail {
+        grid-template-columns: 1fr;
+      }
+
+      .detail dt {
+        padding-bottom: 4px;
+        border-bottom: 0;
+      }
+
+      .detail dd {
+        padding-top: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="top">
+        <div class="brand">
+          <div class="brand-mark">1.A</div>
+          <div>
+            <h1>Rozvrh 1. A</h1>
+            <p id="subtitle">III. etapa · rozvrh, lektoři a orientace</p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+          <div class="badge" id="home-badge">
+            Kmenová učebna: 130<br>
+            Školská budova
+          </div>
+
+          <button class="btn" id="load-local-data" type="button">
+            Načíst JSON
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="active" data-view="schedule" type="button">Rozvrh</button>
+        <button data-view="tests" type="button">Testy</button>
+        <button data-view="teachers" type="button">Lektoři</button>
+        <button data-view="subjects" type="button">Předměty</button>
+        <button data-view="services" type="button">Služby</button>
+        <button data-view="maps" type="button">Mapy U1</button>
+        <button data-view="study" type="button">Harmonogram</button>
+        <button data-view="regime" type="button">Denní režim</button>
+        <a
+          href="https://drive.google.com/drive/u/0/folders/17ioOn37-nscbrhzH9aTJPuMKuuDlyWuV"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Materiály a scripta ↗
+        </a>
+                <a
+          href="https://petrvrana.cz/zop/konec/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Odpočet ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="schedule">
+      <div class="hero">
+        <p class="eyebrow">Aktuální plán výuky</p>
+        <h2>Týdenní rozvrh</h2>
+        <p>
+          Kliknutím na výuku otevřete detail hodiny, testu, lektora nebo předmětu.
+        </p>
+      </div>
+
+      <div class="card toolbar">
+        <div class="group">
+          <button class="icon" id="prev-week" type="button">←</button>
+          <div class="week-label" id="week-label">Načítání…</div>
+          <button class="icon" id="next-week" type="button">→</button>
+          <button class="btn" id="first-week" type="button">První týden</button>
+        </div>
+
+        <input
+          class="input"
+          id="schedule-search"
+          type="search"
+          placeholder="Hledat předmět, lektora nebo místnost…"
+        >
+      </div>
+
+
+      <div class="mobile-day-panel">
+        <div class="mobile-day-header">
+          <div>
+            <h3 id="mobile-day-title">Aktuální den</h3>
+            <p id="mobile-day-subtitle">Načítání…</p>
+          </div>
+
+          <div class="mobile-day-actions">
+            <button
+              class="mobile-day-arrow"
+              id="mobile-day-prev"
+              type="button"
+              title="Předchozí dostupný den"
+              aria-label="Předchozí dostupný den"
+            >
+              ←
+            </button>
+
+            <button class="day-detail" id="mobile-day-detail" type="button">
+              Detail dne
+            </button>
+
+            <button
+              class="mobile-day-arrow"
+              id="mobile-day-next"
+              type="button"
+              title="Následující dostupný den"
+              aria-label="Následující dostupný den"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <div class="mobile-day-timeline" id="mobile-day-timeline"></div>
+      </div>
+
+      <div class="schedule-scroll">
+        <div id="schedule-root" class="loading">Načítám rozvrh…</div>
+      </div>
+
+      <div class="notice">
+        <strong>Legenda:</strong>
+        <span>Zeleně výuka · fialově změna · červeně test · modře režim dne · oranžově oběd.</span>
+      </div>
+    </section>
+
+    <section class="view" id="tests">
+      <div class="hero">
+        <p class="eyebrow">Přehled ověřování znalostí</p>
+        <h2>Nadcházející testy</h2>
+        <p>
+          Testy se čtou z <code>data.json</code> i z volitelného souboru
+          <code>testy.json</code>.
+        </p>
+      </div>
+
+      <div id="tests-root" class="test-grid"></div>
+    </section>
+
+    <section class="view" id="teachers">
+      <div class="hero">
+        <p class="eyebrow">Lektoři a předměty</p>
+        <h2>Lektoři</h2>
+      </div>
+
+      <div class="card toolbar">
+        <input
+          class="input"
+          id="teacher-search"
+          type="search"
+          placeholder="Např. Mašín, Šiz, PRA…"
+        >
+
+        <select class="select" id="department-filter">
+          <option value="">Všechna oddělení</option>
+        </select>
+      </div>
+
+      <div id="teacher-root" class="teacher-grid"></div>
+    </section>
+
+    <section class="view" id="subjects">
+      <div class="hero">
+        <p class="eyebrow">Stálé poznámky a materiály</p>
+        <h2>Předměty</h2>
+      </div>
+
+      <div id="subject-root" class="subject-grid"></div>
+    </section>
+
+    <section class="view" id="services">
+      <div class="hero">
+        <p class="eyebrow">Povinnosti a rozpis</p>
+        <h2>Služby</h2>
+      </div>
+
+      <div id="services-root" class="loading">Načítám služby…</div>
+    </section>
+
+    <section class="view" id="maps">
+      <div class="hero">
+        <p class="eyebrow">Budova U1</p>
+        <h2>Plánky kanceláří</h2>
+      </div>
+
+      <div class="map-layout">
+        <aside class="card map-side">
+          <h3>Výběr podlaží</h3>
+          <p id="map-selected">U1 · 1. podlaží</p>
+
+          <div class="floor-list">
+            <button class="floor-btn active" data-floor="patro-1" type="button">
+              U1 · 1. podlaží
+            </button>
+            <button class="floor-btn" data-floor="patro-2" type="button">
+              U1 · 2. podlaží
+            </button>
+            <button class="floor-btn" data-floor="suterén" type="button">
+              U1 · suterén
+            </button>
+          </div>
+        </aside>
+
+        <div class="map-stage">
+          <img id="plan-suterén" class="map-photo" src="foto/planky/1.png" alt="Budova U1 – suterén">
+          <img id="plan-patro-1" class="map-photo active" src="foto/planky/2.png" alt="Budova U1 – první podlaží">
+          <img id="plan-patro-2" class="map-photo" src="foto/planky/3.png" alt="Budova U1 – druhé podlaží">
+
+          <div class="map-info" id="map-info">
+            Aktuálně zobrazeno: U1 · 1. podlaží.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="study">
+      <div class="hero">
+        <p class="eyebrow">Studijní plán</p>
+        <h2>Harmonogram studia</h2>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kalendářní týden</th>
+              <th>Výukový týden</th>
+              <th>Termín</th>
+              <th>Událost</th>
+              <th>Hodin výuky</th>
+            </tr>
+          </thead>
+          <tbody id="study-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="regime">
+      <div class="hero">
+        <p class="eyebrow">Organizace dne</p>
+        <h2>Denní režim</h2>
+      </div>
+
+      <div id="regime-root" class="loading">Načítám informace…</div>
+    </section>
+
+    <section class="view" id="changelog">
+      <div class="hero">
+        <p class="eyebrow">Historie změn</p>
+        <h2>Changelog</h2>
+      </div>
+
+      <div id="changelog-root" class="changelog-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    Rozvrh 1. A · III. etapa
+    <a href="#changelog" id="changelog-link">Changelog</a>
+  </footer>
+
+  <div class="overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">Detail</h2>
+          <p id="modal-subtitle"></p>
+        </div>
+        <button class="close" id="modal-close" type="button">×</button>
+      </div>
+
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <input
+    class="file-input"
+    id="data-file-input"
+    type="file"
+    accept=".json,application/json"
+  >
+
+  <input
+    class="file-input"
+    id="tests-file-input"
+    type="file"
+    accept=".json,application/json"
+  >
+
+  <script>
+    "use strict";
+
+    const DAYS = ["Pondělí", "Úterý", "Středa", "Čtvrtek", "Pátek"];
+    const STORAGE_KEY = "rozvrh-1a-data-v12";
+
+    let DB = null;
+    let weekIndex = 0;
+
+    const $ = (selector, parent = document) => parent.querySelector(selector);
+    const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+
+    function escapeHtml(value = "") {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function getById(collection, id) {
+      return (collection || []).find(item => item.id === id);
+    }
+
+    function subject(id) {
+      return getById(DB.subjects, id);
+    }
+
+    function canonicalTeacherId(id) {
+      /*
+        Ve starších datech byla Eva Jandová pod ID jand.
+        Nový samostatný teachers.json může používat ID jan,
+        které odpovídá zkratce Jan.
+      */
+      return id === "jan" ? "jand" : id;
+    }
+
+    function teacher(id) {
+      const canonical = canonicalTeacherId(id);
+
+      return (
+        getById(DB.teachers, canonical) ||
+        getById(DB.teachers, id) ||
+        getById(DB.teachers, canonical === "jand" ? "jan" : canonical)
+      );
+    }
+
+    function room(id) {
+      return getById(DB.rooms, id);
+    }
+
+    function building(id) {
+      return getById(DB.buildings, id);
+    }
+
+    function subjectPage(id) {
+      return getById(DB.subjectPages || [], id);
+    }
+
+    function teacherName(item) {
+      return [
+        item?.rank,
+        item?.title,
+        item?.firstName,
+        item?.lastName
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function teacherShortNames(ids = []) {
+      return ids
+        .map(teacher)
+        .filter(Boolean)
+        .map(item => item.short)
+        .join(", ");
+    }
+
+    function teacherFullNames(ids = []) {
+      return ids
+        .map(teacher)
+        .filter(Boolean)
+        .map(teacherName)
+        .join(", ");
+    }
+
+    function roomNames(ids = []) {
+      return ids
+        .map(room)
+        .filter(Boolean)
+        .map(item => item.name)
+        .join(" · ");
+    }
+
+    function floorName(buildingId, floorId) {
+      return building(buildingId)?.floors?.find(
+        item => item.id === floorId
+      )?.label || "";
+    }
+
+    function toIso(date) {
+      const offset = date.getTimezoneOffset();
+      return new Date(date.getTime() - offset * 60000)
+        .toISOString()
+        .slice(0, 10);
+    }
+
+    function parseDate(dateString) {
+      return new Date(`${dateString}T12:00:00`);
+    }
+
+    function addDays(date, count) {
+      const result = new Date(date);
+      result.setDate(result.getDate() + count);
+      return result;
+    }
+
+    function monday(dateString) {
+      const date = parseDate(dateString);
+      const weekday = date.getDay() || 7;
+      date.setDate(date.getDate() - weekday + 1);
+      return date;
+    }
+
+    function czechDate(dateString) {
+      return new Intl.DateTimeFormat("cs-CZ", {
+        day: "numeric",
+        month: "numeric",
+        year: "numeric"
+      }).format(parseDate(dateString));
+    }
+
+    function timeToMinutes(value) {
+      if (!value || !/^\d{2}:\d{2}$/.test(value)) return null;
+      const [hours, minutes] = value.split(":").map(Number);
+      return hours * 60 + minutes;
+    }
+
+    function duration(start, end) {
+      const from = timeToMinutes(start);
+      const to = timeToMinutes(end);
+      if (from === null || to === null) return null;
+      return Math.max(0, to - from);
+    }
+
+    function timelineSegment(id) {
+      return (DB.timeline?.segments || []).find(item => item.id === id);
+    }
+
+    function lessonTime(item) {
+      const first = timelineSegment(item.daySlots.from);
+      const last = timelineSegment(item.daySlots.to);
+
+      return {
+        start: first?.start || "",
+        end: last?.end || "",
+        pending: Boolean(
+          first?.timePending ||
+          last?.timePending ||
+          !first?.start ||
+          !last?.end
+        )
+      };
+    }
+
+    function dayOrder(item) {
+      const from = Number(item.daySlots?.from) + 1;
+      const to = Number(item.daySlots?.to) + 1;
+
+      return from === to
+        ? `${from}. vyučovací hodina dne`
+        : `${from}.–${to}. vyučovací hodina dne`;
+    }
+
+    function curriculumOrder(item) {
+      const from = Number(item.curriculumHours?.from);
+      const to = Number(item.curriculumHours?.to);
+
+      if (!Number.isFinite(from) || !Number.isFinite(to)) {
+        return "Není uvedeno";
+      }
+
+      return from === to
+        ? `${from}. hodina předmětu`
+        : `${from}.–${to}. hodina předmětu`;
+    }
+
+    function lessonSortKey(item) {
+      return `${item.date}-${String(item.daySlots?.from ?? 99).padStart(2, "0")}`;
+    }
+
+    function isDateInside(date, from, to) {
+      return (!from || date >= from) && (!to || date <= to);
+    }
+
+    function lessonLocation(item) {
+      return item.effectiveLocationLabel || roomNames(item.roomIds);
+    }
+
+    function effectiveSchedule() {
+      const result = (DB.schedule || []).map(item => ({
+        ...item,
+        teacherIds: [...(item.teacherIds || [])],
+        roomIds: [...(item.roomIds || [])],
+        explicitTestId: item.testId || "",
+        effectiveLocationLabel: "",
+        periodRuleNote: "",
+        isOverride: false,
+        overrideReason: ""
+      }));
+
+      for (const override of DB.scheduleOverrides || []) {
+        if (override.enabled === false) continue;
+
+        const index = result.findIndex(item =>
+          item.date === override.date &&
+          Number(item.daySlots?.from) === Number(override.daySlots?.from) &&
+          Number(item.daySlots?.to) === Number(override.daySlots?.to)
+        );
+
+        if (override.action === "cancel") {
+          if (index !== -1) result.splice(index, 1);
+          continue;
+        }
+
+        const original = index !== -1 ? result[index] : null;
+
+        const replacement = {
+          ...(original || {}),
+          id: original?.id || override.id,
+          type: "lesson",
+          date: override.date,
+          subjectId: override.subjectId,
+          teacherIds: [...(override.teacherIds || [])],
+          roomIds: [...(override.roomIds || original?.roomIds || [])],
+          curriculumHours: override.curriculumHours ||
+            original?.curriculumHours ||
+            { from: 0, to: 0 },
+          daySlots: { ...override.daySlots },
+          note: override.note || "",
+          explicitTestId: override.testId || original?.explicitTestId || "",
+          isOverride: true,
+          overrideReason: override.reason || "Operativní změna rozvrhu"
+        };
+
+        if (override.action === "replace") {
+          if (index !== -1) {
+            result[index] = replacement;
+          } else {
+            result.push(replacement);
+          }
+        }
+
+        if (override.action === "add") {
+          result.push(replacement);
+        }
+      }
+
+      for (const lesson of result) {
+        for (const rule of DB.subjectPeriodRules || []) {
+          if (
+            rule.enabled !== false &&
+            rule.subjectId === lesson.subjectId &&
+            isDateInside(lesson.date, rule.dateFrom, rule.dateTo)
+          ) {
+            if (Array.isArray(rule.roomIds) && rule.roomIds.length) {
+              lesson.roomIds = [...rule.roomIds];
+            }
+
+            lesson.effectiveLocationLabel = rule.locationLabel || "";
+            lesson.periodRuleNote = rule.note || "";
+          }
+        }
+      }
+
+      return result.sort((a, b) =>
+        lessonSortKey(a).localeCompare(lessonSortKey(b))
+      );
+    }
+
+    function eventsForDay(date) {
+      return (DB.events || []).filter(item => item.date === date);
+    }
+
+    function fullDayEventsForDay(date) {
+      return eventsForDay(date).filter(event =>
+        event.allDay === true ||
+        event.type === "statni-svatek" ||
+        event.type === "volno"
+      );
+    }
+
+    function createFullDayEventView(events) {
+      const title = events
+        .map(event => event.title || "Celodenní událost")
+        .join(" · ");
+
+      const holiday = events.some(event => event.type === "statni-svatek");
+      const leave = events.some(event => event.type === "volno");
+
+      const label = holiday
+        ? "Státní svátek"
+        : leave
+          ? "Volno"
+          : "Celodenní událost";
+
+      const icon = holiday ? "★" : leave ? "✓" : "●";
+
+      const description = holiday
+        ? "V tento den neprobíhá standardní výuka ani běžný denní režim."
+        : leave
+          ? "Řádná dovolená – v tento den neprobíhá standardní výuka ani běžný denní režim."
+          : "Běžný denní režim ani výuka se v tento den nezobrazují.";
+
+      return `
+        <section class="day-event">
+          <div>
+            <div class="day-event-icon">${icon}</div>
+            <span class="day-event-label">${escapeHtml(label)}</span>
+            <h3>${escapeHtml(title)}</h3>
+            <p>${escapeHtml(description)}</p>
+          </div>
+        </section>
+      `;
+    }
+
+    function mergeTests(baseTests = [], externalTests = []) {
+      const byId = new Map();
+
+      for (const test of baseTests) {
+        if (test?.id) byId.set(String(test.id), test);
+      }
+
+      for (const test of externalTests) {
+        if (test?.id) byId.set(String(test.id), test);
+      }
+
+      return [...byId.values()].sort((a, b) => {
+        const left = `${a.date || ""}-${String(a.daySlots?.from ?? 99).padStart(2, "0")}`;
+        const right = `${b.date || ""}-${String(b.daySlots?.from ?? 99).padStart(2, "0")}`;
+        return left.localeCompare(right);
+      });
+    }
+
+    function parseTestsFile(content) {
+      if (Array.isArray(content)) return content;
+      if (content && Array.isArray(content.tests)) return content.tests;
+
+      throw new Error(
+        "testy.json musí obsahovat pole testů nebo objekt s polem tests."
+      );
+    }
+
+    async function loadExternalTests() {
+      try {
+        const response = await fetch("./testy.json", {
+          cache: "no-store"
+        });
+
+        if (response.status === 404) return [];
+        if (!response.ok) return [];
+
+        return parseTestsFile(await response.json());
+      } catch (error) {
+        console.warn("testy.json nebyl načten:", error);
+        return [];
+      }
+    }
+
+    function buildTestPlacements() {
+      const lessons = effectiveSchedule();
+      const tests = (DB.tests || []).filter(test => test.enabled !== false);
+      const placements = new Map();
+
+      function place(lesson, test, options = {}) {
+        if (!lesson || placements.has(lesson.id)) return;
+
+        placements.set(lesson.id, {
+          test,
+          moved: Boolean(options.moved),
+          manual: Boolean(options.manual)
+        });
+      }
+
+      for (const lesson of lessons) {
+        if (!lesson.explicitTestId) continue;
+
+        const test = tests.find(item =>
+          String(item.id) === String(lesson.explicitTestId)
+        );
+
+        if (test) place(lesson, test, { manual: true });
+      }
+
+      for (const test of tests) {
+        const alreadyPlaced = [...placements.values()].some(
+          placement => String(placement.test.id) === String(test.id)
+        );
+
+        if (alreadyPlaced) continue;
+
+        const direct = lessons.find(lesson =>
+          lesson.date === test.date &&
+          lesson.subjectId === test.subjectId &&
+          Number(lesson.daySlots?.from) === Number(test.daySlots?.from) &&
+          Number(lesson.daySlots?.to) === Number(test.daySlots?.to)
+        );
+
+        if (direct) {
+          place(direct, test);
+          continue;
+        }
+
+        const original = (DB.schedule || []).find(lesson =>
+          lesson.date === test.date &&
+          lesson.subjectId === test.subjectId &&
+          Number(lesson.daySlots?.from) === Number(test.daySlots?.from) &&
+          Number(lesson.daySlots?.to) === Number(test.daySlots?.to)
+        );
+
+        if (original) {
+          const nextSameSubject = lessons.find(lesson =>
+            lesson.subjectId === test.subjectId &&
+            lessonSortKey(lesson) > lessonSortKey(original)
+          );
+
+          if (nextSameSubject) {
+            place(nextSameSubject, test, { moved: true });
+          }
+        }
+      }
+
+      return placements;
+    }
+
+    function testPlacementForLesson(lesson) {
+      return buildTestPlacements().get(lesson.id) || null;
+    }
+
+    function testLesson(test) {
+      const placements = buildTestPlacements();
+
+      for (const [lessonId, placement] of placements.entries()) {
+        if (String(placement.test.id) === String(test.id)) {
+          return effectiveSchedule().find(item => item.id === lessonId) || null;
+        }
+      }
+
+      return effectiveSchedule().find(lesson =>
+        lesson.date === test.date &&
+        lesson.subjectId === test.subjectId &&
+        Number(lesson.daySlots?.from) === Number(test.daySlots?.from) &&
+        Number(lesson.daySlots?.to) === Number(test.daySlots?.to)
+      ) || null;
+    }
+
+    function lessonsForDay(date) {
+      return effectiveSchedule()
+        .filter(item => item.date === date)
+        .sort((a, b) => Number(a.daySlots.from) - Number(b.daySlots.from));
+    }
+
+    function cssClassFor(type) {
+      return {
+        assembly: "assembly",
+        preparation: "preparation",
+        break: "break",
+        lunch: "lunch",
+        meal: "meal",
+        "service-end": "service-end"
+      }[type] || "break";
+    }
+
+    function createStandardBlock({
+      cssClass,
+      titleHtml,
+      start = "",
+      end = "",
+      lessonId = "",
+      isOverride = false,
+      testPlacement = null
+    }) {
+      const calculatedDuration = duration(start, end);
+      const height = calculatedDuration === null
+        ? 46
+        : Math.max(18, calculatedDuration || 18);
+
+      const time = start && end ? `${start}–${end}` : "čas doplnit";
+
+      const markers =
+        (isOverride
+          ? `<span class="override-marker">ZMĚNA</span>`
+          : "") +
+        (testPlacement
+          ? `<span class="test-marker">${
+              testPlacement.moved ? "! TEST · PŘESUN" : "! TEST"
+            }</span>`
+          : "");
+
+      const content = `
+        ${markers}
+        <span class="block-content">
+          <span class="block-title">${titleHtml}</span>
+        </span>
+        <span class="block-time">${escapeHtml(time)}</span>
+      `;
+
+      if (lessonId) {
+        return `
+          <button
+            class="block ${cssClass} ${isOverride ? "has-override" : ""} ${testPlacement ? "has-test" : ""}"
+            style="--duration:${height}px"
+            type="button"
+            data-lesson="${escapeHtml(lessonId)}"
+          >
+            ${content}
+          </button>
+        `;
+      }
+
+      return `
+        <div class="block ${cssClass}" style="--duration:${height}px">
+          ${content}
+        </div>
+      `;
+    }
+
+    function createLunchBlock(lunch, transition) {
+      return `
+        <div class="block lunch lunch-block">
+          <div class="lunch-main">
+            <span>${escapeHtml(lunch.shortLabel || lunch.label)}</span>
+            <span>${escapeHtml(lunch.start)}–${escapeHtml(lunch.end)}</span>
+          </div>
+
+          ${
+            transition
+              ? `
+                <button
+                  class="lunch-overlay-button"
+                  type="button"
+                  data-segment="${escapeHtml(transition.id)}"
+                >
+                  ${escapeHtml(transition.shortLabel || transition.label)}
+                  ${escapeHtml(transition.start)}–${escapeHtml(transition.end)}
+                </button>
+              `
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    function makeTimeline(date) {
+      const fullDayEvents = fullDayEventsForDay(date);
+
+      if (fullDayEvents.length) {
+        return createFullDayEventView(fullDayEvents);
+      }
+
+      const query = $("#schedule-search").value
+        .trim()
+        .toLocaleLowerCase("cs-CZ");
+
+      const lessons = lessonsForDay(date).filter(item => {
+        if (!query) return true;
+
+        const searchable = [
+          subject(item.subjectId)?.short || "",
+          subject(item.subjectId)?.name || "",
+          teacherFullNames(item.teacherIds),
+          lessonLocation(item),
+          item.note || ""
+        ]
+          .join(" ")
+          .toLocaleLowerCase("cs-CZ");
+
+        return searchable.includes(query);
+      });
+
+      const lessonsAtSlot = new Map(
+        lessons.map(item => [Number(item.daySlots.from), item])
+      );
+
+      const eventsAtTime = new Map(
+        eventsForDay(date)
+          .filter(event => event.allDay !== true)
+          .map(event => [event.start, event])
+      );
+
+      const transition = timelineSegment("afternoon-transition");
+      const blocks = [];
+
+      for (const segment of DB.timeline.segments) {
+        if (segment.id === "afternoon-transition") continue;
+
+        if (typeof segment.id === "number") {
+          const lesson = lessonsAtSlot.get(segment.id);
+
+          if (!lesson) continue;
+
+          const sub = subject(lesson.subjectId);
+          const time = lessonTime(lesson);
+
+          blocks.push(
+            createStandardBlock({
+              cssClass: lesson.isOverride ? "override" : "lesson",
+              titleHtml: `
+                ${escapeHtml(sub?.short || lesson.subjectId)}
+                · ${escapeHtml(teacherShortNames(lesson.teacherIds))}
+                <small>· ${escapeHtml(lessonLocation(lesson))}</small>
+              `,
+              start: time.start,
+              end: time.end,
+              lessonId: lesson.id,
+              isOverride: lesson.isOverride,
+              testPlacement: testPlacementForLesson(lesson)
+            })
+          );
+
+          continue;
+        }
+
+        const event = eventsAtTime.get(segment.start);
+
+        if (event) {
+          blocks.push(
+            createStandardBlock({
+              cssClass: "event",
+              titleHtml: escapeHtml(event.title),
+              start: event.start,
+              end: event.end
+            })
+          );
+
+          continue;
+        }
+
+        if (segment.id === "lunch") {
+          blocks.push(createLunchBlock(segment, transition));
+          continue;
+        }
+
+        blocks.push(
+          createStandardBlock({
+            cssClass: cssClassFor(segment.type),
+            titleHtml: escapeHtml(segment.shortLabel || segment.label),
+            start: segment.start,
+            end: segment.end
+          })
+        );
+      }
+
+      return blocks.join("");
+    }
+
+    function getWeeks() {
+      const allDates = [
+        ...(DB.schedule || []).map(item => item.date),
+        ...(DB.events || []).map(item => item.date)
+      ].filter(Boolean);
+
+      const mondays = [
+        ...new Set(allDates.map(date => toIso(monday(date))))
+      ].sort();
+
+      return mondays.map(iso => {
+        const mondayDate = parseDate(iso);
+
+        return {
+          iso,
+          monday: mondayDate,
+          label: `${czechDate(iso)} – ${czechDate(toIso(addDays(mondayDate, 4)))}`
+        };
+      });
+    }
+
+    function automaticWeekIndex() {
+      const weeks = getWeeks();
+      if (!weeks.length) return 0;
+
+      const target = toIso(monday(toIso(new Date())));
+      const exact = weeks.findIndex(item => item.iso === target);
+
+      if (exact !== -1) return exact;
+
+      const next = weeks.findIndex(item => item.iso > target);
+      return next !== -1 ? next : weeks.length - 1;
+    }
+
+    function attachTimelineEvents(parent) {
+      $$("[data-lesson]", parent).forEach(button => {
+        button.addEventListener("click", () => openLesson(button.dataset.lesson));
+      });
+
+      $$("[data-segment]", parent).forEach(button => {
+        button.addEventListener("click", () => openSegment(button.dataset.segment));
+      });
+    }
+
+    function renderSchedule() {
+      const weeks = getWeeks();
+
+      if (!weeks.length) {
+        $("#schedule-root").innerHTML =
+          `<div class="loading">V databázi zatím není žádný rozvrh.</div>`;
+        return;
+      }
+
+      weekIndex = Math.max(0, Math.min(weekIndex, weeks.length - 1));
+
+      const week = weeks[weekIndex];
+
+      $("#week-label").textContent =
+        `Týden ${weekIndex + 1}/${weeks.length} · ${week.label}`;
+
+      $("#prev-week").disabled = weekIndex === 0;
+      $("#next-week").disabled = weekIndex === weeks.length - 1;
+
+      $("#schedule-root").innerHTML = `
+        <div class="week-grid">
+          ${DAYS.map((dayName, index) => {
+            const date = toIso(addDays(week.monday, index));
+
+            return `
+              <article class="day">
+                <header class="day-head">
+                  <div>
+                    <strong>${dayName}</strong>
+                    <span>${czechDate(date)}</span>
+                  </div>
+
+                  <button class="day-detail" type="button" data-day="${date}">
+                    Detail dne
+                  </button>
+                </header>
+
+                <div class="timeline">${makeTimeline(date)}</div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      $$("[data-day]", $("#schedule-root")).forEach(button => {
+        button.addEventListener("click", () => openDay(button.dataset.day));
+      });
+
+      attachTimelineEvents($("#schedule-root"));
+    }
+
+    function taughtSubjectsForTeacher(teacherId) {
+      const usual = (DB.subjects || [])
+        .filter(item => (item.defaultTeacherIds || []).includes(teacherId))
+        .map(item => item.short);
+
+      const current = [
+        ...new Set(
+          effectiveSchedule()
+            .filter(item => item.teacherIds.includes(teacherId))
+            .map(item => subject(item.subjectId)?.short)
+            .filter(Boolean)
+        )
+      ];
+
+      return {
+        usual,
+        current,
+        merged: [...new Set([...usual, ...current])]
+      };
+    }
+
+    function renderTeachers() {
+      const query = $("#teacher-search").value
+        .trim()
+        .toLocaleLowerCase("cs-CZ");
+
+      const department = $("#department-filter").value;
+
+      const list = (DB.teachers || [])
+        .filter(item => {
+          const taught = taughtSubjectsForTeacher(item.id);
+
+          const searchable = [
+            teacherName(item),
+            item.short,
+            item.department,
+            ...taught.merged
+          ]
+            .join(" ")
+            .toLocaleLowerCase("cs-CZ");
+
+          return (!query || searchable.includes(query)) &&
+            (!department || item.department === department);
+        })
+        .sort((a, b) => a.lastName.localeCompare(b.lastName, "cs"));
+
+      $("#teacher-root").innerHTML = list.map(item => {
+        const taught = taughtSubjectsForTeacher(item.id);
+
+        return `
+          <button class="teacher-card" type="button" data-teacher="${escapeHtml(item.id)}">
+            <span class="avatar">${escapeHtml(item.short)}</span>
+            <span>
+              <strong>
+                ${escapeHtml(teacherName(item))}
+                <span class="chip">${escapeHtml(item.short)}</span>
+              </strong>
+
+              <small>Vyučuje: ${escapeHtml(taught.merged.join(", ") || "zatím neuvedeno")}</small>
+
+              <small>
+                ${
+                  item.office
+                    ? `Kancelář ${escapeHtml(item.office.room)} · ${escapeHtml(floorName(item.office.buildingId, item.office.floorId))}`
+                    : "Kancelář není uvedena"
+                }
+              </small>
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      $$("[data-teacher]", $("#teacher-root")).forEach(button => {
+        button.addEventListener("click", () => openTeacher(button.dataset.teacher));
+      });
+    }
+
+    function renderSubjects() {
+      $("#subject-root").innerHTML = (DB.subjects || []).map(item => {
+        const page = subjectPage(item.id);
+
+        const defaultTeachers = (item.defaultTeacherIds || [])
+          .map(id => teacherName(teacher(id)))
+          .filter(Boolean)
+          .join(", ");
+
+        const testCount = (DB.tests || [])
+          .filter(test => test.enabled !== false && test.subjectId === item.id)
+          .length;
+
+        return `
+          <button class="subject-card" type="button" data-subject="${escapeHtml(item.id)}">
+            <span class="subject-avatar">${escapeHtml(item.short)}</span>
+            <span>
+              <strong>${escapeHtml(item.name)}</strong>
+              <small>Obvyklý lektor: ${escapeHtml(defaultTeachers || "zatím neuveden")}</small>
+              <small>Testy: ${testCount}</small>
+              <small>${page?.content ? "Obsahuje stálé poznámky" : "Stálé poznámky lze doplnit"}</small>
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      $$("[data-subject]", $("#subject-root")).forEach(button => {
+        button.addEventListener("click", () => openSubject(button.dataset.subject));
+      });
+    }
+
+    function renderTests() {
+      const today = toIso(new Date());
+
+      const tests = (DB.tests || [])
+        .filter(test => test.enabled !== false)
+        .filter(test => !test.date || test.date >= today)
+        .sort((a, b) => {
+          const left = `${a.date}-${String(a.daySlots?.from ?? 99).padStart(2, "0")}`;
+          const right = `${b.date}-${String(b.daySlots?.from ?? 99).padStart(2, "0")}`;
+          return left.localeCompare(right);
+        });
+
+      $("#tests-root").innerHTML = tests.length
+        ? tests.map(test => {
+            const sub = subject(test.subjectId);
+            const lesson = testLesson(test);
+
+            return `
+              <button class="test-card" type="button" data-test="${escapeHtml(test.id)}">
+                <div class="test-card-date">
+                  ${escapeHtml(czechDate(test.date))}
+                  · ${escapeHtml(dayOrder({ daySlots: test.daySlots }))}
+                </div>
+
+                <h3>
+                  ${escapeHtml(sub?.short || test.subjectId)}
+                  · ${escapeHtml(test.title || "Test")}
+                </h3>
+
+                <p>
+                  ${
+                    lesson
+                      ? `${escapeHtml(teacherShortNames(lesson.teacherIds))} · ${escapeHtml(lessonLocation(lesson))}`
+                      : "Navázaná hodina není v rozvrhu nalezena."
+                  }
+                </p>
+
+                <p>
+                  ${
+                    test.topics?.length
+                      ? `Témata: ${escapeHtml(test.topics.slice(0, 2).join(" · "))}${test.topics.length > 2 ? "…" : ""}`
+                      : "Témata nejsou uvedena."
+                  }
+                </p>
+              </button>
+            `;
+          }).join("")
+        : `<div class="loading">V databázi nejsou žádné nadcházející testy.</div>`;
+
+      $$("[data-test]", $("#tests-root")).forEach(button => {
+        button.addEventListener("click", () => openTest(button.dataset.test));
+      });
+    }
+
+    function serviceEntries() {
+      const rotation = DB.serviceRotation;
+
+      if (
+        !rotation?.enabled ||
+        !rotation.startWeek ||
+        !rotation.endDate ||
+        !rotation.pairOrder?.length
+      ) {
+        return [];
+      }
+
+      const entries = [];
+      let week = toIso(monday(rotation.startWeek));
+      let position = 0;
+
+      while (week <= rotation.endDate && position < 160) {
+        entries.push({
+          weekStart: week,
+          weekEnd: toIso(addDays(parseDate(week), 4)),
+          pair: getById(
+            DB.servicePairs || [],
+            rotation.pairOrder[position % rotation.pairOrder.length]
+          )
+        });
+
+        week = toIso(addDays(parseDate(week), 7));
+        position++;
+      }
+
+      return entries;
+    }
+
+    function renderServices() {
+      const entries = serviceEntries();
+
+      if (!entries.length) {
+        $("#services-root").innerHTML =
+          `<div class="loading">Rozpis služeb zatím není nastaven.</div>`;
+        return;
+      }
+
+      const currentMonday = toIso(monday(toIso(new Date())));
+
+      const current = entries.find(item => item.weekStart === currentMonday) ||
+        entries.find(item => item.weekStart > currentMonday) ||
+        entries[entries.length - 1];
+
+      const pairText = current.pair?.students?.join(" · ") || "Není nastavena";
+
+      $("#services-root").innerHTML = `
+        <div class="service-top">
+          <section class="card service-card">
+            <h3>Aktuální / nejbližší služba</h3>
+            <p><strong>${czechDate(current.weekStart)} – ${czechDate(current.weekEnd)}</strong></p>
+            <p>${escapeHtml(pairText)}</p>
+            <p>${escapeHtml(DB.serviceRotation?.note || "")}</p>
+          </section>
+
+          <section class="card service-card">
+            <h3>Povinnosti služby</h3>
+            <ul class="duty-list">
+              ${(DB.serviceDuties || [])
+                .map(item => `<li>${escapeHtml(item.text)}</li>`)
+                .join("")}
+            </ul>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderStudy() {
+      $("#study-body").innerHTML = (DB.studySchedule || [])
+        .map(item => `
+          <tr>
+            <td><strong>${item.calendarWeek}.</strong></td>
+            <td>${item.teachingWeek}.</td>
+            <td>${escapeHtml(item.dateRange)}</td>
+            <td>${escapeHtml(item.event || "—")}</td>
+            <td><strong>${item.teachingHours}</strong></td>
+          </tr>
+        `)
+        .join("");
+    }
+
+    function renderRegime() {
+      $("#regime-root").innerHTML = `
+        <section class="card section">
+          <h3>Časový režim dne</h3>
+
+          ${(DB.timeline?.segments || []).map(item => `
+            <div class="regime-row">
+              <div class="regime-time">
+                ${item.start && item.end ? `${item.start} – ${item.end}` : "Doplnit čas"}
+              </div>
+              <div>
+                ${escapeHtml(item.label)}
+                ${item.detail ? `<br><small>${escapeHtml(item.detail)}</small>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </section>
+      `;
+    }
+
+    function renderChangelog() {
+      const entries = DB.changelog || [];
+
+      $("#changelog-root").innerHTML = entries.length
+        ? entries.map(entry => `
+            <article class="card change-entry">
+              <time>${escapeHtml(entry.date || "")}</time>
+              <h3>${escapeHtml(entry.title || "Změna")}</h3>
+              <ul>
+                ${(entry.items || [])
+                  .map(item => `<li>${escapeHtml(item)}</li>`)
+                  .join("")}
+              </ul>
+            </article>
+          `).join("")
+        : `<div class="loading">Changelog zatím neobsahuje žádné záznamy.</div>`;
+    }
+
+    function teacherButtons(ids = []) {
+      if (!ids.length) return "Není uvedeno";
+
+      return `
+        <div class="link-list">
+          ${ids.map(id => {
+            const item = teacher(id);
+
+            return item
+              ? `
+                <button
+                  class="subject-link"
+                  type="button"
+                  data-open-teacher="${escapeHtml(id)}"
+                >
+                  ${escapeHtml(teacherName(item))}
+                </button>
+              `
+              : "";
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function subjectButtons(ids = []) {
+      if (!ids.length) return "Není uvedeno";
+
+      return `
+        <div class="link-list">
+          ${ids.map(id => {
+            const item = subject(id);
+
+            return item
+              ? `
+                <button
+                  class="subject-link"
+                  type="button"
+                  data-open-subject="${escapeHtml(id)}"
+                >
+                  ${escapeHtml(item.short)} · ${escapeHtml(item.name)}
+                </button>
+              `
+              : "";
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function testCallout(placement) {
+      if (!placement) return "";
+
+      const test = placement.test;
+
+      return `
+        <div class="callout test-callout">
+          <strong>! TEST — ${escapeHtml(test.title || "Test")}</strong>
+
+          ${
+            test.topics?.length
+              ? `
+                <ul class="test-topics">
+                  ${test.topics
+                    .map(topic => `<li>${escapeHtml(topic)}</li>`)
+                    .join("")}
+                </ul>
+              `
+              : ""
+          }
+
+          ${test.note ? `<p>${escapeHtml(test.note)}</p>` : ""}
+        </div>
+      `;
+    }
+
+    function openLesson(id) {
+      const lesson = effectiveSchedule().find(item => item.id === id);
+      if (!lesson) return;
+
+      const sub = subject(lesson.subjectId);
+      const time = lessonTime(lesson);
+
+      openModal(
+        `${sub?.short || lesson.subjectId} · ${sub?.name || ""}`,
+        `${czechDate(lesson.date)} · ${time.pending ? "čas doplnit" : `${time.start}–${time.end}`}`,
+        `
+          <dl class="detail">
+            <dt>Čas výuky</dt>
+            <dd>${time.pending ? "Čas není doplněn." : `${escapeHtml(time.start)}–${escapeHtml(time.end)}`}</dd>
+
+            <dt>Pořadí v daném dni</dt>
+            <dd>${escapeHtml(dayOrder(lesson))}</dd>
+
+            <dt>Celkové pořadí předmětu</dt>
+            <dd>${escapeHtml(curriculumOrder(lesson))}</dd>
+
+            <dt>Aktuální lektor</dt>
+            <dd>${teacherButtons(lesson.teacherIds)}</dd>
+
+            <dt>Místnost / prostor</dt>
+            <dd>${escapeHtml(lessonLocation(lesson))}</dd>
+
+            ${lesson.note ? `<dt>Poznámka</dt><dd>${escapeHtml(lesson.note)}</dd>` : ""}
+          </dl>
+
+          ${testCallout(testPlacementForLesson(lesson))}
+
+          ${
+            lesson.isOverride
+              ? `
+                <div class="callout override-callout">
+                  <strong>Operativní změna rozvrhu.</strong><br>
+                  ${escapeHtml(lesson.overrideReason || "")}
+                </div>
+              `
+              : ""
+          }
+        `
+      );
+    }
+
+    function openTest(testId) {
+      const test = (DB.tests || []).find(item => String(item.id) === String(testId));
+      if (!test) return;
+
+      const sub = subject(test.subjectId);
+      const lesson = testLesson(test);
+
+      openModal(
+        `${sub?.short || test.subjectId} · ${test.title || "Test"}`,
+        czechDate(test.date),
+        `
+          <dl class="detail">
+            <dt>Předmět</dt>
+            <dd>
+              <button
+                class="teacher-link"
+                type="button"
+                data-open-subject="${escapeHtml(test.subjectId)}"
+              >
+                ${escapeHtml(sub?.name || test.subjectId)}
+              </button>
+            </dd>
+
+            <dt>Pořadí v dni</dt>
+            <dd>${escapeHtml(dayOrder({ daySlots: test.daySlots }))}</dd>
+
+            ${
+              lesson
+                ? `
+                  <dt>Hodina v rozvrhu</dt>
+                  <dd>
+                    <button
+                      class="teacher-link"
+                      type="button"
+                      data-open-lesson="${escapeHtml(lesson.id)}"
+                    >
+                      Otevřít detail výuky
+                    </button>
+                  </dd>
+                `
+                : ""
+            }
+          </dl>
+
+          ${testCallout({ test })}
+        `
+      );
+    }
+
+    function openSubject(subjectId) {
+      const sub = subject(subjectId);
+      if (!sub) return;
+
+      const page = subjectPage(subjectId);
+
+      const lessons = effectiveSchedule()
+        .filter(item => item.subjectId === subjectId);
+
+      const teacherIds = [
+        ...new Set([
+          ...(sub.defaultTeacherIds || []),
+          ...lessons.flatMap(item => item.teacherIds || [])
+        ])
+      ];
+
+      const futureLessons = lessons
+        .filter(item => item.date >= toIso(new Date()))
+        .slice(0, 12);
+
+      const tests = (DB.tests || [])
+        .filter(test =>
+          test.enabled !== false &&
+          test.subjectId === subjectId
+        );
+
+      openModal(
+        `${sub.short} · ${sub.name}`,
+        "Lektoři, hodiny, testy a materiály",
+        `
+          <dl class="detail">
+            <dt>Vyučující</dt>
+            <dd>${teacherButtons(teacherIds)}</dd>
+
+            <dt>Stálé poznámky</dt>
+            <dd>${escapeHtml(page?.content || "Zatím nejsou vloženy žádné stálé poznámky.")}</dd>
+
+            <dt>Odkazy</dt>
+            <dd>
+              ${
+                page?.links?.length
+                  ? page.links
+                    .map(link => `
+                      <a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
+                        ${escapeHtml(link.label || link.url)}
+                      </a>
+                    `)
+                    .join("<br>")
+                  : "Zatím nejsou vloženy žádné odkazy."
+              }
+            </dd>
+          </dl>
+
+          <div class="callout" style="margin-top:15px">
+            <strong>Nadcházející hodiny</strong>
+
+            ${
+              futureLessons.length
+                ? `
+                  <div class="link-list" style="margin-top:10px">
+                    ${futureLessons.map(lesson => `
+                      <button
+                        class="lesson-link"
+                        type="button"
+                        data-open-lesson="${escapeHtml(lesson.id)}"
+                      >
+                        ${escapeHtml(czechDate(lesson.date))}
+                        · ${escapeHtml(curriculumOrder(lesson))}
+                      </button>
+                    `).join("")}
+                  </div>
+                `
+                : "<br>Další hodiny zatím nejsou v databázi."
+            }
+          </div>
+
+          ${
+            tests.length
+              ? `
+                <div class="callout test-callout">
+                  <strong>Testy předmětu</strong>
+
+                  <div class="link-list" style="margin-top:10px">
+                    ${tests.map(test => `
+                      <button
+                        class="lesson-link"
+                        type="button"
+                        data-open-test="${escapeHtml(test.id)}"
+                      >
+                        ${escapeHtml(czechDate(test.date))}
+                        · ${escapeHtml(test.title || "Test")}
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              `
+              : ""
+          }
+        `
+      );
+    }
+
+    function officeFloorId(office) {
+      if (!office) return "";
+
+      if (office.floorId) return office.floorId;
+
+      const number = String(office.room || "");
+
+      if (number.startsWith("2")) return "patro-2";
+      if (number.startsWith("1")) return "patro-1";
+
+      return "";
+    }
+
+    function openTeacher(id) {
+      const item = teacher(id);
+      if (!item) return;
+
+      const office = item.office;
+      const contacts = item.contacts || {};
+
+      const subjectIds = [
+        ...new Set([
+          ...(DB.subjects || [])
+            .filter(sub => (sub.defaultTeacherIds || []).includes(id))
+            .map(sub => sub.id),
+          ...effectiveSchedule()
+            .filter(lesson => lesson.teacherIds.includes(id))
+            .map(lesson => lesson.subjectId)
+        ])
+      ];
+
+      openModal(
+        teacherName(item),
+        `${item.short} · profil lektora`,
+        `
+          <dl class="detail">
+            <dt>Vyučované předměty</dt>
+            <dd>${subjectButtons(subjectIds)}</dd>
+
+            <dt>Oddělení</dt>
+            <dd>${escapeHtml(item.department || "Není uvedeno")}</dd>
+
+            <dt>Kancelář</dt>
+            <dd>
+              ${
+                office
+                  ? `
+                    ${escapeHtml(office.room)}
+                    <br><br>
+                    <button
+                      class="map-link"
+                      type="button"
+                      data-show-office="${escapeHtml(item.id)}"
+                    >
+                      Zobrazit patro na mapě U1
+                    </button>
+                  `
+                  : "Není uvedena"
+              }
+            </dd>
+
+            <dt>Budova a patro</dt>
+            <dd>
+              ${
+                office
+                  ? `${escapeHtml(building(office.buildingId)?.name || "")} · ${escapeHtml(floorName(office.buildingId, officeFloorId(office)) || "")}`
+                  : "—"
+              }
+            </dd>
+
+            <dt>E-mail</dt>
+            <dd>
+              ${
+                contacts.emails?.length
+                  ? contacts.emails
+                    .map(email => `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`)
+                    .join("<br>")
+                  : "Doplní se"
+              }
+            </dd>
+
+            <dt>Telefon</dt>
+            <dd>
+              ${
+                contacts.phones?.length
+                  ? contacts.phones
+                    .map(phone => `<a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a>`)
+                    .join("<br>")
+                  : "Doplní se"
+              }
+            </dd>
+          </dl>
+        `
+      );
+    }
+
+    function showTeacherOfficeOnMap(teacherId) {
+      const item = teacher(teacherId);
+      const office = item?.office;
+
+      if (!item || !office) return;
+
+      closeModal();
+      showView("maps");
+
+      const floorId = officeFloorId(office);
+
+      if (office.buildingId === "u1" && floorId) {
+        setFloor(floorId);
+      }
+
+      $("#map-info").innerHTML = `
+        <strong>${escapeHtml(teacherName(item))}</strong>
+        · kancelář ${escapeHtml(office.room || "neuvedena")}
+        · ${escapeHtml(floorName(office.buildingId, floorId) || "")}
+      `;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openSegment(id) {
+      const segment = timelineSegment(id);
+      if (!segment) return;
+
+      openModal(
+        segment.label,
+        `${segment.start}–${segment.end}`,
+        `
+          <dl class="detail">
+            <dt>Čas</dt>
+            <dd>${escapeHtml(segment.start)}–${escapeHtml(segment.end)}</dd>
+
+            ${segment.detail ? `<dt>Informace</dt><dd>${escapeHtml(segment.detail)}</dd>` : ""}
+          </dl>
+        `
+      );
+    }
+
+    function openDay(date) {
+      const dateObject = parseDate(date);
+      const dayName = DAYS[(dateObject.getDay() + 6) % 7];
+
+      openModal(
+        `${dayName} · ${czechDate(date)}`,
+        "Detail denního rozvrhu",
+        `<div class="day-modal-timeline">${makeTimeline(date)}</div>`
+      );
+    }
+
+    function openModal(title, subtitle, content) {
+      $("#modal-title").textContent = title;
+      $("#modal-subtitle").textContent = subtitle;
+      $("#modal-body").innerHTML = content;
+      $("#modal-overlay").classList.add("open");
+
+      $$("[data-open-teacher]", $("#modal-body")).forEach(button => {
+        button.addEventListener("click", () => openTeacher(button.dataset.openTeacher));
+      });
+
+      $$("[data-open-subject]", $("#modal-body")).forEach(button => {
+        button.addEventListener("click", () => openSubject(button.dataset.openSubject));
+      });
+
+      $$("[data-open-lesson]", $("#modal-body")).forEach(button => {
+        button.addEventListener("click", () => openLesson(button.dataset.openLesson));
+      });
+
+      $$("[data-open-test]", $("#modal-body")).forEach(button => {
+        button.addEventListener("click", () => openTest(button.dataset.openTest));
+      });
+
+      $$("[data-show-office]", $("#modal-body")).forEach(button => {
+        button.addEventListener("click", () => {
+          showTeacherOfficeOnMap(button.dataset.showOffice);
+        });
+      });
+
+      attachTimelineEvents($("#modal-body"));
+    }
+
+    function closeModal() {
+      $("#modal-overlay").classList.remove("open");
+    }
+
+    function showView(id) {
+      $$(".view").forEach(item => item.classList.remove("active"));
+      $(`#${id}`)?.classList.add("active");
+
+      $$(".nav button").forEach(button => {
+        button.classList.toggle("active", button.dataset.view === id);
+      });
+    }
+
+    function setFloor(floorId) {
+      $$(".map-photo").forEach(item => item.classList.remove("active"));
+      $$(".floor-btn").forEach(item => item.classList.remove("active"));
+
+      $(`#plan-${floorId}`)?.classList.add("active");
+      $(`.floor-btn[data-floor="${floorId}"]`)?.classList.add("active");
+
+      const label =
+        floorId === "suterén"
+          ? "U1 · suterén"
+          : floorId === "patro-1"
+            ? "U1 · 1. podlaží"
+            : "U1 · 2. podlaží";
+
+      $("#map-selected").textContent = label;
+      $("#map-info").textContent = `Aktuálně zobrazeno: ${label}.`;
+    }
+
+    function populateDepartments() {
+      const departments = [
+        ...new Set(
+          (DB.teachers || [])
+            .map(item => item.department)
+            .filter(Boolean)
+        )
+      ].sort((a, b) => a.localeCompare(b, "cs"));
+
+      $("#department-filter").innerHTML = `
+        <option value="">Všechna oddělení</option>
+        ${departments
+          .map(item => `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`)
+          .join("")}
+      `;
+    }
+
+
     /*
       ========================================================================
-      FLAT_JSON_SOURCES_V1
+      FLAT_JSON_SOURCES_V2
       ========================================================================
 
-      Struktura ve stejné složce jako index.html:
+      Web automaticky načítá JSON soubory ze stejné složky:
 
-      data.json          - základní/master data
-      schedule.json      - nadřazený aktuální rozvrh
-      events.json        - nadřazené události
-      teachers.json      - nadřazení učitelé
-      rooms.json         - nadřazené/doplňující místnosti
-      subjects.json      - nadřazené/doplňující předměty
-      subjectPages.json  - nadřazené stránky předmětů
-      changelog.json     - nové záznamy changelogu
-      testy.json         - nadřazené testy
+      data.json           - master databáze / konfigurace
+      schedule.json       - aktuální nadřazený rozvrh
+      events.json         - nadřazené události
+      teachers.json       - nadřazená jména a oddělení učitelů
+      rooms.json          - místnosti
+      subjects.json       - předměty
+      subjectPages.json   - stránky předmětů
+      changelog.json      - nové záznamy historie
+      testy.json          - testy
+
+      schedule.json má přednost po CELÝCH DATECH. Pokud obsahuje
+      například 2026-12-07, všechny staré lekce z data.json pro
+      2026-12-07 budou ignorovány a použije se samostatný soubor.
     */
 
     const FLAT_SOURCE_FILES = [
@@ -149,88 +2993,69 @@ def main() -> None:
       "testy"
     ];
 
-    /*
-      Starší master databáze používala jand pro Jandovou.
-      Novější zkratkový zdroj může používat jan.
-      Pro web jsou obě podoby jednou osobou.
-    */
-    function canonicalTeacherId(id) {
-      if (id === "jan") {
-        return "jand";
-      }
-
-      return id;
-    }
-
-    function normalizeTeacherReferences(teacherIds = []) {
+    function normalizeTeacherIds(ids = []) {
       return [
         ...new Set(
-          teacherIds
+          ids
             .filter(Boolean)
-            .map(canonicalTeacherId)
+            .map(id => canonicalTeacherId(id))
         )
       ];
     }
 
-    function normalizeTeacherRecord(item) {
-      if (!item || typeof item !== "object") {
-        return item;
+    function normalizeTeacherRecord(record) {
+      if (!record || typeof record !== "object") {
+        return record;
       }
 
-      const normalized = {
-        ...item
+      return {
+        ...record,
+        id: canonicalTeacherId(record.id)
       };
-
-      normalized.id = canonicalTeacherId(normalized.id);
-
-      return normalized;
     }
 
-    function normalizeLessonTeacherReferences(lesson) {
+    function normalizeLessonTeachers(lesson) {
       if (!lesson || typeof lesson !== "object") {
         return lesson;
       }
 
       return {
         ...lesson,
-        teacherIds: normalizeTeacherReferences(lesson.teacherIds || [])
+        teacherIds: normalizeTeacherIds(lesson.teacherIds || [])
       };
     }
 
-    function mergeObjects(base = {}, incoming = {}) {
+    function mergeObjects(master = {}, external = {}) {
       /*
-        Ploché vlastnosti z externího souboru mají přednost.
-        Vnořené objekty contacts, office, daySlots a curriculumHours
-        se slučují, aby prázdný contacts objekt nezrušil telefon
-        nebo e-mail uložený v master data.json.
+        Samostatný zdroj má přednost jen u dat, která uvádí.
+        Vnořené contacts a office se slučují, aby teachers.json
+        bez kontaktů nezrušil telefony a e-maily z data.json.
       */
       const merged = {
-        ...base,
-        ...incoming
+        ...master,
+        ...external
       };
 
-      const nestedKeys = [
+      for (const key of [
         "contacts",
         "office",
         "daySlots",
         "curriculumHours"
-      ];
-
-      for (const key of nestedKeys) {
-        const baseValue = base?.[key];
-        const incomingValue = incoming?.[key];
+      ]) {
+        const oldValue = master?.[key];
+        const newValue = external?.[key];
 
         if (
-          baseValue &&
-          incomingValue &&
-          typeof baseValue === "object" &&
-          typeof incomingValue === "object" &&
-          !Array.isArray(baseValue) &&
-          !Array.isArray(incomingValue)
+          oldValue &&
+          newValue &&
+          typeof oldValue === "object" &&
+          typeof newValue === "object" &&
+          !Array.isArray(oldValue) &&
+          !Array.isArray(newValue)
         ) {
           merged[key] = {
-            ...baseValue,
-            ...incomingValue
+            ...oldValue,
+            ...newValue
           };
         }
       }
@@ -238,21 +3063,25 @@ def main() -> None:
       return merged;
     }
 
-    function mergeCollectionById(
+    function mergeById(
       masterItems = [],
       externalItems = [],
       idKey = "id",
-      normalizer = item => item
+      normalize = item => item
     ) {
-      const map = new Map();
+      const merged = new Map();
 
       for (const item of masterItems) {
         if (!item || !item[idKey]) {
           continue;
         }
 
-        const normalized = normalizer(item);
-        map.set(String(normalized[idKey]), normalized);
+        const normalized = normalize(item);
+
+        merged.set(
+          String(normalized[idKey]),
+          normalized
+        );
       }
 
       for (const item of externalItems) {
@@ -260,17 +3089,20 @@ def main() -> None:
           continue;
         }
 
-        const normalized = normalizer(item);
+        const normalized = normalize(item);
         const key = String(normalized[idKey]);
-        const previous = map.get(key) || {};
+        const old = merged.get(key) || {};
 
-        map.set(key, mergeObjects(previous, normalized));
+        merged.set(
+          key,
+          mergeObjects(old, normalized)
+        );
       }
 
-      return [...map.values()];
+      return [...merged.values()];
     }
 
-    function eventMergeKey(event) {
+    function eventKey(event) {
       if (event?.id) {
         return `id:${event.id}`;
       }
@@ -284,22 +3116,26 @@ def main() -> None:
     }
 
     function mergeEvents(masterEvents = [], externalEvents = []) {
-      const map = new Map();
+      const merged = new Map();
 
       for (const event of masterEvents) {
         if (event && typeof event === "object") {
-          map.set(eventMergeKey(event), event);
+          merged.set(eventKey(event), event);
         }
       }
 
       for (const event of externalEvents) {
         if (event && typeof event === "object") {
-          const key = eventMergeKey(event);
-          map.set(key, mergeObjects(map.get(key) || {}, event));
+          const key = eventKey(event);
+
+          merged.set(
+            key,
+            mergeObjects(merged.get(key) || {}, event)
+          );
         }
       }
 
-      return [...map.values()].sort((a, b) => {
+      return [...merged.values()].sort((a, b) => {
         const left = `${a.date || ""}-${a.start || ""}-${a.title || ""}`;
         const right = `${b.date || ""}-${b.start || ""}-${b.title || ""}`;
 
@@ -307,7 +3143,7 @@ def main() -> None:
       });
     }
 
-    function scheduleRecordKey(lesson) {
+    function lessonMergeKey(lesson) {
       if (lesson?.id) {
         return `id:${lesson.id}`;
       }
@@ -322,12 +3158,8 @@ def main() -> None:
 
     function mergeSchedule(masterSchedule = [], externalSchedule = []) {
       /*
-        schedule.json má přednost PO DATECH.
-
-        Pokud samostatný schedule.json obsahuje alespoň jednu hodinu
-        pro konkrétní datum, web ignoruje celý starší rozvrh téhož dne
-        z data.json. To umožňuje bez rizika nahradit prosincové dny,
-        které se později změnily.
+        Zjistíme dny, které jsou opravené/aktuální v schedule.json.
+        Staré master lekce těchto dnů se zcela vyřadí.
       */
       const externalDates = new Set(
         externalSchedule
@@ -335,7 +3167,7 @@ def main() -> None:
           .map(item => item.date)
       );
 
-      const result = new Map();
+      const merged = new Map();
 
       for (const lesson of masterSchedule) {
         if (!lesson || typeof lesson !== "object") {
@@ -346,8 +3178,12 @@ def main() -> None:
           continue;
         }
 
-        const normalized = normalizeLessonTeacherReferences(lesson);
-        result.set(scheduleRecordKey(normalized), normalized);
+        const normalized = normalizeLessonTeachers(lesson);
+
+        merged.set(
+          lessonMergeKey(normalized),
+          normalized
+        );
       }
 
       for (const lesson of externalSchedule) {
@@ -355,14 +3191,17 @@ def main() -> None:
           continue;
         }
 
-        const normalized = normalizeLessonTeacherReferences(lesson);
-        const key = scheduleRecordKey(normalized);
-        const previous = result.get(key) || {};
+        const normalized = normalizeLessonTeachers(lesson);
+        const key = lessonMergeKey(normalized);
+        const old = merged.get(key) || {};
 
-        result.set(key, mergeObjects(previous, normalized));
+        merged.set(
+          key,
+          mergeObjects(old, normalized)
+        );
       }
 
-      return [...result.values()].sort((a, b) => {
+      return [...merged.values()].sort((a, b) => {
         const left =
           `${a.date || ""}-${String(a.daySlots?.from ?? 99).padStart(2, "0")}`;
         const right =
@@ -373,24 +3212,26 @@ def main() -> None:
     }
 
     function mergeChangelog(masterEntries = [], externalEntries = []) {
-      const map = new Map();
+      const merged = new Map();
 
       for (const entry of [...masterEntries, ...externalEntries]) {
         if (!entry || typeof entry !== "object") {
           continue;
         }
 
-        const key = `${entry.date || ""}|${entry.title || ""}`;
-        map.set(key, entry);
+        merged.set(
+          `${entry.date || ""}|${entry.title || ""}`,
+          entry
+        );
       }
 
-      return [...map.values()].sort((a, b) =>
+      return [...merged.values()].sort((a, b) =>
         String(b.date || "").localeCompare(String(a.date || ""))
       );
     }
 
-    function mergeTests(masterTests = [], externalTests = []) {
-      return mergeCollectionById(
+    function mergeTestsById(masterTests = [], externalTests = []) {
+      return mergeById(
         masterTests,
         externalTests,
         "id"
@@ -404,7 +3245,7 @@ def main() -> None:
       });
     }
 
-    async function fetchOptionalJson(name) {
+    async function loadOptionalJson(name) {
       try {
         const response = await fetch(`./${name}.json`, {
           cache: "no-store"
@@ -428,20 +3269,31 @@ def main() -> None:
       }
     }
 
-    async function loadFlatSources() {
+    async function loadFlatFiles() {
+      const files = [
+        "schedule",
+        "events",
+        "teachers",
+        "rooms",
+        "subjects",
+        "subjectPages",
+        "changelog",
+        "testy"
+      ];
+
       const results = await Promise.all(
-        FLAT_SOURCE_FILES.map(fetchOptionalJson)
+        files.map(loadOptionalJson)
       );
 
       return Object.fromEntries(
-        FLAT_SOURCE_FILES.map((name, index) => [
-          name,
+        files.map((file, index) => [
+          file,
           results[index]
         ])
       );
     }
 
-    function mergeFlatSources(master, flat) {
+    function mergeFlatData(master, flat) {
       const result = {
         ...master
       };
@@ -456,24 +3308,24 @@ def main() -> None:
         Array.isArray(flat.events) ? flat.events : []
       );
 
-      result.teachers = mergeCollectionById(
+      result.teachers = mergeById(
         Array.isArray(master.teachers) ? master.teachers : [],
         Array.isArray(flat.teachers) ? flat.teachers : [],
         "id",
         normalizeTeacherRecord
       );
 
-      result.rooms = mergeCollectionById(
+      result.rooms = mergeById(
         Array.isArray(master.rooms) ? master.rooms : [],
         Array.isArray(flat.rooms) ? flat.rooms : []
       );
 
-      result.subjects = mergeCollectionById(
+      result.subjects = mergeById(
         Array.isArray(master.subjects) ? master.subjects : [],
         Array.isArray(flat.subjects) ? flat.subjects : []
       );
 
-      result.subjectPages = mergeCollectionById(
+      result.subjectPages = mergeById(
         Array.isArray(master.subjectPages) ? master.subjectPages : [],
         Array.isArray(flat.subjectPages) ? flat.subjectPages : [],
         "subjectId"
@@ -484,50 +3336,64 @@ def main() -> None:
         Array.isArray(flat.changelog) ? flat.changelog : []
       );
 
-      result.tests = mergeTests(
+      result.tests = mergeTestsById(
         Array.isArray(master.tests) ? master.tests : [],
         Array.isArray(flat.testy) ? flat.testy : []
       );
 
-      /*
-        Přepíše odkazy na Jan/Jandová v schedule, overrides a subjects.
-      */
-      result.schedule = result.schedule.map(
-        normalizeLessonTeacherReferences
-      );
-
       result.scheduleOverrides = (
         result.scheduleOverrides || []
-      ).map(override => ({
-        ...override,
-        teacherIds: normalizeTeacherReferences(
-          override.teacherIds || []
-        )
+      ).map(item => ({
+        ...item,
+        teacherIds: normalizeTeacherIds(item.teacherIds || [])
       }));
 
       result.subjects = result.subjects.map(item => ({
         ...item,
-        defaultTeacherIds: normalizeTeacherReferences(
+        defaultTeacherIds: normalizeTeacherIds(
           item.defaultTeacherIds || []
         )
       }));
 
       return result;
     }
-'''
 
-    html = insert_before(
-        html,
-        "    function validateDatabase(data) {",
-        merge_layer,
-        "funkce validateDatabase"
-    )
+    function validateDatabase(data) {
+      return Boolean(
+        data?.meta &&
+        Array.isArray(data.schedule) &&
+        Array.isArray(data.teachers) &&
+        Array.isArray(data.subjects) &&
+        Array.isArray(data.timeline?.segments)
+      );
+    }
 
-    # -------------------------------------------------------------------------
-    # Nahrazení automatického načítání.
-    # Do hlavní databáze načte master a následně všechny samostatné soubory.
-    # -------------------------------------------------------------------------
-    new_loader = r'''
+    function applyDatabase() {
+      const home = room(DB.meta.homeRoomId);
+
+      $("#subtitle").textContent =
+        `${DB.meta.displayClassLabel || "1. A"} · ` +
+        `${DB.meta.stageLabel || "III. etapa"} · ` +
+        `${DB.meta.academicYear || ""} · rozvrh, lektoři a orientace`;
+
+      $("#home-badge").innerHTML =
+        `Kmenová učebna: ${escapeHtml(home?.name?.replace("Učebna ", "") || "130")}<br>` +
+        `${escapeHtml(building(home?.buildingId)?.name || "Školská budova")}`;
+
+      populateDepartments();
+      weekIndex = automaticWeekIndex();
+
+      renderSchedule();
+      renderTests();
+      renderTeachers();
+      renderSubjects();
+      renderServices();
+      renderStudy();
+      renderRegime();
+      renderChangelog();
+    }
+
+
     async function loadDatabase() {
       try {
         const response = await fetch("./data.json", {
@@ -544,9 +3410,9 @@ def main() -> None:
           throw new Error("data.json nemá očekávanou strukturu.");
         }
 
-        const flatSources = await loadFlatSources();
+        const flat = await loadFlatFiles();
 
-        DB = mergeFlatSources(master, flatSources);
+        DB = mergeFlatData(master, flat);
 
         localStorage.setItem(
           STORAGE_KEY,
@@ -557,7 +3423,7 @@ def main() -> None:
         return;
       } catch (error) {
         console.warn(
-          "Automatické načtení zdrojů se nezdařilo:",
+          "Automatické načtení datových zdrojů se nezdařilo:",
           error
         );
       }
@@ -575,11 +3441,7 @@ def main() -> None:
           }
         }
       } catch (error) {
-        console.warn(
-          "Nelze načíst offline databázi:",
-          error
-        );
-
+        console.warn("Nelze načíst offline kopii:", error);
         localStorage.removeItem(STORAGE_KEY);
       }
 
@@ -587,44 +3449,54 @@ def main() -> None:
         <div class="loading">
           Nelze automaticky načíst data.json.
           Použij tlačítko „Načíst JSON“ a vyber master data.json.
-          Samostatné soubory se automaticky načtou při spuštění přes
-          GitHub Pages nebo lokální server.
         </div>
       `;
     }
-'''
 
-    html = replace_between(
-        html,
-        "    async function loadDatabase() {",
-        "    function readJsonFile(file) {",
-        new_loader,
-        "funkce loadDatabase"
-    )
+    function readJsonFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) {
+          reject(new Error("Nebyl vybrán žádný soubor."));
+          return;
+        }
 
-    # -------------------------------------------------------------------------
-    # Upraví ruční načtení master data.json.
-    # Ruční režim nadále funguje jako dřív: načte vybraný master.
-    # Samostatné soubory se automaticky načítají při běžném webovém provozu.
-    # -------------------------------------------------------------------------
-    new_local_import = r'''
+        const reader = new FileReader();
+
+        reader.onload = event => {
+          try {
+            resolve(JSON.parse(event.target.result));
+          } catch (error) {
+            reject(new Error("Vybraný soubor není platný JSON."));
+          }
+        };
+
+        reader.onerror = () => {
+          reject(new Error("Soubor se nepodařilo načíst."));
+        };
+
+        reader.readAsText(file, "utf-8");
+      });
+    }
+
+
     async function importLocalDataFile(file) {
       try {
-        const parsed = await readJsonFile(file);
+        const master = await readJsonFile(file);
 
-        if (!validateDatabase(parsed)) {
+        if (!validateDatabase(master)) {
           throw new Error(
             "Vybraný soubor nemá očekávanou strukturu data.json."
           );
         }
 
         /*
-          Lokální ruční načtení používá vybraný master data.json.
-          Externí ploché JSON soubory prohlížeč při otevření HTML dvojklikem
-          nemůže bezpečně sám přečíst. Na GitHub Pages se načítají automaticky.
+          Pokud je stránka na GitHub Pages / serveru, načtou se
+          i samostatné soubory vedle index.html.
+          Při dvojkliku na index.html se využije alespoň master JSON.
         */
-        DB = parsed;
-        DB.tests = Array.isArray(DB.tests) ? DB.tests : [];
+        const flat = await loadFlatFiles();
+
+        DB = mergeFlatData(master, flat);
 
         mobileSelectedDate = null;
 
@@ -637,8 +3509,8 @@ def main() -> None:
 
         alert(
           "Master data.json byl načten.\n" +
-          "Pro automatické sloučení schedule.json, teachers.json a dalších " +
-          "souborů otevři web přes GitHub Pages nebo lokální server."
+          `Položek rozvrhu: ${DB.schedule.length}\n` +
+          `Testů: ${DB.tests.length}`
         );
       } catch (error) {
         console.error(error);
@@ -649,45 +3521,548 @@ def main() -> None:
         );
       }
     }
-'''
 
-    html = replace_between(
-        html,
-        "    async function importLocalDataFile(file) {",
-        "    async function importLocalTestsFile(file) {",
-        new_local_import,
-        "funkce importLocalDataFile"
-    )
+    async function importLocalTestsFile(file) {
+      try {
+        if (!DB) {
+          throw new Error(
+            "Nejdříve načti hlavní soubor data.json."
+          );
+        }
 
-    # -------------------------------------------------------------------------
-    # Oprava navíc: v současném HTML často zůstává starší neplatná forma
-    # new Date`...`, kterou opravíme, pokud existuje.
-    # -------------------------------------------------------------------------
-    html = html.replace(
-        "new Date`${dateString}T12:00:00`)",
-        "new Date(`${dateString}T12:00:00`)"
-    )
+        const parsed = await readJsonFile(file);
+        const externalTests = parseTestsFile(parsed);
 
-    html = html.replace(
-        "new Date`${dateString}T12:00:00`",
-        "new Date(`${dateString}T12:00:00`)"
-    )
+        /*
+          Testy ze samostatného testy.json mají při shodném ID přednost.
+        */
+        DB.tests = mergeTestsById(
+          Array.isArray(DB.tests) ? DB.tests : [],
+          externalTests
+        );
 
-    if html == original:
-        fail("V index.html nebyla provedena žádná změna.")
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(DB)
+        );
 
-    timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    backup = BASE_DIR / f"index.backup-zdroje-{timestamp}.html"
+        applyDatabase();
 
-    shutil.copy2(HTML_FILE, backup)
-    HTML_FILE.write_text(html, encoding="utf-8")
+        alert(
+          "testy.json byl načten.\n" +
+          `Celkový počet testů: ${DB.tests.length}`
+        );
+      } catch (error) {
+        console.error(error);
+        alert(
+          "Testy se nepodařilo načíst.\n" +
+          error.message
+        );
+      }
+    }
 
-    print("\nHOTOVO")
-    print("Upravený soubor:", HTML_FILE.name)
-    print("Záloha:", backup.name)
-    print("\nWeb nyní automaticky slučuje data.json a samostatné JSON soubory.")
-    print("Na GitHub Pages obnov stránku přes Ctrl + F5.")
+    function attachEvents() {
+      $("#mobile-day-prev").addEventListener("click", () => {
+        selectPreviousMobileDay();
+      });
+
+      $("#mobile-day-next").addEventListener("click", () => {
+        selectNextMobileDay();
+      });
+
+      $("#load-local-data").addEventListener("click", () => {
+        $("#data-file-input").click();
+      });
+
+      $("#data-file-input").addEventListener("change", event => {
+        importLocalDataFile(event.target.files[0]);
+
+        /*
+          Díky vymazání hodnoty lze načíst znovu i stejný soubor.
+        */
+        event.target.value = "";
+      });
+
+      $("#tests-file-input").addEventListener("change", event => {
+        importLocalTestsFile(event.target.files[0]);
+        event.target.value = "";
+      });
+
+      $$(".nav button").forEach(button => {
+        button.addEventListener("click", () => showView(button.dataset.view));
+      });
+
+      $("#changelog-link").addEventListener("click", event => {
+        event.preventDefault();
+        showView("changelog");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      $("#prev-week").addEventListener("click", () => {
+        weekIndex--;
+        renderSchedule();
+      });
+
+      $("#next-week").addEventListener("click", () => {
+        weekIndex++;
+        renderSchedule();
+      });
+
+      $("#first-week").addEventListener("click", () => {
+        weekIndex = 0;
+        renderSchedule();
+      });
+
+      $("#schedule-search").addEventListener("input", renderSchedule);
+      $("#teacher-search").addEventListener("input", renderTeachers);
+      $("#department-filter").addEventListener("change", renderTeachers);
+
+      $("#modal-close").addEventListener("click", closeModal);
+
+      $("#modal-overlay").addEventListener("click", event => {
+        if (event.target === $("#modal-overlay")) closeModal();
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeModal();
+      });
+
+      $$(".floor-btn").forEach(button => {
+        button.addEventListener("click", () => setFloor(button.dataset.floor));
+      });
+    }
 
 
-if __name__ == "__main__":
-    main()
+    /*
+      ================================================================
+      ROZVRH_TYDEN_MOBIL_SLZBY_V1
+      ================================================================
+    */
+
+    function endOfTeachingDay(dateObject) {
+      /*
+        Pátek má zvláštní konec služby ve 12:45.
+        Ostatní běžné výukové dny končí v 15:15.
+      */
+      const weekday = dateObject.getDay();
+
+      if (weekday === 5) {
+        return 12 * 60 + 45;
+      }
+
+      return 15 * 60 + 15;
+    }
+
+    function automaticWeekIndex() {
+      const weeks = getWeeks();
+
+      if (!weeks.length) {
+        return 0;
+      }
+
+      const now = new Date();
+      const weekday = now.getDay();
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+      let targetMonday = monday(toIso(now));
+
+      /*
+        Pátek od 12:45, sobota a neděle:
+        přechod na následující rozvrhový týden.
+      */
+      if (
+        (weekday === 5 && currentMinutes >= 12 * 60 + 45) ||
+        weekday === 6 ||
+        weekday === 0
+      ) {
+        targetMonday = addDays(targetMonday, 7);
+      }
+
+      const targetIso = toIso(targetMonday);
+
+      /*
+        Pokud existuje přímo tento týden, použij jej.
+      */
+      const exact = weeks.findIndex(item => item.iso === targetIso);
+
+      if (exact !== -1) {
+        return exact;
+      }
+
+      /*
+        Pokud ještě není přesně tento týden v datech, najdi první
+        budoucí týden, který v databázi opravdu existuje.
+      */
+      const next = weeks.findIndex(item => item.iso > targetIso);
+
+      if (next !== -1) {
+        return next;
+      }
+
+      /*
+        Po skončení všech známých dat zůstane poslední týden.
+      */
+      return weeks.length - 1;
+    }
+
+    function relevantMobileDates() {
+      return [
+        ...new Set([
+          ...effectiveSchedule().map(item => item.date),
+          ...(DB.events || []).map(item => item.date)
+        ].filter(Boolean))
+      ].sort();
+    }
+
+    function getRelevantMobileDate() {
+      const dates = relevantMobileDates();
+
+      if (!dates.length) {
+        return null;
+      }
+
+      const now = new Date();
+      const today = toIso(now);
+      const currentMinutes = now.getHours() * 60 + now.getMinutes();
+      const weekday = now.getDay();
+
+      /*
+        Aktuální den ukazujeme pouze v pracovní den před koncem služby,
+        a pouze pokud se v databázi tento den opravdu nachází.
+      */
+      const isWorkingDay = weekday >= 1 && weekday <= 5;
+      const dayStillActive = currentMinutes < endOfTeachingDay(now);
+
+      if (
+        isWorkingDay &&
+        dayStillActive &&
+        dates.includes(today)
+      ) {
+        return today;
+      }
+
+      /*
+        Pokud už aktuální den skončil nebo je víkend,
+        zvol nejbližší následující den z rozvrhu/událostí.
+      */
+      const nextDate = dates.find(date => date > today);
+
+      if (nextDate) {
+        return nextDate;
+      }
+
+      /*
+        Pokud už žádný další den v datech není, ukaž poslední známý.
+      */
+      return dates[dates.length - 1];
+    }
+
+    function renderMobileDay() {
+      const mobileDate = getRelevantMobileDate();
+
+      if (!mobileDate) {
+        $("#mobile-day-title").textContent = "Není k dispozici";
+        $("#mobile-day-subtitle").textContent =
+          "V databázi nejsou žádné termíny.";
+        $("#mobile-day-timeline").innerHTML =
+          `<div class="loading">Rozvrh zatím neobsahuje žádné dny.</div>`;
+        return;
+      }
+
+      const dateObject = parseDate(mobileDate);
+      const dayName = DAYS[(dateObject.getDay() + 6) % 7];
+      const today = toIso(new Date());
+
+      $("#mobile-day-title").textContent =
+        `${dayName} · ${czechDate(mobileDate)}`;
+
+      if (mobileDate === today) {
+        $("#mobile-day-subtitle").textContent =
+          "Aktuální vyučovací den";
+      } else {
+        $("#mobile-day-subtitle").textContent =
+          "Nejbližší následující den";
+      }
+
+      $("#mobile-day-timeline").innerHTML = makeTimeline(mobileDate);
+
+      $("#mobile-day-detail").onclick = () => {
+        openDay(mobileDate);
+      };
+
+      attachTimelineEvents($("#mobile-day-timeline"));
+    }
+
+    function renderSchedule() {
+      const weeks = getWeeks();
+
+      if (!weeks.length) {
+        $("#schedule-root").innerHTML =
+          `<div class="loading">V databázi zatím není žádný rozvrh.</div>`;
+
+        renderMobileDay();
+        return;
+      }
+
+      weekIndex = Math.max(0, Math.min(weekIndex, weeks.length - 1));
+
+      const week = weeks[weekIndex];
+
+      $("#week-label").textContent =
+        `Týden ${weekIndex + 1}/${weeks.length} · ${week.label}`;
+
+      $("#prev-week").disabled = weekIndex === 0;
+      $("#next-week").disabled = weekIndex === weeks.length - 1;
+
+      $("#schedule-root").innerHTML = `
+        <div class="week-grid">
+          ${DAYS.map((dayName, index) => {
+            const date = toIso(addDays(week.monday, index));
+
+            return `
+              <article class="day">
+                <header class="day-head">
+                  <div>
+                    <strong>${dayName}</strong>
+                    <span>${czechDate(date)}</span>
+                  </div>
+
+                  <button class="day-detail" type="button" data-day="${date}">
+                    Detail dne
+                  </button>
+                </header>
+
+                <div class="timeline">${makeTimeline(date)}</div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      $$("[data-day]", $("#schedule-root")).forEach(button => {
+        button.addEventListener("click", () => {
+          openDay(button.dataset.day);
+        });
+      });
+
+      attachTimelineEvents($("#schedule-root"));
+      renderMobileDay();
+    }
+
+    function pairText(pair) {
+      return pair?.students?.length
+        ? pair.students.map(escapeHtml).join(" · ")
+        : "Dvojice není nastavena";
+    }
+
+    function renderServices() {
+      const entries = serviceEntries();
+
+      if (!entries.length) {
+        $("#services-root").innerHTML =
+          `<div class="loading">Rozpis služeb zatím není nastaven.</div>`;
+        return;
+      }
+
+      const currentMonday = toIso(monday(toIso(new Date())));
+
+      const current =
+        entries.find(item => item.weekStart === currentMonday) ||
+        entries.find(item => item.weekStart > currentMonday) ||
+        entries[entries.length - 1];
+
+      $("#services-root").innerHTML = `
+        <div class="service-top">
+          <section class="card service-card">
+            <h3>Aktuální / nejbližší služba</h3>
+            <p style="margin:14px 0 6px">
+              <strong>
+                ${escapeHtml(czechDate(current.weekStart))}
+                –
+                ${escapeHtml(czechDate(current.weekEnd))}
+              </strong>
+            </p>
+            <p style="font-size:1.05rem;font-weight:850">
+              ${pairText(current.pair)}
+            </p>
+            <p style="color:var(--muted)">
+              ${escapeHtml(DB.serviceRotation?.note || "")}
+            </p>
+          </section>
+
+          <section class="card service-card">
+            <h3>Povinnosti služby</h3>
+            <ul class="duty-list" style="margin-top:14px">
+              ${(DB.serviceDuties || [])
+                .map(item => `<li>${escapeHtml(item.text)}</li>`)
+                .join("")}
+            </ul>
+          </section>
+        </div>
+
+        <section class="card section">
+          <h3 class="service-table-title">
+            Kompletní rozpis služeb
+          </h3>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pořadí</th>
+                  <th>Od</th>
+                  <th>Do</th>
+                  <th>Služební dvojice</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                ${entries.map((entry, index) => `
+                  <tr class="${
+                    entry.weekStart === current.weekStart
+                      ? "service-current-row"
+                      : ""
+                  }">
+                    <td>${index + 1}.</td>
+                    <td>${escapeHtml(czechDate(entry.weekStart))}</td>
+                    <td>${escapeHtml(czechDate(entry.weekEnd))}</td>
+                    <td>${pairText(entry.pair)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function applyDatabase() {
+      const home = room(DB.meta.homeRoomId);
+
+      $("#subtitle").textContent =
+        `${DB.meta.displayClassLabel || "1. A"} · ` +
+        `${DB.meta.stageLabel || "III. etapa"} · ` +
+        `${DB.meta.academicYear || ""} · rozvrh, lektoři a orientace`;
+
+      $("#home-badge").innerHTML =
+        `Kmenová učebna: ${
+          escapeHtml(home?.name?.replace("Učebna ", "") || "130")
+        }<br>` +
+        `${escapeHtml(
+          building(home?.buildingId)?.name || "Školská budova"
+        )}`;
+
+      populateDepartments();
+
+      /*
+        Při každém načtení dat se znovu vypočítá správný aktuální týden.
+      */
+      weekIndex = automaticWeekIndex();
+
+      renderSchedule();
+      renderTests();
+      renderTeachers();
+      renderSubjects();
+      renderServices();
+      renderStudy();
+      renderRegime();
+      renderChangelog();
+    }
+
+
+
+    /*
+      ================================================================
+      MOBILNI_SIPKY_DNI_V1
+      ================================================================
+    */
+
+    let mobileSelectedDate = null;
+
+    function getMobileAvailableDates() {
+      return [
+        ...new Set([
+          ...effectiveSchedule().map(item => item.date),
+          ...(DB.events || []).map(item => item.date)
+        ].filter(Boolean))
+      ].sort();
+    }
+
+    function renderMobileDay() {
+      const dates = getMobileAvailableDates();
+
+      if (!dates.length) {
+        $("#mobile-day-title").textContent = "Není k dispozici";
+        $("#mobile-day-subtitle").textContent =
+          "V databázi nejsou žádné termíny.";
+        $("#mobile-day-timeline").innerHTML =
+          `<div class="loading">Rozvrh zatím neobsahuje žádné dny.</div>`;
+
+        $("#mobile-day-prev").disabled = true;
+        $("#mobile-day-next").disabled = true;
+        return;
+      }
+
+      /*
+        Při prvním načtení se použije automaticky zvolený den:
+        aktuální den, nebo po konci služby následující dostupný den.
+      */
+      if (!mobileSelectedDate || !dates.includes(mobileSelectedDate)) {
+        mobileSelectedDate = getRelevantMobileDate();
+
+        if (!mobileSelectedDate || !dates.includes(mobileSelectedDate)) {
+          mobileSelectedDate = dates[0];
+        }
+      }
+
+      const currentIndex = dates.indexOf(mobileSelectedDate);
+      const dateObject = parseDate(mobileSelectedDate);
+      const dayName = DAYS[(dateObject.getDay() + 6) % 7];
+      const today = toIso(new Date());
+
+      $("#mobile-day-title").textContent =
+        `${dayName} · ${czechDate(mobileSelectedDate)}`;
+
+      $("#mobile-day-subtitle").textContent =
+        mobileSelectedDate === today
+          ? "Aktuální vyučovací den"
+          : "Zobrazený den rozvrhu";
+
+      $("#mobile-day-timeline").innerHTML =
+        makeTimeline(mobileSelectedDate);
+
+      $("#mobile-day-detail").onclick = () => {
+        openDay(mobileSelectedDate);
+      };
+
+      $("#mobile-day-prev").disabled = currentIndex <= 0;
+      $("#mobile-day-next").disabled = currentIndex >= dates.length - 1;
+
+      attachTimelineEvents($("#mobile-day-timeline"));
+    }
+
+    function selectPreviousMobileDay() {
+      const dates = getMobileAvailableDates();
+      const index = dates.indexOf(mobileSelectedDate);
+
+      if (index > 0) {
+        mobileSelectedDate = dates[index - 1];
+        renderMobileDay();
+      }
+    }
+
+    function selectNextMobileDay() {
+      const dates = getMobileAvailableDates();
+      const index = dates.indexOf(mobileSelectedDate);
+
+      if (index !== -1 && index < dates.length - 1) {
+        mobileSelectedDate = dates[index + 1];
+        renderMobileDay();
+      }
+    }
+
+    attachEvents();
+    loadDatabase();
+  </script>
+</body>
+</html>
