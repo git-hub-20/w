@@ -1,0 +1,3203 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f49">
+  <title>ZOP Didakťák · Trénink otázek</title>
+
+  <style>
+    :root {
+      --navy: #102f49;
+      --navy-2: #1d5074;
+      --teal: #0a829f;
+      --gold: #d7a638;
+      --bg: #f2f6f8;
+      --surface: #ffffff;
+      --text: #1b2c39;
+      --muted: #627583;
+      --line: #d5e1e7;
+      --green: #24723c;
+      --green-bg: #dff1dd;
+      --red: #b42318;
+      --red-bg: #ffe6e3;
+      --orange: #a95c00;
+      --orange-bg: #fff0d7;
+      --purple: #704099;
+      --purple-bg: #f0e5f8;
+      --blue-bg: #e7f4f8;
+      --radius: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(10, 130, 159, .13), transparent 36rem),
+        var(--bg);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      cursor: default;
+      opacity: .45;
+    }
+
+    a {
+      color: var(--teal);
+    }
+
+    .header {
+      color: #fff;
+      background: linear-gradient(125deg, var(--navy), var(--navy-2));
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .header-inner,
+    main {
+      width: min(1220px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    .header-inner {
+      padding-top: 18px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 50px;
+      height: 50px;
+      place-items: center;
+      color: var(--navy);
+      font-weight: 950;
+      background: var(--gold);
+      border-radius: 14px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 3px;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      color: var(--navy);
+      font-size: clamp(1.45rem, 4vw, 2.1rem);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #cbdae6;
+      font-size: .9rem;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 8px 11px;
+      color: #e8f2f7;
+      font-size: .78rem;
+      font-weight: 750;
+      text-align: right;
+      background: rgba(255, 255, 255, .11);
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 8px;
+    }
+
+    .nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 3px;
+    }
+
+    .nav button {
+      padding: 12px 15px;
+      color: #c9dae6;
+      font-weight: 800;
+      white-space: nowrap;
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      color: #fff;
+      background: rgba(255, 255, 255, .1);
+      border-bottom-color: var(--gold);
+    }
+
+    main {
+      margin-top: 26px;
+      margin-bottom: 50px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .eyebrow {
+      margin-bottom: 6px;
+      color: var(--teal);
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .hero > p:last-child {
+      max-width: 860px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 18px rgba(16, 47, 73, .05);
+    }
+
+    .section {
+      padding: 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px;
+      margin: 18px 0;
+    }
+
+    .group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .btn,
+    .select,
+    .input,
+    .textarea {
+      min-height: 39px;
+      padding: 8px 11px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .btn {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .btn:hover {
+      border-color: var(--teal);
+      box-shadow: 0 4px 10px rgba(10, 130, 159, .12);
+    }
+
+    .btn.primary {
+      color: #fff;
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .btn.danger {
+      color: #fff;
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .select,
+    .input {
+      min-width: 180px;
+    }
+
+    .textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .notice {
+      padding: 13px 15px;
+      color: #455967;
+      line-height: 1.5;
+      background: var(--blue-bg);
+      border: 1px solid #c7e5ed;
+      border-radius: 10px;
+    }
+
+    .loading {
+      padding: 50px 20px;
+      color: var(--muted);
+      text-align: center;
+      background: #fff;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
+
+    .home-grid,
+    .stats-grid,
+    .catalog-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .home-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      margin: 18px 0;
+    }
+
+    .stat {
+      padding: 17px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: .81rem;
+      font-weight: 750;
+    }
+
+    .stat-value {
+      margin-top: 5px;
+      color: var(--navy);
+      font-size: 1.7rem;
+      font-weight: 950;
+    }
+
+    .mode-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 170px;
+      padding: 18px;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .mode-card:hover {
+      border-color: var(--teal);
+      box-shadow: 0 10px 24px rgba(16, 47, 73, .1);
+    }
+
+    .mode-card .icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      margin-bottom: 10px;
+      color: #fff;
+      font-weight: 950;
+      background: linear-gradient(145deg, var(--teal), var(--navy));
+      border-radius: 12px;
+    }
+
+    .mode-card strong {
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .mode-card small {
+      margin-top: 7px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .question-shell {
+      overflow: hidden;
+    }
+
+    .question-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      color: #fff;
+      background: var(--navy);
+    }
+
+    .question-head h3 {
+      margin: 0;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .question-head small {
+      color: #c9dae6;
+    }
+
+    .progress-bar {
+      height: 7px;
+      overflow: hidden;
+      background: #d8e3e9;
+    }
+
+    .progress-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--teal);
+      transition: width .25s ease;
+    }
+
+    .question-body {
+      padding: 23px;
+    }
+
+    .question-text {
+      margin-bottom: 20px;
+      color: var(--navy);
+      font-size: clamp(1.05rem, 2.5vw, 1.28rem);
+      font-weight: 850;
+      line-height: 1.42;
+    }
+
+    .answers {
+      display: grid;
+      gap: 9px;
+    }
+
+    .answer {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      width: 100%;
+      padding: 13px;
+      color: var(--text);
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .answer:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: #f3fbfd;
+    }
+
+    .answer.selected {
+      color: #0b5165;
+      background: #dff3f8;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px rgba(10, 130, 159, .16);
+    }
+
+    .answer.selected .answer-letter {
+      color: #fff;
+      background: var(--teal);
+    }
+
+    .answer-letter {
+      display: grid;
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      color: var(--navy);
+      font-size: .8rem;
+      font-weight: 950;
+      background: #e8f0f4;
+      border-radius: 50%;
+    }
+
+    .answer.correct {
+      color: #174d27;
+      background: var(--green-bg);
+      border-color: var(--green);
+    }
+
+    .answer.correct .answer-letter {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .answer.wrong {
+      color: #7d1b14;
+      background: var(--red-bg);
+      border-color: var(--red);
+    }
+
+    .answer.wrong .answer-letter {
+      color: #fff;
+      background: var(--red);
+    }
+
+    .question-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 15px 20px;
+      background: #f7fafb;
+      border-top: 1px solid var(--line);
+    }
+
+    .feedback {
+      padding: 13px 16px;
+      margin: 16px 0 0;
+      border-radius: 9px;
+      line-height: 1.45;
+    }
+
+    .feedback.ok {
+      color: #145323;
+      background: var(--green-bg);
+      border-left: 5px solid var(--green);
+    }
+
+    .feedback.bad {
+      color: #821b15;
+      background: var(--red-bg);
+      border-left: 5px solid var(--red);
+    }
+
+    .feedback.info {
+      color: #4f3570;
+      background: var(--purple-bg);
+      border-left: 5px solid var(--purple);
+    }
+
+    .catalog-grid {
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    }
+
+    .question-card {
+      padding: 15px;
+    }
+
+    .question-card h3 {
+      margin: 8px 0;
+      color: var(--navy);
+      font-size: .98rem;
+      line-height: 1.36;
+    }
+
+    .question-card .meta-line {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 750;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 9px 0;
+    }
+
+    .tag {
+      padding: 3px 7px;
+      color: #135c75;
+      font-size: .7rem;
+      font-weight: 850;
+      background: #daf0f5;
+      border-radius: 99px;
+    }
+
+    .tag.easy {
+      color: #155225;
+      background: var(--green-bg);
+    }
+
+    .tag.medium {
+      color: #815000;
+      background: var(--orange-bg);
+    }
+
+    .tag.hard {
+      color: #811d17;
+      background: var(--red-bg);
+    }
+
+    .tag.review {
+      color: #603687;
+      background: var(--purple-bg);
+    }
+
+    .question-card-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .small-btn {
+      padding: 6px 8px;
+      color: var(--navy);
+      font-size: .76rem;
+      font-weight: 800;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+
+    .small-btn.active {
+      color: #fff;
+      background: var(--purple);
+      border-color: var(--purple);
+    }
+
+    .table-wrap {
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--navy);
+      font-size: .77rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      background: #edf4f7;
+    }
+
+    .bar {
+      height: 9px;
+      overflow: hidden;
+      background: #e5edf1;
+      border-radius: 99px;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      background: var(--teal);
+    }
+
+    .duty {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .overlay {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(7, 25, 39, .68);
+      backdrop-filter: blur(3px);
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(780px, 100%);
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      background: #fff;
+      border-radius: 17px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, .35);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 19px 21px;
+      color: #fff;
+      background: var(--navy);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      color: #fff;
+      font-size: 1.25rem;
+    }
+
+    .modal-head p {
+      margin: 4px 0 0;
+      color: #cbdbe6;
+      font-size: .86rem;
+    }
+
+    .close {
+      width: 35px;
+      height: 35px;
+      color: #fff;
+      font-size: 1.25rem;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .26);
+      border-radius: 8px;
+    }
+
+    .modal-body {
+      padding: 21px;
+    }
+
+    .detail {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .detail dt,
+    .detail dd {
+      padding: 10px 12px;
+      margin: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail dt {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 850;
+      background: #f6f9fb;
+    }
+
+    .detail dd {
+      color: var(--navy);
+      font-weight: 650;
+    }
+
+    .file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    footer {
+      padding: 20px;
+      color: #c6d8e4;
+      font-size: .82rem;
+      text-align: center;
+      background: var(--navy);
+    }
+
+    @media (max-width: 680px) {
+      .header-inner,
+      main {
+        width: min(100% - 20px, 1220px);
+      }
+
+      .top {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .header-tools {
+        justify-content: space-between;
+      }
+
+      .detail {
+        grid-template-columns: 1fr;
+      }
+
+      .detail dt {
+        padding-bottom: 3px;
+        border-bottom: 0;
+      }
+
+      .detail dd {
+        padding-top: 3px;
+      }
+
+      .question-body {
+        padding: 17px;
+      }
+
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="top">
+        <div class="brand">
+          <div class="brand-mark">DZZ</div>
+
+          <div>
+            <h1>ZOP Didakťák</h1>
+            <p class="subtitle" id="subtitle">
+              Trénink otázek pro didaktický test
+            </p>
+          </div>
+        </div>
+
+        <div class="header-tools">
+          <div class="badge" id="database-badge">
+            Otázky: načítání…<br>
+            Postup: lokální
+          </div>
+
+          <button class="btn" id="load-questions-btn" type="button">
+            Načíst otázky
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="active" data-view="home" type="button">Domů</button>
+        <button data-view="training" type="button">Trénink</button>
+        <button data-view="test" type="button">Test</button>
+        <button data-view="catalog" type="button">Katalog</button>
+        <button data-view="statistics" type="button">Statistiky</button>
+        <button data-view="progress" type="button">Postup</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="home">
+      <div class="hero">
+        <p class="eyebrow">ZOP · didaktický test</p>
+        <h2>Tréninkový systém</h2>
+        <p>
+          Otázky se vybírají podle tvého postupu. Inteligentní trénink
+          upřednostňuje nové, chybně zodpovězené a označené otázky.
+        </p>
+      </div>
+
+      <div class="stats-grid" id="home-stats"></div>
+
+      <div class="home-grid">
+        <button class="mode-card" data-start-mode="smart" type="button">
+          <span class="icon">🧠</span>
+          <strong>Inteligentní trénink</strong>
+          <small>Přednost mají nezobrazené, chybné, těžké a označené otázky.</small>
+        </button>
+
+        <button class="mode-card" data-start-mode="training" type="button">
+          <span class="icon">✓</span>
+          <strong>Klasický trénink</strong>
+          <small>Okamžitě uvidíš správnou odpověď a můžeš pokračovat další otázkou.</small>
+        </button>
+
+        <button class="mode-card" data-start-mode="test" type="button">
+          <span class="icon">30</span>
+          <strong>Test nanečisto</strong>
+          <small>Vyber si počet otázek, odpovídej bez nápovědy a vyhodnoť se až na konci.</small>
+        </button>
+
+        <button class="mode-card" data-start-mode="review" type="button">
+          <span class="icon">↻</span>
+          <strong>Opakovat chyby</strong>
+          <small>Zaměří se na otázky, kde se ti dlouhodobě nedaří.</small>
+        </button>
+      </div>
+
+      <div class="notice" style="margin-top:18px">
+        <strong>Tip:</strong>
+        obtížnost, označení k opakování, osobní poznámky i výsledky se ukládají
+        do tohoto prohlížeče. V záložce <strong>Postup</strong> můžeš stav
+        exportovat a na jiném zařízení znovu importovat.
+      </div>
+    </section>
+
+    <section class="view" id="training">
+      <div class="hero">
+        <p class="eyebrow">Okamžitá zpětná vazba</p>
+        <h2 id="training-title">Trénink</h2>
+      </div>
+
+      <div class="card toolbar">
+        <div class="group">
+          <select class="select" id="training-category"></select>
+
+          <select class="select" id="training-difficulty">
+            <option value="">Všechny obtížnosti</option>
+            <option value="easy">Lehké</option>
+            <option value="medium">Střední</option>
+            <option value="hard">Těžké</option>
+            <option value="unrated">Nezařazené</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label>
+            <input id="shuffle-answers" type="checkbox" checked>
+            Míchat odpovědi
+          </label>
+
+          <button class="btn" id="restart-training" type="button">
+            Nový výběr
+          </button>
+        </div>
+      </div>
+
+      <div id="training-root" class="loading">Načítám otázky…</div>
+    </section>
+
+    <section class="view" id="test">
+      <div class="hero">
+        <p class="eyebrow">Test nanečisto</p>
+        <h2>Simulace didaktického testu</h2>
+        <p>
+          Správné odpovědi se ukážou až po odevzdání. Test není časově omezený,
+          ale můžeš si zapnout vlastní časomíru.
+        </p>
+      </div>
+
+      <div id="test-config" class="card section">
+        <div class="group" style="margin-bottom:14px">
+          <label>
+            Počet otázek<br>
+            <select class="select" id="test-size">
+              <option value="10">10 otázek</option>
+              <option value="20">20 otázek</option>
+              <option value="30" selected>30 otázek</option>
+              <option value="50">50 otázek</option>
+            </select>
+          </label>
+
+          <label>
+            Kategorie<br>
+            <select class="select" id="test-category"></select>
+          </label>
+
+          <label>
+            Obtížnost<br>
+            <select class="select" id="test-difficulty">
+              <option value="">Všechny obtížnosti</option>
+              <option value="easy">Lehké</option>
+              <option value="medium">Střední</option>
+              <option value="hard">Těžké</option>
+              <option value="unrated">Nezařazené</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="group">
+          <label>
+            <input id="test-shuffle" type="checkbox" checked>
+            Míchat odpovědi
+          </label>
+
+          <label>
+            <input id="test-timer-enabled" type="checkbox">
+            Zapnout časomíru
+          </label>
+
+          <button class="btn primary" id="start-test" type="button">
+            Zahájit test
+          </button>
+        </div>
+      </div>
+
+      <div id="test-root"></div>
+    </section>
+
+    <section class="view" id="catalog">
+      <div class="hero">
+        <p class="eyebrow">Všechny otázky</p>
+        <h2>Katalog otázek</h2>
+      </div>
+
+      <div class="card toolbar">
+        <div class="group">
+          <input
+            class="input"
+            id="catalog-search"
+            type="search"
+            placeholder="Hledat ve znění otázky…"
+          >
+
+          <select class="select" id="catalog-category"></select>
+
+          <select class="select" id="catalog-difficulty">
+            <option value="">Všechny obtížnosti</option>
+            <option value="easy">Lehké</option>
+            <option value="medium">Střední</option>
+            <option value="hard">Těžké</option>
+            <option value="unrated">Nezařazené</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label>
+            <input id="catalog-review-only" type="checkbox">
+            Jen k opakování
+          </label>
+
+          <label>
+            <input id="catalog-incorrect-only" type="checkbox">
+            Jen chybné
+          </label>
+
+          <label>
+            <input id="catalog-unresolved" type="checkbox">
+            Včetně neověřených
+          </label>
+        </div>
+      </div>
+
+      <div id="catalog-summary" class="notice" style="margin-bottom:14px"></div>
+      <div id="catalog-root" class="catalog-grid"></div>
+    </section>
+
+    <section class="view" id="statistics">
+      <div class="hero">
+        <p class="eyebrow">Osobní výsledky</p>
+        <h2>Statistiky a slabá místa</h2>
+      </div>
+
+      <div class="stats-grid" id="statistics-top"></div>
+
+      <div class="two-col">
+        <section class="card section">
+          <h3>Úspěšnost podle odbornosti</h3>
+          <div id="category-statistics"></div>
+        </section>
+
+        <section class="card section">
+          <h3>Otázky k opakování</h3>
+          <div id="review-statistics"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="progress">
+      <div class="hero">
+        <p class="eyebrow">Přenos mezi zařízeními</p>
+        <h2>Postup a záloha</h2>
+      </div>
+
+      <div class="two-col">
+        <section class="card section">
+          <h3>Export postupu</h3>
+          <p>
+            Stáhne soubor obsahující úspěšnost, odpovědi, obtížnosti,
+            označení k opakování a vlastní poznámky.
+          </p>
+
+          <button class="btn primary" id="export-progress" type="button">
+            Exportovat postup
+          </button>
+        </section>
+
+        <section class="card section">
+          <h3>Import postupu</h3>
+          <p>
+            Nahraj dříve exportovaný soubor a pokračuj na jiném zařízení.
+          </p>
+
+          <button class="btn" id="import-progress-btn" type="button">
+            Nahrát postup
+          </button>
+
+          <button class="btn danger" id="reset-progress" type="button">
+            Smazat lokální postup
+          </button>
+        </section>
+      </div>
+
+      <div class="card section" style="margin-top:18px">
+        <h3>Databáze otázek</h3>
+        <p id="database-info">Načítání…</p>
+
+        <button class="btn" id="load-questions-secondary" type="button">
+          Ručně načíst questions.json
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ZOP Didakťák · lokální postup se neodesílá na server
+  </footer>
+
+  <div class="overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">Detail otázky</h2>
+          <p id="modal-subtitle"></p>
+        </div>
+
+        <button class="close" id="modal-close" type="button">×</button>
+      </div>
+
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <input
+    class="file-input"
+    id="questions-file-input"
+    type="file"
+    accept=".json,application/json"
+  >
+
+  <input
+    class="file-input"
+    id="progress-file-input"
+    type="file"
+    accept=".json,application/json"
+  >
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "zop-didaktak-progress-v1";
+    const PROGRESS_VERSION = 1;
+
+    const FILES = {
+      questions: "questions.json",
+      meta: "questions-meta.json",
+      unresolved: "questions-unresolved.json",
+      overrides: "questions-overrides.json"
+    };
+
+    let QUESTIONS = [];
+    let UNRESOLVED = [];
+    let BASE_META = {};
+    let PROGRESS = createEmptyProgress();
+    let currentTraining = null;
+    let currentTest = null;
+    let testTimer = null;
+
+    const $ = (selector, parent = document) => parent.querySelector(selector);
+    const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+
+    function esc(value = "") {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function todayIso() {
+      const date = new Date();
+      const offset = date.getTimezoneOffset();
+
+      return new Date(date.getTime() - offset * 60000)
+        .toISOString()
+        .slice(0, 10);
+    }
+
+    function nowIso() {
+      return new Date().toISOString();
+    }
+
+    function randomId() {
+      return Math.random().toString(36).slice(2, 10);
+    }
+
+    function createEmptyProgress() {
+      return {
+        version: PROGRESS_VERSION,
+        createdAt: nowIso(),
+        updatedAt: nowIso(),
+        questionStats: {},
+        questionMeta: {},
+        sessions: [],
+        settings: {
+          shuffleAnswers: true,
+          lastMode: "smart"
+        }
+      };
+    }
+
+    function normalizeQuestion(question) {
+      return {
+        ...question,
+        answers: (question.answers || []).map(answer => ({
+          ...answer,
+          id: String(answer.id)
+        }))
+      };
+    }
+
+    function isVerified(question) {
+      return (question.answers || []).filter(
+        answer => answer.correct === true
+      ).length === 1;
+    }
+
+    function getQuestion(id) {
+      return (
+        QUESTIONS.find(question => question.id === id) ||
+        UNRESOLVED.find(question => question.id === id)
+      );
+    }
+
+    function getQuestionMeta(id) {
+      const base = BASE_META.questionMeta?.[id] || {};
+      const local = PROGRESS.questionMeta?.[id] || {};
+
+      return {
+        difficulty: local.difficulty || base.difficulty || "unrated",
+        markedForReview: Boolean(
+          local.markedForReview ?? base.markedForReview ?? false
+        ),
+        note: local.note ?? base.note ?? "",
+        categoryOverride: local.categoryOverride ?? base.categoryOverride ?? "",
+        excluded: Boolean(
+          local.excluded ?? base.excluded ?? false
+        )
+      };
+    }
+
+    function getCategory(question) {
+      const override = getQuestionMeta(question.id).categoryOverride;
+      return override || question.category || "Nezařazeno";
+    }
+
+    function getStats(id) {
+      return PROGRESS.questionStats[id] || {
+        answered: 0,
+        correct: 0,
+        incorrect: 0,
+        streak: 0,
+        lastAnsweredAt: "",
+        lastCorrect: null
+      };
+    }
+
+    function saveProgress() {
+      PROGRESS.updatedAt = nowIso();
+
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(PROGRESS)
+      );
+    }
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        if (!saved) {
+          return;
+        }
+
+        const parsed = JSON.parse(saved);
+
+        if (
+          parsed &&
+          typeof parsed === "object" &&
+          parsed.questionStats &&
+          parsed.questionMeta
+        ) {
+          PROGRESS = {
+            ...createEmptyProgress(),
+            ...parsed,
+            questionStats: parsed.questionStats || {},
+            questionMeta: parsed.questionMeta || {},
+            sessions: parsed.sessions || []
+          };
+        }
+      } catch (error) {
+        console.warn("Nelze načíst lokální postup:", error);
+      }
+    }
+
+    function updateQuestionMeta(id, patch) {
+      PROGRESS.questionMeta[id] = {
+        ...getQuestionMeta(id),
+        ...patch
+      };
+
+      saveProgress();
+    }
+
+    function addAnswerResult(question, answerId, mode) {
+      const correctAnswer = question.answers.find(
+        answer => answer.correct === true
+      );
+
+      if (!correctAnswer) {
+        return {
+          correct: null,
+          correctAnswerId: ""
+        };
+      }
+
+      const correct =
+        String(answerId) === String(correctAnswer.id);
+
+      const old = getStats(question.id);
+
+      PROGRESS.questionStats[question.id] = {
+        answered: old.answered + 1,
+        correct: old.correct + (correct ? 1 : 0),
+        incorrect: old.incorrect + (correct ? 0 : 1),
+        streak: correct ? old.streak + 1 : 0,
+        lastAnsweredAt: nowIso(),
+        lastCorrect: correct,
+        lastMode: mode
+      };
+
+      saveProgress();
+
+      return {
+        correct,
+        correctAnswerId: correctAnswer.id
+      };
+    }
+
+    function accuracy(stats) {
+      if (!stats.answered) {
+        return null;
+      }
+
+      return Math.round(
+        (stats.correct / stats.answered) * 100
+      );
+    }
+
+    function difficultyLabel(value) {
+      return {
+        easy: "Lehká",
+        medium: "Střední",
+        hard: "Těžká",
+        unrated: "Nezařazená"
+      }[value] || "Nezařazená";
+    }
+
+    function difficultyClass(value) {
+      return ["easy", "medium", "hard"].includes(value)
+        ? value
+        : "review";
+    }
+
+    function getCategories(includeUnresolved = false) {
+      const source = includeUnresolved
+        ? [...QUESTIONS, ...UNRESOLVED]
+        : QUESTIONS;
+
+      return [
+        ...new Set(
+          source.map(getCategory).filter(Boolean)
+        )
+      ].sort((a, b) => a.localeCompare(b, "cs"));
+    }
+
+    function populateCategorySelect(select, includeUnresolved = false) {
+      const previous = select.value;
+
+      select.innerHTML = `
+        <option value="">Všechny odbornosti</option>
+        ${getCategories(includeUnresolved)
+          .map(category => `
+            <option value="${esc(category)}">${esc(category)}</option>
+          `)
+          .join("")}
+      `;
+
+      if (
+        [...select.options].some(
+          option => option.value === previous
+        )
+      ) {
+        select.value = previous;
+      }
+    }
+
+    function allActiveQuestions() {
+      return QUESTIONS.filter(question => {
+        const meta = getQuestionMeta(question.id);
+        return !meta.excluded && isVerified(question);
+      });
+    }
+
+    function filterQuestions({
+      category = "",
+      difficulty = "",
+      reviewOnly = false,
+      incorrectOnly = false,
+      search = ""
+    } = {}) {
+      const normalizedSearch = search
+        .trim()
+        .toLocaleLowerCase("cs-CZ");
+
+      return allActiveQuestions().filter(question => {
+        const meta = getQuestionMeta(question.id);
+        const stats = getStats(question.id);
+
+        if (category && getCategory(question) !== category) {
+          return false;
+        }
+
+        if (difficulty && meta.difficulty !== difficulty) {
+          return false;
+        }
+
+        if (reviewOnly && !meta.markedForReview) {
+          return false;
+        }
+
+        if (incorrectOnly && stats.incorrect === 0) {
+          return false;
+        }
+
+        if (normalizedSearch) {
+          const content = [
+            question.question,
+            ...question.answers.map(answer => answer.text),
+            getCategory(question),
+            meta.note
+          ]
+            .join(" ")
+            .toLocaleLowerCase("cs-CZ");
+
+          if (!content.includes(normalizedSearch)) {
+            return false;
+          }
+        }
+
+        return true;
+      });
+    }
+
+    function shuffle(items) {
+      const copy = [...items];
+
+      for (let index = copy.length - 1; index > 0; index--) {
+        const target = Math.floor(Math.random() * (index + 1));
+
+        [copy[index], copy[target]] = [
+          copy[target],
+          copy[index]
+        ];
+      }
+
+      return copy;
+    }
+
+    function weightedPick(questions, recentIds = []) {
+      const candidates = questions.filter(
+        question => !recentIds.includes(question.id)
+      );
+
+      const pool = candidates.length ? candidates : questions;
+
+      const weighted = pool.map(question => {
+        const stats = getStats(question.id);
+        const meta = getQuestionMeta(question.id);
+        const acc = accuracy(stats);
+
+        let weight = 1;
+
+        if (stats.answered === 0) {
+          weight += 12;
+        }
+
+        weight += stats.incorrect * 3;
+
+        if (stats.incorrect > 0) {
+          weight += 8;
+        }
+
+        if (acc !== null && acc < 50) {
+          weight += 8;
+        } else if (acc !== null && acc < 75) {
+          weight += 4;
+        }
+
+        if (meta.markedForReview) {
+          weight += 10;
+        }
+
+        if (meta.difficulty === "hard") {
+          weight += 3;
+        } else if (meta.difficulty === "medium") {
+          weight += 1;
+        }
+
+        if (stats.streak >= 3) {
+          weight -= 5;
+        }
+
+        if (stats.streak >= 5) {
+          weight -= 8;
+        }
+
+        weight = Math.max(1, weight);
+
+        return {
+          question,
+          weight
+        };
+      });
+
+      const total = weighted.reduce(
+        (sum, item) => sum + item.weight,
+        0
+      );
+
+      let random = Math.random() * total;
+
+      for (const item of weighted) {
+        random -= item.weight;
+
+        if (random <= 0) {
+          return item.question;
+        }
+      }
+
+      return weighted[weighted.length - 1]?.question || null;
+    }
+
+    function questionAnswers(question, shuffleAnswers = false) {
+      return shuffleAnswers
+        ? shuffle(question.answers)
+        : question.answers;
+    }
+
+    function renderQuestion({
+      question,
+      answers,
+      mode,
+      index = 0,
+      total = 1,
+      answered = false,
+      selectedAnswerId = "",
+      reveal = false
+    }) {
+      const meta = getQuestionMeta(question.id);
+      const stats = getStats(question.id);
+
+      const percentage = total
+        ? Math.round(((index + 1) / total) * 100)
+        : 0;
+
+      const correctAnswer = question.answers.find(
+        answer => answer.correct === true
+      );
+
+      return `
+        <section class="card question-shell">
+          <div class="question-head">
+            <div>
+              <h3>${esc(getCategory(question))}</h3>
+
+              <small>
+                Otázka ${index + 1}/${total}
+                · správně historicky:
+                ${
+                  accuracy(stats) === null
+                    ? "zatím neodpovězeno"
+                    : `${accuracy(stats)} %`
+                }
+              </small>
+            </div>
+
+            <span class="tag ${difficultyClass(meta.difficulty)}">
+              ${esc(difficultyLabel(meta.difficulty))}
+            </span>
+          </div>
+
+          <div class="progress-bar">
+            <span style="width:${percentage}%"></span>
+          </div>
+
+          <div class="question-body">
+            <div class="question-text">
+              ${esc(question.question)}
+            </div>
+
+            <div class="answers">
+              ${answers.map(answer => {
+                let classes = "answer";
+                let disabled = "";
+
+                const isSelected =
+                  String(answer.id) === String(selectedAnswerId);
+
+                /*
+                  Při testu se správnost odpovědi ještě nezobrazuje,
+                  ale vybraná odpověď musí být jasně zvýrazněná.
+                */
+                if (isSelected && !reveal) {
+                  classes += " selected";
+                }
+
+                if (reveal) {
+                  disabled = "disabled";
+
+                  if (answer.correct === true) {
+                    classes += " correct";
+                  } else if (
+                    isSelected &&
+                    String(answer.id) !== String(correctAnswer?.id)
+                  ) {
+                    classes += " wrong";
+                  }
+                }
+
+                return `
+                  <button
+                    class="${classes}"
+                    type="button"
+                    data-answer="${esc(answer.id)}"
+                    aria-pressed="${isSelected ? "true" : "false"}"
+                    ${disabled}
+                  >
+                    <span class="answer-letter">
+                      ${esc(String(answer.id).toUpperCase())}
+                    </span>
+
+                    <span>${esc(answer.text)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${
+              reveal
+                ? `
+                  <div class="feedback ${
+                    String(selectedAnswerId) === String(correctAnswer?.id)
+                      ? "ok"
+                      : "bad"
+                  }">
+                    ${
+                      String(selectedAnswerId) === String(correctAnswer?.id)
+                        ? "Správně."
+                        : `Správná odpověď je ${String(correctAnswer?.id || "").toUpperCase()}.`
+                    }
+                  </div>
+                `
+                : ""
+            }
+
+            ${
+              meta.note
+                ? `
+                  <div class="feedback info">
+                    <strong>Tvoje poznámka:</strong><br>
+                    ${esc(meta.note)}
+                  </div>
+                `
+                : ""
+            }
+          </div>
+
+          <div class="question-actions">
+            <div class="group">
+              <button
+                class="btn"
+                type="button"
+                data-toggle-review="${esc(question.id)}"
+              >
+                ${
+                  meta.markedForReview
+                    ? "✓ Označeno k opakování"
+                    : "Označit k opakování"
+                }
+              </button>
+
+              <button
+                class="btn"
+                type="button"
+                data-open-question="${esc(question.id)}"
+              >
+                Detail / poznámka
+              </button>
+            </div>
+
+            ${
+              answered && mode !== "test"
+                ? `
+                  <button
+                    class="btn primary"
+                    type="button"
+                    data-next-question
+                  >
+                    Další otázka →
+                  </button>
+                `
+                : ""
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function showView(id) {
+      $$(".view").forEach(view => {
+        view.classList.remove("active");
+      });
+
+      $(`#${id}`)?.classList.add("active");
+
+      $$(".nav button").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.view === id
+        );
+      });
+
+      if (id === "statistics") {
+        renderStatistics();
+      }
+
+      if (id === "catalog") {
+        renderCatalog();
+      }
+
+      if (id === "progress") {
+        renderProgressInfo();
+      }
+    }
+
+    function renderHome() {
+      const active = allActiveQuestions();
+
+      const answered = active.filter(
+        question => getStats(question.id).answered > 0
+      );
+
+      const totalAnswered = answered.reduce(
+        (sum, question) => sum + getStats(question.id).answered,
+        0
+      );
+
+      const totalCorrect = answered.reduce(
+        (sum, question) => sum + getStats(question.id).correct,
+        0
+      );
+
+      const review = active.filter(
+        question => getQuestionMeta(question.id).markedForReview
+      ).length;
+
+      const success = totalAnswered
+        ? Math.round((totalCorrect / totalAnswered) * 100)
+        : 0;
+
+      $("#home-stats").innerHTML = `
+        <article class="card stat">
+          <div class="stat-label">Aktivní otázky</div>
+          <div class="stat-value">${active.length}</div>
+        </article>
+
+        <article class="card stat">
+          <div class="stat-label">Zodpovězeno</div>
+          <div class="stat-value">${totalAnswered}</div>
+        </article>
+
+        <article class="card stat">
+          <div class="stat-label">Úspěšnost</div>
+          <div class="stat-value">${success} %</div>
+        </article>
+
+        <article class="card stat">
+          <div class="stat-label">K opakování</div>
+          <div class="stat-value">${review}</div>
+        </article>
+      `;
+    }
+
+    function startMode(mode) {
+      if (mode === "test") {
+        showView("test");
+        return;
+      }
+
+      if (mode === "review") {
+        showView("training");
+
+        const questions = filterQuestions({
+          reviewOnly: true
+        });
+
+        startTraining("review", questions);
+        return;
+      }
+
+      showView("training");
+      startTraining(mode);
+    }
+
+    function trainingFilters() {
+      return {
+        category: $("#training-category").value,
+        difficulty: $("#training-difficulty").value
+      };
+    }
+
+    function startTraining(mode = "training", directQuestions = null) {
+      const filters = trainingFilters();
+
+      const questions = directQuestions || filterQuestions(filters);
+
+      if (!questions.length) {
+        $("#training-root").innerHTML = `
+          <div class="loading">
+            Tomuto filtru neodpovídají žádné aktivní otázky.
+          </div>
+        `;
+
+        return;
+      }
+
+      currentTraining = {
+        mode,
+        questions,
+        recentIds: [],
+        currentQuestion: null,
+        answers: [],
+        answered: false,
+        selectedAnswerId: ""
+      };
+
+      $("#training-title").textContent = {
+        training: "Klasický trénink",
+        smart: "Inteligentní trénink",
+        review: "Opakování označených otázek"
+      }[mode] || "Trénink";
+
+      nextTrainingQuestion();
+    }
+
+    function nextTrainingQuestion() {
+      if (!currentTraining) {
+        startTraining("training");
+        return;
+      }
+
+      const pool = currentTraining.questions;
+      let question = null;
+
+      if (currentTraining.mode === "smart") {
+        question = weightedPick(
+          pool,
+          currentTraining.recentIds.slice(-5)
+        );
+      } else {
+        const candidates = pool.filter(
+          item => !currentTraining.recentIds.slice(-5).includes(item.id)
+        );
+
+        const source = candidates.length
+          ? candidates
+          : pool;
+
+        question = source[
+          Math.floor(Math.random() * source.length)
+        ];
+      }
+
+      if (!question) {
+        return;
+      }
+
+      currentTraining.currentQuestion = question;
+
+      currentTraining.answers = questionAnswers(
+        question,
+        $("#shuffle-answers").checked
+      );
+
+      currentTraining.answered = false;
+      currentTraining.selectedAnswerId = "";
+
+      currentTraining.recentIds.push(question.id);
+
+      renderTrainingQuestion();
+    }
+
+    function renderTrainingQuestion() {
+      const state = currentTraining;
+
+      if (!state?.currentQuestion) {
+        return;
+      }
+
+      $("#training-root").innerHTML = renderQuestion({
+        question: state.currentQuestion,
+        answers: state.answers,
+        mode: state.mode,
+        index: 0,
+        total: 1,
+        answered: state.answered,
+        selectedAnswerId: state.selectedAnswerId,
+        reveal: state.answered
+      });
+
+      $$("[data-answer]", $("#training-root")).forEach(button => {
+        button.addEventListener("click", () => {
+          if (state.answered) {
+            return;
+          }
+
+          state.selectedAnswerId = button.dataset.answer;
+          state.answered = true;
+
+          addAnswerResult(
+            state.currentQuestion,
+            state.selectedAnswerId,
+            state.mode
+          );
+
+          renderTrainingQuestion();
+          renderHome();
+        });
+      });
+
+      $("[data-next-question]", $("#training-root"))?.addEventListener(
+        "click",
+        nextTrainingQuestion
+      );
+
+      attachQuestionMetaEvents($("#training-root"));
+    }
+
+    function startTest() {
+      const size = Number($("#test-size").value);
+      const category = $("#test-category").value;
+      const difficulty = $("#test-difficulty").value;
+
+      let pool = filterQuestions({
+        category,
+        difficulty
+      });
+
+      if (!pool.length) {
+        alert("Tomuto filtru neodpovídají žádné ověřené otázky.");
+        return;
+      }
+
+      pool = shuffle(pool);
+
+      if (pool.length < size) {
+        alert(
+          `Pro zadaný filtr je k dispozici pouze ${pool.length} otázek.`
+        );
+      }
+
+      const selected = pool.slice(
+        0,
+        Math.min(size, pool.length)
+      );
+
+      currentTest = {
+        id: randomId(),
+        startedAt: Date.now(),
+        questions: selected,
+        index: 0,
+        answers: {},
+        shuffleAnswers: $("#test-shuffle").checked,
+        answerOrders: {},
+        timerEnabled: $("#test-timer-enabled").checked,
+        submitted: false
+      };
+
+      for (const question of selected) {
+        currentTest.answerOrders[question.id] = questionAnswers(
+          question,
+          currentTest.shuffleAnswers
+        );
+      }
+
+      $("#test-config").style.display = "none";
+
+      if (currentTest.timerEnabled) {
+        startTestTimer();
+      }
+
+      renderTestQuestion();
+    }
+
+    function startTestTimer() {
+      clearInterval(testTimer);
+
+      testTimer = setInterval(() => {
+        if (!currentTest || currentTest.submitted) {
+          clearInterval(testTimer);
+          return;
+        }
+
+        $("#test-timer")?.replaceChildren(
+          document.createTextNode(
+            formatDuration(Date.now() - currentTest.startedAt)
+          )
+        );
+      }, 1000);
+    }
+
+    function formatDuration(milliseconds) {
+      const totalSeconds = Math.floor(milliseconds / 1000);
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+
+      return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    function renderTestQuestion() {
+      if (!currentTest) {
+        return;
+      }
+
+      const question = currentTest.questions[currentTest.index];
+
+      if (!question) {
+        return;
+      }
+
+      const selectedAnswerId =
+        currentTest.answers[question.id] || "";
+
+      $("#test-root").innerHTML = `
+        <div
+          class="group"
+          style="justify-content:space-between;margin:0 0 12px"
+        >
+          <div class="notice">
+            Otázka ${currentTest.index + 1}/${currentTest.questions.length}
+          </div>
+
+          ${
+            currentTest.timerEnabled
+              ? `
+                <div class="notice">
+                  Čas:
+                  <strong id="test-timer">
+                    ${formatDuration(Date.now() - currentTest.startedAt)}
+                  </strong>
+                </div>
+              `
+              : ""
+          }
+        </div>
+
+        ${renderQuestion({
+          question,
+          answers: currentTest.answerOrders[question.id],
+          mode: "test",
+          index: currentTest.index,
+          total: currentTest.questions.length,
+          answered: Boolean(selectedAnswerId),
+          selectedAnswerId,
+          reveal: false
+        })}
+
+        <div class="card toolbar">
+          <button
+            class="btn"
+            id="test-prev"
+            type="button"
+            ${currentTest.index === 0 ? "disabled" : ""}
+          >
+            ← Předchozí
+          </button>
+
+          <div class="group">
+            <button
+              class="btn danger"
+              id="submit-test"
+              type="button"
+            >
+              Odevzdat test
+            </button>
+
+            <button
+              class="btn primary"
+              id="test-next"
+              type="button"
+              ${
+                currentTest.index >= currentTest.questions.length - 1
+                  ? "disabled"
+                  : ""
+              }
+            >
+              Další →
+            </button>
+          </div>
+        </div>
+      `;
+
+      $("#test-prev")?.addEventListener("click", () => {
+        if (currentTest.index <= 0) {
+          return;
+        }
+
+        currentTest.index--;
+        renderTestQuestion();
+      });
+
+      $("#test-next")?.addEventListener("click", () => {
+        if (
+          currentTest.index >= currentTest.questions.length - 1
+        ) {
+          return;
+        }
+
+        currentTest.index++;
+        renderTestQuestion();
+      });
+
+      $("#submit-test")?.addEventListener("click", submitTest);
+
+      attachQuestionMetaEvents($("#test-root"));
+    }
+
+    function submitTest() {
+      if (!currentTest || currentTest.submitted) {
+        return;
+      }
+
+      const unanswered = currentTest.questions.filter(
+        question => !currentTest.answers[question.id]
+      );
+
+      if (unanswered.length) {
+        const confirmed = confirm(
+          `Neodpověděl/a jsi na ${unanswered.length} otázek. Opravdu odevzdat?`
+        );
+
+        if (!confirmed) {
+          return;
+        }
+      }
+
+      currentTest.submitted = true;
+      clearInterval(testTimer);
+
+      let correct = 0;
+      const results = [];
+
+      for (const question of currentTest.questions) {
+        const answerId = currentTest.answers[question.id] || "";
+
+        const result = answerId
+          ? addAnswerResult(question, answerId, "test")
+          : {
+              correct: false,
+              correctAnswerId: question.answers.find(
+                answer => answer.correct === true
+              )?.id || ""
+            };
+
+        if (result.correct) {
+          correct++;
+        }
+
+        results.push({
+          question,
+          answerId,
+          ...result
+        });
+      }
+
+      PROGRESS.sessions.push({
+        id: currentTest.id,
+        type: "test",
+        startedAt: new Date(currentTest.startedAt).toISOString(),
+        completedAt: nowIso(),
+        size: currentTest.questions.length,
+        correct,
+        incorrect: currentTest.questions.length - correct
+      });
+
+      saveProgress();
+      renderHome();
+      renderTestResult(results, correct);
+    }
+
+    function renderTestResult(results, correct) {
+      const total = results.length;
+
+      const percent = total
+        ? Math.round((correct / total) * 100)
+        : 0;
+
+      $("#test-root").innerHTML = `
+        <section class="card section">
+          <p class="eyebrow">Výsledek testu</p>
+          <h2>${correct}/${total} správně · ${percent} %</h2>
+
+          <p style="color:var(--muted)">
+            Výsledky byly uložené do lokálního postupu.
+          </p>
+
+          <div class="group">
+            <button class="btn primary" id="practice-mistakes" type="button">
+              Trénovat chybné otázky z tohoto testu
+            </button>
+
+            <button class="btn" id="new-test" type="button">
+              Nový test
+            </button>
+          </div>
+        </section>
+
+        <div class="catalog-grid" style="margin-top:16px">
+          ${results.map((result, index) => `
+            <article class="card question-card">
+              <div class="meta-line">
+                ${index + 1}. otázka · ${
+                  result.correct ? "Správně" : "Chybně"
+                }
+              </div>
+
+              <h3>${esc(result.question.question)}</h3>
+
+              <p>
+                Tvoje odpověď:
+                <strong>
+                  ${
+                    result.answerId
+                      ? esc(result.answerId.toUpperCase())
+                      : "bez odpovědi"
+                  }
+                </strong>
+              </p>
+
+              <p>
+                Správná odpověď:
+                <strong>
+                  ${esc(String(result.correctAnswerId).toUpperCase())}
+                </strong>
+              </p>
+
+              <button
+                class="small-btn"
+                type="button"
+                data-open-question="${esc(result.question.id)}"
+              >
+                Zobrazit detail
+              </button>
+            </article>
+          `).join("")}
+        </div>
+      `;
+
+      $("#practice-mistakes")?.addEventListener("click", () => {
+        const mistakes = results
+          .filter(result => !result.correct)
+          .map(result => result.question);
+
+        showView("training");
+        startTraining("review", mistakes);
+      });
+
+      $("#new-test")?.addEventListener("click", () => {
+        currentTest = null;
+        $("#test-config").style.display = "";
+        $("#test-root").innerHTML = "";
+      });
+
+      attachQuestionMetaEvents($("#test-root"));
+    }
+
+    function renderCatalog() {
+      const includeUnresolved = $("#catalog-unresolved").checked;
+      const search = $("#catalog-search").value;
+      const category = $("#catalog-category").value;
+      const difficulty = $("#catalog-difficulty").value;
+      const reviewOnly = $("#catalog-review-only").checked;
+      const incorrectOnly = $("#catalog-incorrect-only").checked;
+
+      let questions = filterQuestions({
+        category,
+        difficulty,
+        reviewOnly,
+        incorrectOnly,
+        search
+      });
+
+      if (includeUnresolved) {
+        const query = search
+          .trim()
+          .toLocaleLowerCase("cs-CZ");
+
+        const unresolved = UNRESOLVED.filter(question => {
+          if (category && getCategory(question) !== category) {
+            return false;
+          }
+
+          if (query) {
+            const text = [
+              question.question,
+              ...question.answers.map(answer => answer.text)
+            ]
+              .join(" ")
+              .toLocaleLowerCase("cs-CZ");
+
+            return text.includes(query);
+          }
+
+          return true;
+        });
+
+        questions = [
+          ...questions,
+          ...unresolved
+        ];
+      }
+
+      $("#catalog-summary").innerHTML = `
+        Zobrazeno <strong>${questions.length}</strong> otázek.
+        ${
+          includeUnresolved
+            ? "Neověřené PDF otázky jsou označeny zvláštním štítkem."
+            : "Neověřené PDF otázky nejsou zahrnuté."
+        }
+      `;
+
+      $("#catalog-root").innerHTML = questions.map(question => {
+        const meta = getQuestionMeta(question.id);
+        const stats = getStats(question.id);
+        const verified = isVerified(question);
+        const success = accuracy(stats);
+
+        return `
+          <article class="card question-card">
+            <div class="meta-line">
+              ${esc(getCategory(question))}
+              · ${verified ? "ověřeno" : "neověřeno"}
+            </div>
+
+            <div class="tags">
+              <span class="tag ${difficultyClass(meta.difficulty)}">
+                ${esc(difficultyLabel(meta.difficulty))}
+              </span>
+
+              ${
+                meta.markedForReview
+                  ? `<span class="tag review">K opakování</span>`
+                  : ""
+              }
+
+              ${
+                !verified
+                  ? `<span class="tag review">Neověřeno</span>`
+                  : ""
+              }
+
+              ${
+                success !== null
+                  ? `<span class="tag">Úspěšnost ${success} %</span>`
+                  : ""
+              }
+            </div>
+
+            <h3>${esc(question.question)}</h3>
+
+            <div class="question-card-actions">
+              <button
+                class="small-btn"
+                type="button"
+                data-open-question="${esc(question.id)}"
+              >
+                Detail
+              </button>
+
+              <button
+                class="small-btn ${meta.markedForReview ? "active" : ""}"
+                type="button"
+                data-toggle-review="${esc(question.id)}"
+              >
+                ${meta.markedForReview ? "✓ Opakovat" : "Označit"}
+              </button>
+
+              <button
+                class="small-btn"
+                type="button"
+                data-set-difficulty="${esc(question.id)}"
+                data-difficulty="easy"
+              >
+                Lehká
+              </button>
+
+              <button
+                class="small-btn"
+                type="button"
+                data-set-difficulty="${esc(question.id)}"
+                data-difficulty="medium"
+              >
+                Střední
+              </button>
+
+              <button
+                class="small-btn"
+                type="button"
+                data-set-difficulty="${esc(question.id)}"
+                data-difficulty="hard"
+              >
+                Těžká
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      attachQuestionMetaEvents($("#catalog-root"));
+    }
+
+    function renderStatistics() {
+      const active = allActiveQuestions();
+      const categories = getCategories();
+
+      const global = active.reduce(
+        (result, question) => {
+          const stats = getStats(question.id);
+
+          result.answered += stats.answered;
+          result.correct += stats.correct;
+          result.incorrect += stats.incorrect;
+
+          return result;
+        },
+        {
+          answered: 0,
+          correct: 0,
+          incorrect: 0
+        }
+      );
+
+      const globalAccuracy = global.answered
+        ? Math.round((global.correct / global.answered) * 100)
+        : 0;
+
+      const reviewCount = active.filter(
+        question => getQuestionMeta(question.id).markedForReview
+      ).length;
+
+      const incorrectQuestions = active.filter(
+        question => getStats(question.id).incorrect > 0
+      ).length;
+
+      $("#statistics-top").innerHTML = `
+        <article class="card stat">
+          <div class="stat-label">Celkem odpovědí</div>
+          <div class="stat-value">${global.answered}</div>
+        </article>
+
+        <article class="card stat">
+          <div class="stat-label">Správně</div>
+          <div class="stat-value">${global.correct}</div>
+        </article>
+
+        <article class="card stat">
+          <div class="stat-label">Úspěšnost</div>
+          <div class="stat-value">${globalAccuracy} %</div>
+        </article>
+
+        <article class="card stat">
+          <div class="stat-label">Chybné otázky</div>
+          <div class="stat-value">${incorrectQuestions}</div>
+        </article>
+
+        <article class="card stat">
+          <div class="stat-label">K opakování</div>
+          <div class="stat-value">${reviewCount}</div>
+        </article>
+      `;
+
+      $("#category-statistics").innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Odbornost</th>
+                <th>Odpovědi</th>
+                <th>Úspěšnost</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${categories.map(category => {
+                const items = active.filter(
+                  question => getCategory(question) === category
+                );
+
+                const stats = items.reduce(
+                  (result, question) => {
+                    const current = getStats(question.id);
+
+                    result.answered += current.answered;
+                    result.correct += current.correct;
+
+                    return result;
+                  },
+                  {
+                    answered: 0,
+                    correct: 0
+                  }
+                );
+
+                const percent = stats.answered
+                  ? Math.round((stats.correct / stats.answered) * 100)
+                  : 0;
+
+                return `
+                  <tr>
+                    <td>${esc(category)}</td>
+                    <td>${stats.answered}</td>
+
+                    <td style="min-width:150px">
+                      ${stats.answered ? `${percent} %` : "—"}
+
+                      <div class="bar">
+                        <span style="width:${percent}%"></span>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const reviewQuestions = active
+        .filter(question => {
+          const stats = getStats(question.id);
+          const meta = getQuestionMeta(question.id);
+
+          return meta.markedForReview || stats.incorrect > 0;
+        })
+        .sort((a, b) => {
+          const aStats = getStats(a.id);
+          const bStats = getStats(b.id);
+
+          return bStats.incorrect - aStats.incorrect;
+        })
+        .slice(0, 15);
+
+      $("#review-statistics").innerHTML = reviewQuestions.length
+        ? reviewQuestions.map(question => {
+            const stats = getStats(question.id);
+
+            return `
+              <div class="duty">
+                <strong>${esc(getCategory(question))}</strong><br>
+                ${esc(question.question)}<br>
+
+                <small>
+                  Chyby: ${stats.incorrect}
+                  · Správně: ${stats.correct}
+                </small>
+
+                <br>
+
+                <button
+                  class="small-btn"
+                  type="button"
+                  data-open-question="${esc(question.id)}"
+                >
+                  Detail
+                </button>
+              </div>
+            `;
+          }).join("")
+        : `
+          <div class="notice">
+            Zatím nemáš žádné otázky označené k opakování ani chybné odpovědi.
+          </div>
+        `;
+
+      attachQuestionMetaEvents($("#review-statistics"));
+    }
+
+    function renderProgressInfo() {
+      const active = allActiveQuestions();
+      const metaCount = Object.keys(PROGRESS.questionMeta || {}).length;
+      const statsCount = Object.keys(PROGRESS.questionStats || {}).length;
+
+      $("#database-info").innerHTML = `
+        Aktivní ověřené otázky: <strong>${active.length}</strong><br>
+        Neověřené otázky mimo trénink: <strong>${UNRESOLVED.length}</strong><br>
+        Otázky s uloženou statistikou: <strong>${statsCount}</strong><br>
+        Otázky s vlastním nastavením: <strong>${metaCount}</strong>
+      `;
+    }
+
+    function openQuestionDetail(questionId) {
+      const question = getQuestion(questionId);
+
+      if (!question) {
+        return;
+      }
+
+      const meta = getQuestionMeta(question.id);
+      const stats = getStats(question.id);
+      const verified = isVerified(question);
+
+      openModal(
+        "Detail otázky",
+        `${getCategory(question)} · ${
+          verified ? "ověřená otázka" : "neověřená otázka"
+        }`,
+        `
+          <div class="question-text">
+            ${esc(question.question)}
+          </div>
+
+          <div class="answers">
+            ${question.answers.map(answer => `
+              <div class="answer ${
+                answer.correct === true ? "correct" : ""
+              }">
+                <span class="answer-letter">
+                  ${esc(String(answer.id).toUpperCase())}
+                </span>
+
+                <span>
+                  ${esc(answer.text)}
+                  ${
+                    answer.correct === true
+                      ? " <strong>— správně</strong>"
+                      : ""
+                  }
+                </span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card section" style="margin-top:16px">
+            <h3>Osobní nastavení</h3>
+
+            <div class="group" style="margin:12px 0">
+              <button
+                class="small-btn ${meta.difficulty === "easy" ? "active" : ""}"
+                type="button"
+                data-set-difficulty="${esc(question.id)}"
+                data-difficulty="easy"
+              >
+                Lehká
+              </button>
+
+              <button
+                class="small-btn ${meta.difficulty === "medium" ? "active" : ""}"
+                type="button"
+                data-set-difficulty="${esc(question.id)}"
+                data-difficulty="medium"
+              >
+                Střední
+              </button>
+
+              <button
+                class="small-btn ${meta.difficulty === "hard" ? "active" : ""}"
+                type="button"
+                data-set-difficulty="${esc(question.id)}"
+                data-difficulty="hard"
+              >
+                Těžká
+              </button>
+
+              <button
+                class="small-btn ${meta.markedForReview ? "active" : ""}"
+                type="button"
+                data-toggle-review="${esc(question.id)}"
+              >
+                ${
+                  meta.markedForReview
+                    ? "✓ K opakování"
+                    : "Označit k opakování"
+                }
+              </button>
+            </div>
+
+            <label>
+              Vlastní poznámka
+
+              <textarea
+                class="textarea"
+                id="question-note"
+                placeholder="Např. zapamatovat § nebo častou chybu…"
+              >${esc(meta.note)}</textarea>
+            </label>
+
+            <div class="group" style="margin-top:10px">
+              <button class="btn primary" id="save-question-note" type="button">
+                Uložit poznámku
+              </button>
+
+              <button class="btn" id="toggle-excluded" type="button">
+                ${
+                  meta.excluded
+                    ? "Zařadit zpět do tréninku"
+                    : "Vyřadit z tréninku"
+                }
+              </button>
+            </div>
+          </div>
+
+          <div class="notice" style="margin-top:16px">
+            Zodpovězeno: <strong>${stats.answered}</strong>
+            · Správně: <strong>${stats.correct}</strong>
+            · Chybně: <strong>${stats.incorrect}</strong>
+            · Série správně: <strong>${stats.streak}</strong>
+          </div>
+        `
+      );
+
+      attachQuestionMetaEvents($("#modal-body"));
+
+      $("#save-question-note")?.addEventListener("click", () => {
+        updateQuestionMeta(question.id, {
+          note: $("#question-note").value.trim()
+        });
+
+        openQuestionDetail(question.id);
+        renderCatalog();
+      });
+
+      $("#toggle-excluded")?.addEventListener("click", () => {
+        updateQuestionMeta(question.id, {
+          excluded: !getQuestionMeta(question.id).excluded
+        });
+
+        openQuestionDetail(question.id);
+        renderCatalog();
+      });
+    }
+
+    function attachQuestionMetaEvents(parent) {
+      $$("[data-toggle-review]", parent).forEach(button => {
+        button.addEventListener("click", () => {
+          const id = button.dataset.toggleReview;
+          const meta = getQuestionMeta(id);
+
+          updateQuestionMeta(id, {
+            markedForReview: !meta.markedForReview
+          });
+
+          renderHome();
+          renderCatalog();
+
+          if (currentTraining?.currentQuestion?.id === id) {
+            renderTrainingQuestion();
+          }
+        });
+      });
+
+      $$("[data-set-difficulty]", parent).forEach(button => {
+        button.addEventListener("click", () => {
+          updateQuestionMeta(button.dataset.setDifficulty, {
+            difficulty: button.dataset.difficulty
+          });
+
+          renderCatalog();
+          renderHome();
+
+          const questionId = button.dataset.setDifficulty;
+
+          if ($("#modal-overlay").classList.contains("open")) {
+            openQuestionDetail(questionId);
+          }
+        });
+      });
+
+      $$("[data-open-question]", parent).forEach(button => {
+        button.addEventListener("click", () => {
+          openQuestionDetail(button.dataset.openQuestion);
+        });
+      });
+    }
+
+    function exportProgress() {
+      const payload = {
+        app: "zop-didaktak",
+        version: PROGRESS_VERSION,
+        exportedAt: nowIso(),
+        progress: PROGRESS
+      };
+
+      const blob = new Blob(
+        [
+          JSON.stringify(
+            payload,
+            null,
+            2
+          )
+        ],
+        {
+          type: "application/json"
+        }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = `didaktak-progress-${todayIso()}.json`;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      URL.revokeObjectURL(url);
+    }
+
+    function importProgress(file) {
+      if (!file) {
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = event => {
+        try {
+          const payload = JSON.parse(event.target.result);
+          const progress = payload.progress || payload;
+
+          if (
+            !progress ||
+            typeof progress !== "object" ||
+            !progress.questionStats ||
+            !progress.questionMeta
+          ) {
+            throw new Error(
+              "Soubor neobsahuje platný export postupu."
+            );
+          }
+
+          PROGRESS = {
+            ...createEmptyProgress(),
+            ...progress,
+            questionStats: progress.questionStats || {},
+            questionMeta: progress.questionMeta || {},
+            sessions: progress.sessions || []
+          };
+
+          saveProgress();
+          renderAll();
+
+          alert("Postup byl úspěšně importován.");
+        } catch (error) {
+          alert(
+            "Postup se nepodařilo načíst.\n" +
+            error.message
+          );
+        }
+      };
+
+      reader.readAsText(file, "utf-8");
+    }
+
+    function resetProgress() {
+      const confirmed = confirm(
+        "Opravdu chceš smazat celý lokální postup, statistiky i poznámky?"
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      PROGRESS = createEmptyProgress();
+      saveProgress();
+      renderAll();
+
+      alert("Lokální postup byl smazán.");
+    }
+
+    function fetchJson(filename, required = false) {
+      return fetch(`./${filename}`, {
+        cache: "no-store"
+      })
+        .then(response => {
+          if (!response.ok) {
+            if (required) {
+              throw new Error(
+                `${filename}: HTTP ${response.status}`
+              );
+            }
+
+            return null;
+          }
+
+          return response.json();
+        })
+        .catch(error => {
+          if (required) {
+            throw error;
+          }
+
+          console.warn(`Nelze načíst ${filename}:`, error);
+
+          return null;
+        });
+    }
+
+    function applyManualOverrides(unresolved, overrides) {
+      if (!Array.isArray(overrides)) {
+        return unresolved;
+      }
+
+      const byId = new Map(
+        overrides
+          .filter(item => item && item.id)
+          .map(item => [
+            String(item.id),
+            item
+          ])
+      );
+
+      return unresolved.map(question => {
+        const override = byId.get(question.id);
+
+        if (
+          !override ||
+          override.verified !== true ||
+          !override.correctAnswerId
+        ) {
+          return question;
+        }
+
+        return {
+          ...question,
+          category: override.category || question.category,
+          answers: question.answers.map(answer => ({
+            ...answer,
+            correct: String(answer.id) === String(
+              override.correctAnswerId
+            )
+          })),
+          needsReview: false,
+          manuallyVerified: true,
+          tags: override.tags || question.tags || []
+        };
+      });
+    }
+
+    async function loadQuestions() {
+      const questions = await fetchJson(
+        FILES.questions,
+        true
+      );
+
+      const meta = await fetchJson(FILES.meta);
+      const unresolved = await fetchJson(FILES.unresolved);
+      const overrides = await fetchJson(FILES.overrides);
+
+      if (!Array.isArray(questions)) {
+        throw new Error(
+          "questions.json musí obsahovat JSON pole."
+        );
+      }
+
+      QUESTIONS = questions
+        .map(normalizeQuestion)
+        .filter(isVerified);
+
+      UNRESOLVED = applyManualOverrides(
+        Array.isArray(unresolved)
+          ? unresolved.map(normalizeQuestion)
+          : [],
+        overrides
+      );
+
+      BASE_META = (
+        meta &&
+        typeof meta === "object"
+      )
+        ? meta
+        : {
+            questionMeta: {}
+          };
+    }
+
+    function loadLocalQuestions(file) {
+      if (!file) {
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = event => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+
+          if (!Array.isArray(parsed)) {
+            throw new Error(
+              "Vybraný soubor musí obsahovat pole otázek."
+            );
+          }
+
+          QUESTIONS = parsed
+            .map(normalizeQuestion)
+            .filter(isVerified);
+
+          UNRESOLVED = [];
+
+          BASE_META = {
+            questionMeta: {}
+          };
+
+          renderDatabaseInfo();
+          renderAll();
+
+          alert(
+            `Načteno ověřených otázek: ${QUESTIONS.length}`
+          );
+        } catch (error) {
+          alert(
+            "Otázky se nepodařilo načíst.\n" +
+            error.message
+          );
+        }
+      };
+
+      reader.readAsText(file, "utf-8");
+    }
+
+    function renderDatabaseInfo() {
+      $("#database-badge").innerHTML = `
+        Otázky: ${QUESTIONS.length}<br>
+        Neověřené: ${UNRESOLVED.length}
+      `;
+    }
+
+    function renderAll() {
+      populateCategorySelect($("#training-category"));
+      populateCategorySelect($("#test-category"));
+
+      populateCategorySelect(
+        $("#catalog-category"),
+        $("#catalog-unresolved").checked
+      );
+
+      renderHome();
+      renderCatalog();
+      renderStatistics();
+      renderProgressInfo();
+
+      if (currentTraining) {
+        startTraining(currentTraining.mode);
+      }
+    }
+
+    function openModal(title, subtitle, html) {
+      $("#modal-title").textContent = title;
+      $("#modal-subtitle").textContent = subtitle;
+      $("#modal-body").innerHTML = html;
+
+      $("#modal-overlay").classList.add("open");
+    }
+
+    function closeModal() {
+      $("#modal-overlay").classList.remove("open");
+    }
+
+    function attachEvents() {
+      $$(".nav button").forEach(button => {
+        button.addEventListener("click", () => {
+          showView(button.dataset.view);
+        });
+      });
+
+      $$("[data-start-mode]").forEach(button => {
+        button.addEventListener("click", () => {
+          startMode(button.dataset.startMode);
+        });
+      });
+
+      $("#restart-training").addEventListener("click", () => {
+        startTraining(
+          currentTraining?.mode || "training"
+        );
+      });
+
+      $("#start-test").addEventListener("click", startTest);
+
+      /*
+        Delegovaný listener pro odpovědi v testu.
+        Je navázaný pouze jednou, takže funguje po každém
+        překreslení obsahu #test-root. Normální krátký klik/tap
+        uloží vybranou odpověď na PC, Androidu i iPhonu.
+      */
+      $("#test-root").addEventListener("click", event => {
+        const button = event.target.closest("[data-answer]");
+
+        if (!button || !currentTest || currentTest.submitted) {
+          return;
+        }
+
+        const question = currentTest.questions[currentTest.index];
+
+        if (!question) {
+          return;
+        }
+
+        currentTest.answers[question.id] = button.dataset.answer;
+        renderTestQuestion();
+      });
+
+      $("#catalog-search").addEventListener("input", renderCatalog);
+      $("#catalog-category").addEventListener("change", renderCatalog);
+      $("#catalog-difficulty").addEventListener("change", renderCatalog);
+      $("#catalog-review-only").addEventListener("change", renderCatalog);
+      $("#catalog-incorrect-only").addEventListener("change", renderCatalog);
+
+      $("#catalog-unresolved").addEventListener("change", () => {
+        populateCategorySelect(
+          $("#catalog-category"),
+          $("#catalog-unresolved").checked
+        );
+
+        renderCatalog();
+      });
+
+      $("#modal-close").addEventListener("click", closeModal);
+
+      $("#modal-overlay").addEventListener("click", event => {
+        if (event.target === $("#modal-overlay")) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          closeModal();
+        }
+      });
+
+      $("#export-progress").addEventListener(
+        "click",
+        exportProgress
+      );
+
+      $("#import-progress-btn").addEventListener("click", () => {
+        $("#progress-file-input").click();
+      });
+
+      $("#progress-file-input").addEventListener("change", event => {
+        importProgress(event.target.files[0]);
+        event.target.value = "";
+      });
+
+      $("#reset-progress").addEventListener(
+        "click",
+        resetProgress
+      );
+
+      $("#load-questions-btn").addEventListener("click", () => {
+        $("#questions-file-input").click();
+      });
+
+      $("#load-questions-secondary").addEventListener("click", () => {
+        $("#questions-file-input").click();
+      });
+
+      $("#questions-file-input").addEventListener("change", event => {
+        loadLocalQuestions(event.target.files[0]);
+        event.target.value = "";
+      });
+    }
+
+    async function boot() {
+      loadProgress();
+
+      try {
+        await loadQuestions();
+
+        renderDatabaseInfo();
+        renderAll();
+      } catch (error) {
+        console.error(error);
+
+        $("#home-stats").innerHTML = `
+          <div class="loading">
+            Nelze načíst <code>questions.json</code>.<br>
+            Otevři stránku přes GitHub Pages nebo ručně načti databázi.
+          </div>
+        `;
+
+        $("#database-badge").innerHTML = `
+          Otázky: nenahrány<br>
+          Použij ruční načtení
+        `;
+      }
+    }
+
+    attachEvents();
+    boot();
+  </script>
+</body>
+</html>
