@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-01T10:13:50",
+  "sourceDirectory": "C:\\Users\\Petr\\Downloads\\ZOP\\didaktak\\didaktak_final",
+  "overridesSource": "",
+  "input": {
+    "excelQuestions": 458,
+    "pairedPdfQuestions": 447,
+    "unmatchedPdfQuestions": 13,
+    "pdfExcelPairs": 447
+  },
+  "output": {
+    "activeQuestions": 456,
+    "canonicalExcelQuestions": 456,
+    "uniquePdfQuestions": 0,
+    "manualResolvedQuestions": 0,
+    "unresolvedQuestions": 13,
+    "duplicateExcelQuestions": 2,
+    "duplicatePdfQuestions": 447,
+    "manualDuplicates": 0
+  },
+  "files": {
+    "questions": "questions.json",
+    "meta": "questions-meta.json",
+    "unresolved": "questions-unresolved.json",
+    "overrides": "questions-overrides.json",
+    "report": "master-report.txt"
+  }
+}

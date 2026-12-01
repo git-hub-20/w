@@ -1,0 +1,12 @@
+[
+  {
+    "_comment": "Sem můžeš doplnit ručně ověřenou odpověď z questions-unresolved.json.",
+    "_example": {
+      "id": "pdf-p004-q0035",
+      "correctAnswerId": "d",
+      "category": "KRIMI",
+      "verified": true,
+      "tags": []
+    }
+  }
+]

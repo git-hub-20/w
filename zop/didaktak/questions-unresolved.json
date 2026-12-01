@@ -1,0 +1,509 @@
+[
+  {
+    "id": "pdf-p004-q0035",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 4,
+      "number": 35
+    },
+    "question": "Jaký je hlavní objekt kybernetické kriminality:",
+    "answers": [
+      {
+        "id": "a",
+        "text": "finance"
+      },
+      {
+        "id": "b",
+        "text": "počítačové sítě a servery"
+      },
+      {
+        "id": "c",
+        "text": "zdraví a majetek"
+      },
+      {
+        "id": "d",
+        "text": "informační technologie a data"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-krimi-0318",
+      "category": "KRIMI",
+      "overallScore": 1.0,
+      "questionScore": 1.0,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.0
+    }
+  },
+  {
+    "id": "pdf-p005-q0048",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 5,
+      "number": 48
+    },
+    "question": "Jestliže přestupce uhradí pokutu příkazem na místě, podepíše oba díly příkazového bloku a následně",
+    "answers": [
+      {
+        "id": "a",
+        "text": "nedojde k nabytí právní moci blokového příkazu"
+      },
+      {
+        "id": "b",
+        "text": "příkazový blok se musí stornovat"
+      },
+      {
+        "id": "c",
+        "text": "nemá tato skutečnost vliv na nabytí právní moci blokového příkazu; nepřevzatý díl „B“ zaplaceného bloku se ukládá společně s dílem „A“ tohoto bloku"
+      },
+      {
+        "id": "d",
+        "text": "nemá tato skutečnost vliv na nabytí právní moci blokového příkazu, nepřevzatý díl „B“ se ponechá ve svazku příkazových bloků"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-dopravka-0291",
+      "category": "DOPRAVKA",
+      "overallScore": 0.8224,
+      "questionScore": 0.7389,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.0248
+    }
+  },
+  {
+    "id": "pdf-p008-q0075",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 8,
+      "number": 75
+    },
+    "question": "Použít zbraň podle § 56 odst. 1 písm. f) zákona o Policii ČR k zadržení dopravního prostředku, jehož řidič",
+    "answers": [
+      {
+        "id": "a",
+        "text": "teprve po předchozím varovném výstřelu"
+      },
+      {
+        "id": "b",
+        "text": "po opětovné výzvě nebo znamení daném podle jiného právního předpisu"
+      },
+      {
+        "id": "c",
+        "text": "bez výzvy"
+      },
+      {
+        "id": "d",
+        "text": "pouze tehdy, když vozidlo pronásleduje"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-poradkova-0025",
+      "category": "POŘÁDKOVÁ",
+      "overallScore": 0.8078,
+      "questionScore": 0.7174,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.0
+    }
+  },
+  {
+    "id": "pdf-p008-q0077",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 8,
+      "number": 77
+    },
+    "question": "Jaký je správný postup policistů, jestliže v napadeném objektu (PCO) zahlédnou ozbrojenou osobu, která",
+    "answers": [
+      {
+        "id": "a",
+        "text": "stáhnou se zpět do vozidla, kde se spojí s operačním střediskem a přivolají posilu"
+      },
+      {
+        "id": "b",
+        "text": "zůstanou v bezpečné vzdálenosti, přičemž využijí možného krytu, odkud budou mít přehled o situaci a ve spolupráci s operačním důstojníkem přivolají posily, ideálně ZJ"
+      },
+      {
+        "id": "c",
+        "text": "přivolají posily, ideálně z dopravního inspektorátu"
+      },
+      {
+        "id": "d",
+        "text": "pokračují v taktickém postupu objektem a dle svých možností se pokusí zajistit osobu"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-zdravka-taktika-0402",
+      "category": "ZDRÁVKA+TAKTIKA",
+      "overallScore": 0.779,
+      "questionScore": 0.675,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.4117
+    }
+  },
+  {
+    "id": "pdf-p018-q0178",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 18,
+      "number": 178
+    },
+    "question": "Použít zbraň podle § 56 odst. 1 písm. f) zákona o Policii ČR k zadržení dopravního prostředku, jehož řidič",
+    "answers": [
+      {
+        "id": "a",
+        "text": "po opětovné výzvě nebo znamení daném podle jiného právního předpisu"
+      },
+      {
+        "id": "b",
+        "text": "teprve po předchozím varovném výstřelu"
+      },
+      {
+        "id": "c",
+        "text": "pouze tehdy, když vozidlo pronásleduje"
+      },
+      {
+        "id": "d",
+        "text": "bez výzvy"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-poradkova-0025",
+      "category": "POŘÁDKOVÁ",
+      "overallScore": 0.8078,
+      "questionScore": 0.7174,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.0
+    }
+  },
+  {
+    "id": "pdf-p023-q0230",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 23,
+      "number": 230
+    },
+    "question": "Jestliže přestupce uhradí příkazem na místě, podepíše oba díly příkazového bloku a následně odmítne",
+    "answers": [
+      {
+        "id": "a",
+        "text": "nemá tato skutečnost vliv na nabytí moci blokového příkazu, nepřevzatý díl B nezaplaceného bloku se ukládá společně s dílem A tohoto bloku"
+      },
+      {
+        "id": "b",
+        "text": "nemá tato skutečnost vliv na nabytí právní moci blokového příkazu, nepřevzatý díl B se ponechá ve svazku příkazových bloků"
+      },
+      {
+        "id": "c",
+        "text": "nedojde k nabytí právní moci blokového příkazu"
+      },
+      {
+        "id": "d",
+        "text": "příkazový blok se musí stornovat."
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-dopravka-0298",
+      "category": "DOPRAVKA",
+      "overallScore": 0.8495,
+      "questionScore": 0.7787,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.0273
+    }
+  },
+  {
+    "id": "pdf-p025-q0243",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 25,
+      "number": 243
+    },
+    "question": "Policista je (dle § 51 zákona o Policii ČR) oprávněn použít při zákroku donucovací prostředek a zbraň,",
+    "answers": [
+      {
+        "id": "a",
+        "text": "se rozhodne je použít"
+      },
+      {
+        "id": "b",
+        "text": "byl k jejich používání vycvičen"
+      },
+      {
+        "id": "c",
+        "text": "je těmito prostředky vybaveno oddělení (či jednotka)"
+      },
+      {
+        "id": "d",
+        "text": "byl k jejich používání vyškolen"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-poradkova-0082",
+      "category": "POŘÁDKOVÁ",
+      "overallScore": 0.6454,
+      "questionScore": 0.8125,
+      "answersScore": 0.2904,
+      "marginToSecondCandidate": 0.0268
+    }
+  },
+  {
+    "id": "pdf-p031-q0308",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 31,
+      "number": 308
+    },
+    "question": "Při vyhodnocení zákonných podmínek pro poskytování krátkodobé ochrany podle § 50 zákona o Policii",
+    "answers": [
+      {
+        "id": "a",
+        "text": "předběžně fyzickou ochranu"
+      },
+      {
+        "id": "b",
+        "text": "předběžně preventivně-poradenskou činnost"
+      },
+      {
+        "id": "c",
+        "text": "předběžné informace o podmínkách poskytování krátkodobé ochrany"
+      },
+      {
+        "id": "d",
+        "text": "seznam ubytovacích zařízení, která jsou bezpečná a prověřená"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-poradkova-0159",
+      "category": "POŘÁDKOVÁ",
+      "overallScore": 0.758,
+      "questionScore": 0.6442,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.3272
+    }
+  },
+  {
+    "id": "pdf-p033-q0325",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 33,
+      "number": 325
+    },
+    "question": "Při dohledu nad BESIP zastavíte vozidlo, jehož řidič ve věku 65 let je v pracovněprávním vztahu a jeho",
+    "answers": [
+      {
+        "id": "a",
+        "text": "na dobu 2 let, protože lékařské prohlídky se provádí každé 2 roky"
+      },
+      {
+        "id": "b",
+        "text": "na dobu 1 roku, protože řidič, který je v pracovněprávním vztahu (výkon povolání řízení motorových vozidel), je povinen se podrobit lékařské prohlídce každoročně už po dosažení věku 50 let"
+      },
+      {
+        "id": "c",
+        "text": "na dobu 3 let protože lhůty lékařských prohlídek u řidičů nad 65 let jsou ve věku 65 let, 68 let a poté každé dva roky"
+      },
+      {
+        "id": "d",
+        "text": "na dobu 2 let, jelikož každý řidič, který je v pracovněprávním vztahu (výkon povolání řízení motorových vozidel), je povinen se podrobit lékařské prohlídce po 2 letech po dovršení věku 50 let"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-dopravka-0266",
+      "category": "DOPRAVKA",
+      "overallScore": 0.6808,
+      "questionScore": 0.5306,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.6808
+    }
+  },
+  {
+    "id": "pdf-p035-q0341",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 35,
+      "number": 341
+    },
+    "question": "Svěřence školského zařízení, který má soudem nařízenou ústavní výchovu a o kterém bylo učiněno",
+    "answers": [
+      {
+        "id": "a",
+        "text": "předvést"
+      },
+      {
+        "id": "b",
+        "text": "zadržet"
+      },
+      {
+        "id": "c",
+        "text": "dodat do výkonu trestu odnětí svobody"
+      },
+      {
+        "id": "d",
+        "text": "zajistit"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-poradkova-0106",
+      "category": "POŘÁDKOVÁ",
+      "overallScore": 0.7832,
+      "questionScore": 0.6811,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.7832
+    }
+  },
+  {
+    "id": "pdf-p045-q0431",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 45,
+      "number": 431
+    },
+    "question": "Jaký je hlavni objekt kybernetické kriminality:",
+    "answers": [
+      {
+        "id": "a",
+        "text": "počítačové sítě a servery"
+      },
+      {
+        "id": "b",
+        "text": "finance"
+      },
+      {
+        "id": "c",
+        "text": "zdravi a majetek"
+      },
+      {
+        "id": "d",
+        "text": "informační technologie a data"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-krimi-0318",
+      "category": "KRIMI",
+      "overallScore": 1.0,
+      "questionScore": 1.0,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.0
+    }
+  },
+  {
+    "id": "pdf-p047-q0450",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 47,
+      "number": 450
+    },
+    "question": "Osobní svobodu osoby, která byla přistižena při trestném činu nebo bezprostředně poté, pokud je to",
+    "answers": [
+      {
+        "id": "a",
+        "text": "policista"
+      },
+      {
+        "id": "b",
+        "text": "pouze osoba starší 18 let"
+      },
+      {
+        "id": "c",
+        "text": "kdokoliv"
+      },
+      {
+        "id": "d",
+        "text": "policejní orgán"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-poradkova-0059",
+      "category": "POŘÁDKOVÁ",
+      "overallScore": 0.7542,
+      "questionScore": 0.6385,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.7542
+    }
+  },
+  {
+    "id": "pdf-p047-q0454",
+    "source": "pdf",
+    "category": "DZZ / nezařazeno",
+    "sourceRef": {
+      "page": 47,
+      "number": 454
+    },
+    "question": "Pokud v souvislosti s použitím donucovacích prostředků nebo zbraně dojde ke zranění nebo usmrcení",
+    "answers": [
+      {
+        "id": "a",
+        "text": "bez zbytečného odkladu vyrozumět státního zástupce"
+      },
+      {
+        "id": "b",
+        "text": "bez zbytečného odkladu vyrozumět soudce"
+      },
+      {
+        "id": "c",
+        "text": "bez zbytečného odkladu vyrozumět právního zástupce osoby, proti níž byly použity donucovací prostředky nebo zbraň"
+      },
+      {
+        "id": "d",
+        "text": "bez zbytečného odkladu vyrozumět vedoucího územního odboru"
+      }
+    ],
+    "needsReview": true,
+    "matchStatus": "needs-manual-review",
+    "matchReason": "Shoda s Excelem není dostatečně bezpečná.",
+    "bestCandidate": {
+      "excelQuestionId": "excel-poradkova-0177",
+      "category": "POŘÁDKOVÁ",
+      "overallScore": 0.7694,
+      "questionScore": 0.6609,
+      "answersScore": 1.0,
+      "marginToSecondCandidate": 0.3197
+    }
+  }
+]

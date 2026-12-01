@@ -1,0 +1,3198 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-01T10:13:50",
+  "questionMeta": {
+    "excel-ait-0343": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0344": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0345": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0346": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0347": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0348": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0349": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0350": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0351": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0352": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0353": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0354": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0355": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0356": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0357": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0358": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0359": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0360": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0361": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0362": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0363": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0364": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-ait-0365": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0442": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0443": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0444": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0445": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0446": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0447": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0448": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0449": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0450": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0451": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0452": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0453": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0454": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0455": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0456": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0457": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-cizina-neco-0458": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0251": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0252": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0253": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0254": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0255": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0256": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0257": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0258": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0259": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0260": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0261": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0262": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0263": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0264": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0265": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0266": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0267": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0268": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0269": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0270": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0271": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0272": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0273": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0274": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0275": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0276": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0277": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0278": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0279": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0280": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0281": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0282": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0283": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0284": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0285": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0286": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0287": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0288": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0289": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0290": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0291": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0292": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0293": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0294": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0295": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0296": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0297": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0298": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0299": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0300": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0301": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0302": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0303": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0304": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0305": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-dopravka-0306": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0422": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0423": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0424": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0425": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0426": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0427": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0428": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0429": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0430": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0431": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0432": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0433": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0434": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0435": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0436": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0437": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0438": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0439": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0440": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-etika-komunikace-0441": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0307": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0308": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0309": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0310": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0311": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0312": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0313": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0314": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0315": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0316": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0317": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0318": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0320": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0321": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0322": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0323": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0324": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0325": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0326": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0327": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0328": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0329": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0330": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0331": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0332": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0333": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0334": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0335": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0336": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0337": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0338": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0339": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0340": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0341": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-krimi-0342": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0366": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0367": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0368": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0369": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0370": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0371": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0372": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0373": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0374": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0375": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0376": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0377": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0378": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0379": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0380": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0381": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0382": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0383": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0384": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0385": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0386": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-mbp-spojovacka-0387": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0001": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0002": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0003": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0004": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0005": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0006": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0007": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0008": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0009": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0010": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0011": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0012": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0013": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0014": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0015": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0016": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0017": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0018": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0019": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0020": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0021": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0022": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0023": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0024": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0025": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0026": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0027": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0028": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0029": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0030": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0031": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0032": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0033": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0034": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0035": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0036": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0037": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0038": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0039": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0040": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0041": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0042": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0043": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0044": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0045": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0046": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0047": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0048": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0049": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0050": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0051": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0052": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0053": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0054": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0055": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0056": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0057": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0058": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0059": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0060": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0061": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0062": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0063": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0064": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0065": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0066": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0067": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0068": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0069": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0070": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0071": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0072": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0073": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0074": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0075": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0076": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0077": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0078": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0079": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0080": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0081": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0082": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0083": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0084": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0085": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0086": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0087": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0088": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0089": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0090": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0091": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0092": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0093": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0094": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0095": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0096": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0097": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0098": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0099": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0100": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0101": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0102": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0103": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0104": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0105": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0106": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0107": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0108": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0109": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0110": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0111": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0112": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0113": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0114": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0115": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0116": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0117": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0118": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0119": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0120": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0121": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0122": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0123": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0124": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0125": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0126": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0128": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0129": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0130": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0131": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0132": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0133": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0134": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0135": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0136": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0137": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0138": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0139": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0140": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0141": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0142": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0143": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0144": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0145": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0146": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0147": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0148": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0149": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0150": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0151": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0152": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0153": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0154": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0155": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0156": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0157": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0158": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0159": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0160": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0161": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0162": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0163": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0164": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0165": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0166": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0167": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0168": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0169": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0170": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0171": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0172": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0173": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0174": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0175": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0176": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-poradkova-0177": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0178": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0179": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0180": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0181": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0182": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0183": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0184": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0185": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0186": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0187": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0188": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0189": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0190": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0191": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0192": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0193": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0194": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0195": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0196": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0197": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0198": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0199": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0200": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0201": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0202": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0203": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0204": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0205": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0206": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0207": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0208": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0209": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0210": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0211": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0212": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0213": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0214": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0215": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0216": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0217": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0218": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0219": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0220": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0221": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0222": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0223": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0224": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0225": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0226": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0227": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0228": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0229": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0230": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0231": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0232": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0233": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0234": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0235": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0236": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0237": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0238": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0239": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0240": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0241": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0242": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0243": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0244": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0245": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0246": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0247": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0248": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0249": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-pravo-0250": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0388": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0389": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0390": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0391": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0392": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0393": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0394": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0395": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0396": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0397": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0398": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0399": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0400": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0401": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0402": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0403": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0404": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0405": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0406": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0407": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0408": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0409": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0410": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0411": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0412": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0413": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0414": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0415": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0416": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0417": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0418": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0419": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0420": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    },
+    "excel-zdravka-taktika-0421": {
+      "difficulty": "unrated",
+      "markedForReview": false,
+      "note": "",
+      "categoryOverride": "",
+      "excluded": false
+    }
+  }
+}

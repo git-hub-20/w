@@ -1,0 +1,50 @@
+VYTVOŘENÍ FINÁLNÍ DATABÁZE DIDAKŤÁKU
+========================================================================
+Zdrojová složka: C:\Users\Petr\Downloads\ZOP\didaktak\didaktak_final
+
+VSTUP
+- Excelové otázky: 458
+- Bezpečně spárované PDF otázky: 447
+- Nespárované PDF otázky: 13
+- Ruční overrides: 0
+
+VÝSTUP
+- Aktivní neduplicitní otázky: 456
+- Kanonické Excelové otázky: 456
+- Unikátní PDF otázky navíc: 0
+- Ručně potvrzené PDF otázky: 0
+- PDF duplicity navázané na Excel: 447
+- Duplicitní Excelové otázky: 2
+- Otázky stále k ručnímu ověření: 13
+
+PRAVIDLO
+Excelové otázky jsou kanonické. Spárované PDF otázky se nepřidávají znovu, aby databáze neobsahovala duplicity.
+
+VÝSTUPNÍ SOUBORY
+- questions.json: jediná ostrá databáze pro web
+- questions-meta.json: obtížnost, poznámky a uživatelská metadata
+- questions-unresolved.json: otázky bez ověřené odpovědi
+- questions-overrides.json: ruční ověření nespárovaných otázek
+- master-result.json: strojový souhrn
+
+OTÁZKY K RUČNÍMU OVĚŘENÍ
+------------------------------------------------------------------------
+- pdf-p004-q0035 | strana 4 | otázka 35 | kandidát=excel-krimi-0318 | score=1.0
+- pdf-p005-q0048 | strana 5 | otázka 48 | kandidát=excel-dopravka-0291 | score=0.8224
+- pdf-p008-q0075 | strana 8 | otázka 75 | kandidát=excel-poradkova-0025 | score=0.8078
+- pdf-p008-q0077 | strana 8 | otázka 77 | kandidát=excel-zdravka-taktika-0402 | score=0.779
+- pdf-p018-q0178 | strana 18 | otázka 178 | kandidát=excel-poradkova-0025 | score=0.8078
+- pdf-p023-q0230 | strana 23 | otázka 230 | kandidát=excel-dopravka-0298 | score=0.8495
+- pdf-p025-q0243 | strana 25 | otázka 243 | kandidát=excel-poradkova-0082 | score=0.6454
+- pdf-p031-q0308 | strana 31 | otázka 308 | kandidát=excel-poradkova-0159 | score=0.758
+- pdf-p033-q0325 | strana 33 | otázka 325 | kandidát=excel-dopravka-0266 | score=0.6808
+- pdf-p035-q0341 | strana 35 | otázka 341 | kandidát=excel-poradkova-0106 | score=0.7832
+- pdf-p045-q0431 | strana 45 | otázka 431 | kandidát=excel-krimi-0318 | score=1.0
+- pdf-p047-q0450 | strana 47 | otázka 450 | kandidát=excel-poradkova-0059 | score=0.7542
+- pdf-p047-q0454 | strana 47 | otázka 454 | kandidát=excel-poradkova-0177 | score=0.7694
+
+DUPLICITNÍ EXCELOVÉ OTÁZKY
+------------------------------------------------------------------------
+- excel-poradkova-0127 → excel-poradkova-0025
+- excel-krimi-0319 → excel-krimi-0318
+
