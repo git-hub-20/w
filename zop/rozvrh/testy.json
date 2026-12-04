@@ -60,13 +60,13 @@
     "note": ""
   },
   {
-    "id": "test-mbp-2026-12-08",
+    "id": "test-mbp-2026-12-14",
     "enabled": true,
-    "date": "2026-12-08",
+    "date": "2026-12-14",
     "subjectId": "MBP",
     "daySlots": {
-      "from": 7,
-      "to": 8
+      "from": 2,
+      "to": 3
     },
     "title": "Závěrečky",
     "topics": [
