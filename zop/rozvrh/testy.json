@@ -30,13 +30,13 @@
     "note": ""
   },
   {
-    "id": "test-pra-2026-12-04",
+    "id": "test-pra-2026-12-14",
     "enabled": true,
-    "date": "2026-12-04",
+    "date": "2026-12-14",
     "subjectId": "PRA",
     "daySlots": {
-      "from": 2,
-      "to": 3
+      "from": 4,
+      "to": 5
     },
     "title": "Trestní právo",
     "topics": [
