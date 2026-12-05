@@ -15,13 +15,13 @@
     "note": ""
   },
   {
-    "id": "test-dpc-2026-12-09",
+    "id": "test-sdp-2026-12-07",
     "enabled": true,
-    "date": "2026-12-09",
-    "subjectId": "DPC",
+    "date": "2026-12-07",
+    "subjectId": "SDP",
     "daySlots": {
-      "from": 7,
-      "to": 8
+      "from": 0,
+      "to": 1
     },
     "title": "Řidičské oprávnění",
     "topics": [
